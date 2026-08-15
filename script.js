@@ -1869,7 +1869,7 @@ const projectsData = {
   },
   'exp-career-break': {
     title: 'Machine Learning Engineer',
-    category: 'Career Break - London & Chattogram',
+    category: 'Independent Projects & Professional Development - London & Chattogram',
     tags: ['Generative AI', 'LLMs', 'Web Development', 'Data Analysis'],
     overview: `
       <div class="space-y-4">
@@ -2774,7 +2774,7 @@ function generateCVPDF() {
   // 3. Work Experience
   addSectionTitle('Work Experience');
   const experiences = [
-    { role: 'Machine Learning Engineer', org: 'Career Break', location: 'London & Chattogram', period: 'Present' },
+    { role: 'Machine Learning Engineer', org: 'Independent Projects & Professional Development', location: 'London & Chattogram', period: 'Present' },
     { role: 'Software Engineer', org: 'Swift71', location: 'Dhaka, Bangladesh', period: '2020 - 2021' },
     { role: 'Machine Learning Engineer', org: 'Codephilics', location: 'Dhaka, Bangladesh', period: '2020' },
     { role: 'Research Assistant', org: 'North South University', location: 'Dhaka, Bangladesh', period: '2019 - 2020' }
