@@ -1749,6 +1749,48 @@ const projectsData = {
     document: 'private',
     tags: ['Mobile App Dev', 'Flutter', 'E-commerce', 'Industrial']
   },
+  'quantivax': {
+    title: 'QuantivaX — Knowledge & Technology Platform (Side Project)',
+    category: 'Side Project',
+    overview: `
+      <div class="space-y-4">
+        <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+          QuantivaX is a knowledge-driven digital platform focused on education, technology, insights, and curated resources. It simplifies complex ideas and brings useful knowledge, recommendations, and learning resources closer to people to help them learn, grow, and make smarter decisions.
+        </p>
+        
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Currently developed as an independent side venture, QuantivaX also serves as a practical platform for exploring digital content, audience growth, branding, SEO, and affiliate marketing, with a broader vision for future technology and AI-driven initiatives.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <a href="https://quantivax.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors w-fit">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            Website
+          </a>
+          <a href="https://facebook.com/QuantivaX" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors w-fit">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            Facebook
+          </a>
+        </div>
+
+        <div class="space-y-2 pt-2">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-zinc-500">Skills Demonstrated</h4>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-zinc-300">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Brand Development</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Content Strategy</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>AI-Assisted Content Creation</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Digital Marketing &amp; SEO</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Affiliate Marketing</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Social Media Growth</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    collaborators: ['<span class="text-white font-bold">Syed Irfan</span> (Founder &amp; Content Strategist)'],
+    github: '#',
+    document: '#',
+    tags: ['Side Project', 'AI & Media', 'Brand Development', 'Content Strategy', 'Digital Marketing', 'SEO', 'Affiliate Marketing']
+  },
   'greenwich': {
     title: 'Master of Science (MSc) in Data Science',
     category: 'Academic Background',
@@ -1827,7 +1869,7 @@ const projectsData = {
   },
   'exp-career-break': {
     title: 'Machine Learning Engineer',
-    category: 'Career Break • London & Chattogram',
+    category: 'Career Break - London & Chattogram',
     tags: ['Generative AI', 'LLMs', 'Web Development', 'Data Analysis'],
     overview: `
       <div class="space-y-4">
@@ -1846,9 +1888,57 @@ const projectsData = {
       </div>
     `
   },
+  'exp-quantivax': {
+    title: 'Founder (Side Project) - QuantivaX',
+    category: 'QuantivaX - Knowledge & Technology Platform',
+    tags: ['Side Project', 'Brand Development', 'Content Strategy', 'AI & Media', 'Digital Marketing', 'SEO', 'Affiliate Marketing', 'Social Media Growth'],
+    overview: `
+      <div class="space-y-4">
+        <p class="text-zinc-400 text-sm leading-relaxed">QuantivaX is a knowledge-driven digital platform focused on education, technology, insights, and curated resources. It simplifies complex ideas and brings useful knowledge, recommendations, and learning resources closer to people to help them learn, grow, and make smarter decisions.</p>
+        
+        <p class="text-zinc-400 text-sm leading-relaxed">Currently developed as an independent side venture, QuantivaX also serves as a practical platform for exploring digital content, audience growth, branding, SEO, and affiliate marketing, with a broader vision for future technology and AI-driven initiatives.</p>
+        
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <a href="https://quantivax.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors w-fit">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            Website
+          </a>
+          <a href="https://facebook.com/QuantivaX" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors w-fit">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            Facebook
+          </a>
+        </div>
+
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-zinc-500">Key Focus &amp; Impact</h4>
+          <ul class="list-disc list-outside ml-4 space-y-2 text-zinc-400 text-sm leading-relaxed marker:text-zinc-600">
+            <li>Founded and independently operate QuantivaX, developing its brand, website, content, and overall digital presence.</li>
+            <li>Research and curate books, courses, software, tools, and educational resources for the platform.</li>
+            <li>Develop and publish content designed to make complex or useful information accessible and engaging for a general audience.</li>
+            <li>Manage the platform's affiliate marketing and monetization strategy, including selection and promotion of relevant resources.</li>
+            <li>Apply SEO, content strategy, social media, and digital marketing to build awareness and audience reach.</li>
+            <li>Manage the venture end-to-end, spanning product direction, branding, content, marketing, and growth.</li>
+            <li>Develop the platform with a longer-term vision of expanding into technology, education, and original digital projects.</li>
+          </ul>
+        </div>
+        <div class="space-y-2 pt-2">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-zinc-500">Skills Demonstrated</h4>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">Brand Development</span>
+            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">Content Strategy</span>
+            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">AI-Assisted Content Creation</span>
+            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">Digital Marketing</span>
+            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">SEO</span>
+            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">Affiliate Marketing</span>
+            <span class="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">Social Media Growth</span>
+          </div>
+        </div>
+      </div>
+    `
+  },
   'exp-swift71': {
     title: 'Software Engineer',
-    category: 'Swift71 • Dhaka, Bangladesh',
+    category: 'Swift71 - Dhaka, Bangladesh',
     tags: ['Flutter', 'UI/UX', 'Client Communication', 'Documentation'],
     overview: `
       <div class="space-y-4">
@@ -1866,7 +1956,7 @@ const projectsData = {
   },
   'exp-codephilics': {
     title: 'Machine Learning Engineer',
-    category: 'Codephilics • Dhaka, Bangladesh',
+    category: 'Codephilics - Dhaka, Bangladesh',
     tags: ['CNN', 'OCR', 'Data Scraping', 'Computer Vision', 'Python'],
     overview: `
       <div class="space-y-4">
@@ -1884,7 +1974,7 @@ const projectsData = {
   },
   'exp-nsu-ra': {
     title: 'Research Assistant',
-    category: 'North South University • Dhaka, Bangladesh',
+    category: 'North South University - Dhaka, Bangladesh',
     tags: ['Machine Learning', 'Data Analysis', 'Publication', 'Classification'],
     overview: `
       <div class="space-y-4">
