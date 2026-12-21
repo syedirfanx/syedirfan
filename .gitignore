@@ -36,14 +36,14 @@ firestore-debug.log*
 ui-debug.log*
 
 # Runtime data, local uploads & database files
-data/
+/data/
 *.db
 *.sqlite
 *.sqlite3
 
 # AI Studio & internal workspace docs
-.aistudio/
-security_spec.md
+/.aistudio/
+/security_spec.md
 
 # Logs
 *.log
