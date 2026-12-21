@@ -91,29 +91,44 @@ export async function uploadAdminImage(
   }
   const dataBase64 = await optimizeImageIfNeeded(file);
 
-  let res: Response;
-  try {
-    res = await fetch('/api/admin/upload', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${idToken}`,
-      },
-      body: JSON.stringify({ dataBase64 }),
-    });
-  } catch {
-    throw new Error(
-      'Upload service could not be reached. Please try again or paste a hosted https:// image URL.'
-    );
+  const endpoints = ['/api/admin/upload', '/.netlify/functions/admin-upload'];
+  let lastRes: Response | null = null;
+
+  for (const endpoint of endpoints) {
+    let res: Response;
+    try {
+      res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({ dataBase64 }),
+      });
+    } catch {
+      continue;
+    }
+
+    lastRes = res;
+    if (isJsonResponse(res)) {
+      return readJson<{ url: string; mimeType: string; size: number }>(res);
+    }
+    if (res.status !== 404 && res.status !== 405) {
+      const text = await res.text().catch(() => '');
+      throw new Error(
+        `Upload failed (HTTP ${res.status})${text ? `: ${text.slice(0, 120)}` : '.'}`
+      );
+    }
   }
 
-  if (!isJsonResponse(res) || res.status === 404 || res.status === 405) {
+  if (lastRes) {
     throw new Error(
-      'Upload endpoint is not deployed on this host yet. Redeploy to Netlify (with netlify/functions) or paste a hosted https:// image URL.'
+      `Upload service returned HTTP ${lastRes.status}. Ensure the latest commit (including netlify/functions/) is pushed and deployed to Netlify, or paste a hosted https:// image URL below.`
     );
   }
-
-  return readJson<{ url: string; mimeType: string; size: number }>(res);
+  throw new Error(
+    'Upload service could not be reached. Please try again or paste a hosted https:// image URL.'
+  );
 }
 
 export interface AdminPasswordLockPayload {

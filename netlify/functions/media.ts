@@ -1,5 +1,5 @@
 import { getStore } from '@netlify/blobs';
-import type { Context } from '@netlify/functions';
+import type { Config, Context } from '@netlify/functions';
 
 const SAFE_KEY_RE = /^[a-f0-9-]{8,64}\.(jpg|png|gif|webp)$/i;
 const MIME_BY_EXT: Record<string, string> = {
@@ -9,13 +9,19 @@ const MIME_BY_EXT: Record<string, string> = {
   webp: 'image/webp',
 };
 
-export default async function handler(req: Request, _context: Context): Promise<Response> {
+export const config: Config = {
+  path: '/uploads/:key',
+  preferStatic: true,
+};
+
+export default async function handler(req: Request, context: Context): Promise<Response> {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     return new Response('Method not allowed', { status: 405 });
   }
 
   const url = new URL(req.url);
-  const rawKey = (url.searchParams.get('key') || '').replace(/^\/+/, '');
+  const paramKey = typeof context.params?.key === 'string' ? context.params.key : '';
+  const rawKey = (paramKey || url.searchParams.get('key') || '').replace(/^\/+/, '');
   if (!SAFE_KEY_RE.test(rawKey)) {
     return new Response('Not found', { status: 404 });
   }

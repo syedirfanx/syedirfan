@@ -1,15 +1,18 @@
 import { getStore } from '@netlify/blobs';
-import type { Context } from '@netlify/functions';
+import type { Config, Context } from '@netlify/functions';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
-import firebaseConfig from '../../firebase-applet-config.json';
 
 const ADMIN_EMAIL = 'syed111042@gmail.com';
-const FIREBASE_PROJECT_ID = firebaseConfig.projectId;
-const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // Fits cleanly inside Netlify's 6 MB function payload limit
+const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID || 'windy-hub-2mn89';
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 const JWKS = createRemoteJWKSet(
   new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com')
 );
+
+export const config: Config = {
+  path: ['/api/admin/upload', '/.netlify/functions/admin-upload'],
+};
 
 function jsonResponse(body: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -60,84 +63,89 @@ function decodeBase64ToBytes(base64: string): Uint8Array {
 }
 
 export default async function handler(req: Request, _context: Context): Promise<Response> {
-  if (req.method !== 'POST') {
-    return jsonResponse({ error: 'Method not allowed.' }, 405);
-  }
-
-  const authHeader = req.headers.get('authorization') || '';
-  if (!authHeader.startsWith('Bearer ')) {
-    return jsonResponse({ error: 'Authentication required.' }, 401);
-  }
-  const idToken = authHeader.slice(7).trim();
-  if (!idToken) {
-    return jsonResponse({ error: 'Authentication required.' }, 401);
-  }
-
   try {
-    const { payload } = await jwtVerify(idToken, JWKS, {
-      issuer: `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`,
-      audience: FIREBASE_PROJECT_ID,
-      algorithms: ['RS256'],
-    });
-    const email = typeof payload.email === 'string' ? payload.email.toLowerCase() : '';
-    const emailVerified = payload.email_verified === true;
-    const sub = typeof payload.sub === 'string' ? payload.sub : '';
-    if (!sub || !emailVerified || email !== ADMIN_EMAIL) {
-      return jsonResponse({ error: 'Admin access denied.' }, 403);
+    if (req.method !== 'POST') {
+      return jsonResponse({ error: 'Method not allowed.' }, 405);
     }
-  } catch {
-    return jsonResponse({ error: 'Invalid or expired session token.' }, 401);
-  }
 
-  let body: Record<string, unknown>;
-  try {
-    body = (await req.json()) as Record<string, unknown>;
-  } catch {
-    return jsonResponse({ error: 'Invalid request body.' }, 400);
-  }
+    const authHeader = req.headers.get('authorization') || '';
+    if (!authHeader.startsWith('Bearer ')) {
+      return jsonResponse({ error: 'Authentication required.' }, 401);
+    }
+    const idToken = authHeader.slice(7).trim();
+    if (!idToken) {
+      return jsonResponse({ error: 'Authentication required.' }, 401);
+    }
 
-  const rawData = typeof body.dataBase64 === 'string' ? body.dataBase64.trim() : '';
-  if (!rawData) {
-    return jsonResponse({ error: 'No image data received.' }, 400);
-  }
+    try {
+      const { payload } = await jwtVerify(idToken, JWKS, {
+        issuer: `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`,
+        audience: FIREBASE_PROJECT_ID,
+        algorithms: ['RS256'],
+      });
+      const email = typeof payload.email === 'string' ? payload.email.toLowerCase() : '';
+      const emailVerified = payload.email_verified === true;
+      const sub = typeof payload.sub === 'string' ? payload.sub : '';
+      if (!sub || !emailVerified || email !== ADMIN_EMAIL) {
+        return jsonResponse({ error: 'Admin access denied.' }, 403);
+      }
+    } catch {
+      return jsonResponse({ error: 'Invalid or expired session token.' }, 401);
+    }
 
-  const base64Payload = rawData.includes(',') ? rawData.slice(rawData.indexOf(',') + 1) : rawData;
-  let bytes: Uint8Array;
-  try {
-    bytes = decodeBase64ToBytes(base64Payload);
-  } catch {
-    return jsonResponse({ error: 'Invalid image encoding.' }, 400);
-  }
+    let body: Record<string, unknown>;
+    try {
+      body = (await req.json()) as Record<string, unknown>;
+    } catch {
+      return jsonResponse({ error: 'Invalid request body.' }, 400);
+    }
 
-  if (bytes.length === 0) {
-    return jsonResponse({ error: 'Uploaded file is empty.' }, 400);
-  }
-  if (bytes.length > MAX_UPLOAD_BYTES) {
-    return jsonResponse({ error: 'Image must be 4 MB or smaller.' }, 413);
-  }
+    const rawData = typeof body.dataBase64 === 'string' ? body.dataBase64.trim() : '';
+    if (!rawData) {
+      return jsonResponse({ error: 'No image data received.' }, 400);
+    }
 
-  const detected = detectImageExtension(bytes);
-  if (!detected) {
-    return jsonResponse({ error: 'Only PNG, JPEG, WebP, or GIF images are allowed.' }, 400);
+    const base64Payload = rawData.includes(',') ? rawData.slice(rawData.indexOf(',') + 1) : rawData;
+    let bytes: Uint8Array;
+    try {
+      bytes = decodeBase64ToBytes(base64Payload);
+    } catch {
+      return jsonResponse({ error: 'Invalid image encoding.' }, 400);
+    }
+
+    if (bytes.length === 0) {
+      return jsonResponse({ error: 'Uploaded file is empty.' }, 400);
+    }
+    if (bytes.length > MAX_UPLOAD_BYTES) {
+      return jsonResponse({ error: 'Image must be 4 MB or smaller.' }, 413);
+    }
+
+    const detected = detectImageExtension(bytes);
+    if (!detected) {
+      return jsonResponse({ error: 'Only PNG, JPEG, WebP, or GIF images are allowed.' }, 400);
+    }
+
+    const safeName = `${crypto.randomUUID()}.${detected.ext}`;
+    const store = getStore('uploads');
+    const payloadBuffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+    await store.set(safeName, payloadBuffer, {
+      metadata: {
+        contentType: detected.mime,
+        size: bytes.length,
+      },
+    });
+
+    const origin = new URL(req.url).origin;
+    return jsonResponse(
+      {
+        url: `${origin}/uploads/${safeName}`,
+        mimeType: detected.mime,
+        size: bytes.length,
+      },
+      201
+    );
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Unexpected upload failure.';
+    return jsonResponse({ error: message }, 500);
   }
-
-  const safeName = `${crypto.randomUUID()}.${detected.ext}`;
-  const store = getStore('uploads');
-  const payloadBuffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
-  await store.set(safeName, payloadBuffer, {
-    metadata: {
-      contentType: detected.mime,
-      size: bytes.length,
-    },
-  });
-
-  const origin = new URL(req.url).origin;
-  return jsonResponse(
-    {
-      url: `${origin}/uploads/${safeName}`,
-      mimeType: detected.mime,
-      size: bytes.length,
-    },
-    201
-  );
 }
