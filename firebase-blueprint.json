@@ -1,63 +1,250 @@
 {
   "entities": {
-    "Post": {
-      "title": "Blog Post",
-      "description": "Main post document containing meta information like likes.",
+    "SiteProfile": {
+      "title": "SiteProfile",
+      "description": "Public portfolio identity, hero content, background narrative, capabilities, education, and recognition.",
       "type": "object",
       "properties": {
-        "likesCount": {
-          "type": "integer",
-          "description": "Number of likes for the post."
-        }
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "monogram": { "type": "string", "minLength": 1, "maxLength": 6 },
+        "role": { "type": "string", "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 120 },
+        "availability": { "type": "string", "maxLength": 240 },
+        "heroHeadline": { "type": "string", "maxLength": 200 },
+        "heroSubheadline": { "type": "string", "maxLength": 500 },
+        "heroImage": { "type": "string", "maxLength": 600 },
+        "heroImageAlt": { "type": "string", "maxLength": 220 },
+        "heroCaption": { "type": "string", "maxLength": 140 },
+        "bioIntro": { "type": "string", "maxLength": 500 },
+        "bioParagraphs": { "type": "array", "description": "Bounded list (max 16) of bio paragraphs." },
+        "philosophyQuote": { "type": "string", "maxLength": 500 },
+        "capabilities": { "type": "array", "description": "Bounded list (max 12) of capability groups." },
+        "education": { "type": "array", "description": "Bounded list (max 12) of education items." },
+        "recognition": { "type": "array", "description": "Bounded list (max 20) of recognition items." },
+        "projectCategories": { "type": "array", "description": "Optional bounded list (max 20) of project category names." },
+        "blogCategories": { "type": "array", "description": "Optional bounded list (max 20) of blog category names." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
       },
-      "required": ["likesCount"]
+      "required": [
+        "name", "monogram", "role", "location", "availability",
+        "heroHeadline", "heroSubheadline", "heroImage", "heroImageAlt", "heroCaption",
+        "bioIntro", "bioParagraphs", "philosophyQuote", "capabilities",
+        "education", "recognition", "updatedAt"
+      ]
     },
-    "Comment": {
-      "title": "Post Comment",
-      "description": "A comment left by a visitor on a post.",
+    "SiteContact": {
+      "title": "SiteContact",
+      "description": "Public contact page details and social links.",
       "type": "object",
       "properties": {
-        "authorName": {
-          "type": "string",
-          "description": "The name provided by the visitor."
-        },
-        "content": {
-          "type": "string",
-          "description": "The text content of the comment."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Server timestamp of when the comment was posted."
-        }
+        "headline": { "type": "string", "maxLength": 200 },
+        "lead": { "type": "string", "maxLength": 500 },
+        "email": { "type": "string", "maxLength": 160 },
+        "responseNote": { "type": "string", "maxLength": 200 },
+        "locationNote": { "type": "string", "maxLength": 160 },
+        "socials": { "type": "array", "description": "Bounded list (max 12) of social links." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
       },
-      "required": ["authorName", "content", "createdAt"]
+      "required": ["headline", "lead", "email", "responseNote", "locationNote", "socials", "updatedAt"]
     },
-    "Message": {
-      "title": "Direct Message",
-      "description": "A direct message sent from the contact form.",
+    "ExperienceItem": {
+      "title": "ExperienceItem",
+      "description": "Career role entry displayed on /experience.",
       "type": "object",
       "properties": {
-        "name": { "type": "string" },
-        "email": { "type": "string" },
-        "message": { "type": "string" },
+        "order": { "type": "number" },
+        "period": { "type": "string", "maxLength": 60 },
+        "role": { "type": "string", "maxLength": 120 },
+        "organization": { "type": "string", "maxLength": 140 },
+        "location": { "type": "string", "maxLength": 100 },
+        "discipline": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "highlights": { "type": "array", "description": "Bounded list (max 10) of bullet strings." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["order", "period", "role", "organization", "location", "discipline", "summary", "highlights", "updatedAt"]
+    },
+    "ProjectItem": {
+      "title": "ProjectItem",
+      "description": "Research and project monograph shown on /works and /works/:slug.",
+      "type": "object",
+      "properties": {
+        "order": { "type": "number" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "index": { "type": "string", "maxLength": 6 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 180 },
+        "year": { "type": "string", "maxLength": 20 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "role": { "type": "string", "maxLength": 100 },
+        "location": { "type": "string", "maxLength": 100 },
+        "stack": { "type": "string", "maxLength": 240 },
+        "image": { "type": "string", "maxLength": 600 },
+        "imageAlt": { "type": "string", "maxLength": 220 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "problem": { "type": "string", "maxLength": 2000 },
+        "approach": { "type": "string", "maxLength": 2000 },
+        "architecture": { "type": "string", "maxLength": 2000 },
+        "outcome": { "type": "string", "maxLength": 2000 },
+        "metrics": { "type": "array", "description": "Bounded list (max 6) of metric objects." },
+        "liveUrl": { "type": "string", "maxLength": 600 },
+        "repoUrl": { "type": "string", "maxLength": 600 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "order", "slug", "index", "title", "subtitle", "year", "category", "role",
+        "location", "stack", "image", "imageAlt", "summary", "problem", "approach",
+        "architecture", "outcome", "metrics", "liveUrl", "repoUrl", "updatedAt"
+      ]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Blog article with block-based content. Drafts are restricted strictly to admins.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "excerpt": { "type": "string", "maxLength": 400 },
+        "date": { "type": "string", "maxLength": 30 },
+        "readTime": { "type": "string", "maxLength": 40 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "blocks": { "type": "array", "description": "Bounded list (max 80) of content blocks." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "excerpt", "date", "readTime", "category", "status", "blocks", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Visual study image plate displayed on /archive.",
+      "type": "object",
+      "properties": {
+        "order": { "type": "number" },
+        "title": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "album": { "type": "string", "maxLength": 80 },
+        "albumDescription": { "type": "string", "maxLength": 600 },
+        "location": { "type": "string", "maxLength": 100 },
+        "year": { "type": "string", "maxLength": 20 },
+        "medium": { "type": "string", "maxLength": 80 },
+        "camera": { "type": "string", "maxLength": 100 },
+        "caption": { "type": "string", "maxLength": 500 },
+        "image": { "type": "string", "maxLength": 600 },
+        "imageAlt": { "type": "string", "maxLength": 220 },
+        "aspect": { "type": "string", "enum": ["landscape", "portrait"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["order", "title", "location", "year", "medium", "camera", "caption", "image", "imageAlt", "aspect", "updatedAt"]
+    },
+    "ExtracurricularItem": {
+      "title": "ExtracurricularItem",
+      "description": "Community, speaking, mentorship, or print work displayed on /archive.",
+      "type": "object",
+      "properties": {
+        "order": { "type": "number" },
+        "category": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "period": { "type": "string", "maxLength": 60 },
+        "organization": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 600 },
+        "linkLabel": { "type": "string", "maxLength": 60 },
+        "linkUrl": { "type": "string", "maxLength": 600 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["order", "category", "title", "period", "organization", "description", "linkLabel", "linkUrl", "updatedAt"]
+    },
+    "BlogComment": {
+      "title": "BlogComment",
+      "description": "Public reader comment attached to a published blog post. Contains no PII.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postSlug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "content": { "type": "string", "minLength": 3, "maxLength": 1500 },
         "createdAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["name", "email", "message", "createdAt"]
+      "required": ["postId", "postSlug", "name", "content", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Private visitor inquiry submitted via /contact. Contains PII; strictly admin-only read and delete.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "createdAt"]
+    },
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Trusted admin allowlist document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "grantedAt"]
+    },
+    "AdminPasswordLock": {
+      "title": "AdminPasswordLock",
+      "description": "Salted scrypt hash for the secondary /admin password lock. Strictly admin-only read and write.",
+      "type": "object",
+      "properties": {
+        "algo": { "type": "string", "enum": ["scrypt-v1"] },
+        "salt": { "type": "string", "minLength": 32, "maxLength": 64, "pattern": "^[a-f0-9]+$" },
+        "hash": { "type": "string", "minLength": 128, "maxLength": 128, "pattern": "^[a-f0-9]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["algo", "salt", "hash", "updatedAt"]
     }
   },
   "firestore": {
-    "posts/{postId}": {
-      "schema": "Post",
-      "description": "The root post document interaction node."
+    "/siteConfig/profile": {
+      "schema": { "$ref": "#/entities/SiteProfile" },
+      "description": "Single document storing hero and background profile content."
     },
-    "posts/{postId}/comments": {
-      "schema": "Comment",
-      "description": "A subcollection of broadcasts for a specific post."
+    "/siteConfig/contact": {
+      "schema": { "$ref": "#/entities/SiteContact" },
+      "description": "Single document storing public contact page details and social links."
     },
-    "messages/{messageId}": {
-      "schema": "Message",
-      "description": "Direct contact form submissions."
+    "/experience/{itemId}": {
+      "schema": { "$ref": "#/entities/ExperienceItem" },
+      "description": "Ordered career experience ledger entries."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectItem" },
+      "description": "Ordered research and project monographs."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Blog articles; published posts are publicly readable, drafts are admin-only."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Ordered photographic gallery plates."
+    },
+    "/extracurriculars/{itemId}": {
+      "schema": { "$ref": "#/entities/ExtracurricularItem" },
+      "description": "Ordered extracurricular and community entries."
+    },
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/BlogComment" },
+      "description": "Public comments on published blog posts."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Private visitor inquiries with PII; public create, strictly admin-only read and delete."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Read-only admin membership records keyed by UID."
+    },
+    "/adminConfig/lock": {
+      "schema": { "$ref": "#/entities/AdminPasswordLock" },
+      "description": "Single document storing the salted scrypt hash for the /admin password gate."
     }
   }
 }

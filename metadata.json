@@ -1,5 +1,6 @@
 {
-  "name": "Syed Irfan",
-  "description": "Personal website of Syed Irfan, focused on AI-powered solutions and machine learning.",
-  "requestFramePermissions": []
+  "name": "Arjun Mehta — Systems & Product Engineer",
+  "description": "Minimalist multi-page personal portfolio, engineering monograph, blog, and visual archive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

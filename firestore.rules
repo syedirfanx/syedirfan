@@ -1,18 +1,15 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    // 0. Global Safety Net
+    // Pillar 1 / Global Safety Net: Default deny all unmatched paths
     match /{document=**} {
       allow read, write: if false;
     }
 
-    // --- Global Helpers ---
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
+    // ---------- Global Primitives ----------
     function isValidId(id) {
-      return id is string && id.size() > 0 && id.size() <= 128;
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
     function incoming() {
@@ -23,41 +20,373 @@ service cloud.firestore {
       return resource.data;
     }
 
-    // --- Validation Blueprints ---
-    function isValidPost(data) {
-      return data.likesCount is int;
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'syed111042@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isShortString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isBoundedStringList(arr, maxItems, maxItemLen) {
+      return arr is list &&
+        arr.size() <= maxItems &&
+        (arr.size() == 0 || (arr[0] is string && arr[0].size() <= maxItemLen));
+    }
+
+    function isBoundedMapList(arr, maxItems) {
+      return arr is list &&
+        arr.size() <= maxItems &&
+        (arr.size() == 0 || arr[0] is map);
+    }
+
+    function isSlug(val) {
+      return val is string && val.size() >= 1 && val.size() <= 80 && val.matches('^[a-z0-9\\-]+$');
+    }
+
+    function isValidEmail(val) {
+      return val is string && val.size() >= 5 && val.size() <= 160 && val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    // ---------- Validation Blueprints ----------
+    function isValidSiteProfile(data) {
+      return data.keys().hasAll([
+          'name', 'monogram', 'role', 'location', 'availability',
+          'heroHeadline', 'heroSubheadline', 'heroImage', 'heroImageAlt', 'heroCaption',
+          'bioIntro', 'bioParagraphs', 'philosophyQuote', 'capabilities',
+          'education', 'recognition', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'monogram', 'role', 'location', 'availability',
+          'heroHeadline', 'heroSubheadline', 'heroImage', 'heroImageAlt', 'heroCaption',
+          'bioIntro', 'bioParagraphs', 'philosophyQuote', 'capabilities',
+          'education', 'recognition', 'projectCategories', 'blogCategories', 'updatedAt'
+        ]) &&
+        isShortString(data.name, 1, 100) &&
+        isShortString(data.monogram, 1, 6) &&
+        isShortString(data.role, 0, 120) &&
+        isShortString(data.location, 0, 120) &&
+        isShortString(data.availability, 0, 240) &&
+        isShortString(data.heroHeadline, 0, 200) &&
+        isShortString(data.heroSubheadline, 0, 500) &&
+        isShortString(data.heroImage, 0, 600) &&
+        isShortString(data.heroImageAlt, 0, 220) &&
+        isShortString(data.heroCaption, 0, 140) &&
+        isShortString(data.bioIntro, 0, 500) &&
+        isBoundedStringList(data.bioParagraphs, 16, 2000) &&
+        isShortString(data.philosophyQuote, 0, 500) &&
+        isBoundedMapList(data.capabilities, 12) &&
+        isBoundedMapList(data.education, 12) &&
+        isBoundedStringList(data.recognition, 20, 300) &&
+        (!('projectCategories' in data) || isBoundedStringList(data.projectCategories, 20, 60)) &&
+        (!('blogCategories' in data) || isBoundedStringList(data.blogCategories, 20, 60)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSiteContact(data) {
+      return data.keys().hasAll([
+          'headline', 'lead', 'email', 'responseNote', 'locationNote', 'socials', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'headline', 'lead', 'email', 'responseNote', 'locationNote', 'socials', 'updatedAt'
+        ]) &&
+        isShortString(data.headline, 0, 200) &&
+        isShortString(data.lead, 0, 500) &&
+        isShortString(data.email, 0, 160) &&
+        isShortString(data.responseNote, 0, 200) &&
+        isShortString(data.locationNote, 0, 160) &&
+        isBoundedMapList(data.socials, 12) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidExperienceItem(data) {
+      return data.keys().hasAll([
+          'order', 'period', 'role', 'organization', 'location',
+          'discipline', 'summary', 'highlights', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'order', 'period', 'role', 'organization', 'location',
+          'discipline', 'summary', 'highlights', 'updatedAt'
+        ]) &&
+        data.order is number &&
+        isShortString(data.period, 0, 60) &&
+        isShortString(data.role, 0, 120) &&
+        isShortString(data.organization, 0, 140) &&
+        isShortString(data.location, 0, 100) &&
+        isShortString(data.discipline, 0, 80) &&
+        isShortString(data.summary, 0, 600) &&
+        isBoundedStringList(data.highlights, 10, 400) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProjectItem(data) {
+      return data.keys().hasAll([
+          'order', 'slug', 'index', 'title', 'subtitle', 'year', 'category', 'role',
+          'location', 'stack', 'image', 'imageAlt', 'summary', 'problem', 'approach',
+          'architecture', 'outcome', 'metrics', 'liveUrl', 'repoUrl', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'order', 'slug', 'index', 'title', 'subtitle', 'year', 'category', 'role',
+          'location', 'stack', 'image', 'imageAlt', 'summary', 'problem', 'approach',
+          'architecture', 'outcome', 'metrics', 'liveUrl', 'repoUrl', 'updatedAt'
+        ]) &&
+        data.order is number &&
+        isSlug(data.slug) &&
+        isShortString(data.index, 0, 6) &&
+        isShortString(data.title, 1, 120) &&
+        isShortString(data.subtitle, 0, 180) &&
+        isShortString(data.year, 0, 20) &&
+        isShortString(data.category, 1, 60) &&
+        isShortString(data.role, 0, 100) &&
+        isShortString(data.location, 0, 100) &&
+        isShortString(data.stack, 0, 240) &&
+        isShortString(data.image, 0, 600) &&
+        isShortString(data.imageAlt, 0, 220) &&
+        isShortString(data.summary, 0, 600) &&
+        isShortString(data.problem, 0, 2000) &&
+        isShortString(data.approach, 0, 2000) &&
+        isShortString(data.architecture, 0, 2000) &&
+        isShortString(data.outcome, 0, 2000) &&
+        isBoundedMapList(data.metrics, 6) &&
+        isShortString(data.liveUrl, 0, 600) &&
+        isShortString(data.repoUrl, 0, 600) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBlogPost(data) {
+      return data.keys().hasAll([
+          'slug', 'title', 'excerpt', 'date', 'readTime', 'category', 'status', 'blocks', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'slug', 'title', 'excerpt', 'date', 'readTime', 'category', 'status', 'blocks', 'updatedAt'
+        ]) &&
+        isSlug(data.slug) &&
+        isShortString(data.title, 1, 180) &&
+        isShortString(data.excerpt, 0, 400) &&
+        isShortString(data.date, 0, 30) &&
+        isShortString(data.readTime, 0, 40) &&
+        isShortString(data.category, 1, 60) &&
+        (data.status in ['published', 'draft']) &&
+        isBoundedMapList(data.blocks, 80) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll([
+          'order', 'title', 'location', 'year', 'medium', 'camera',
+          'caption', 'image', 'imageAlt', 'aspect', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'order', 'title', 'album', 'albumDescription', 'location', 'year', 'medium', 'camera',
+          'caption', 'image', 'imageAlt', 'aspect', 'updatedAt'
+        ]) &&
+        data.order is number &&
+        isShortString(data.title, 0, 120) &&
+        (!('album' in data) || isShortString(data.album, 0, 80)) &&
+        (!('albumDescription' in data) || isShortString(data.albumDescription, 0, 600)) &&
+        isShortString(data.location, 0, 100) &&
+        isShortString(data.year, 0, 20) &&
+        isShortString(data.medium, 0, 80) &&
+        isShortString(data.camera, 0, 100) &&
+        isShortString(data.caption, 0, 500) &&
+        isShortString(data.image, 0, 600) &&
+        isShortString(data.imageAlt, 0, 220) &&
+        (data.aspect in ['landscape', 'portrait']) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidExtracurricularItem(data) {
+      return data.keys().hasAll([
+          'order', 'category', 'title', 'period', 'organization',
+          'description', 'linkLabel', 'linkUrl', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'order', 'category', 'title', 'period', 'organization',
+          'description', 'linkLabel', 'linkUrl', 'updatedAt'
+        ]) &&
+        data.order is number &&
+        isShortString(data.category, 0, 60) &&
+        isShortString(data.title, 1, 140) &&
+        isShortString(data.period, 0, 60) &&
+        isShortString(data.organization, 0, 140) &&
+        isShortString(data.description, 0, 600) &&
+        isShortString(data.linkLabel, 0, 60) &&
+        isShortString(data.linkUrl, 0, 600) &&
+        data.updatedAt is timestamp;
     }
 
     function isValidComment(data) {
-      return data.authorName is string 
-        && data.content is string 
-        && data.createdAt is timestamp;
+      return data.keys().hasAll(['postId', 'postSlug', 'name', 'content', 'createdAt']) &&
+        data.keys().hasOnly(['postId', 'postSlug', 'name', 'content', 'createdAt']) &&
+        isValidId(data.postId) &&
+        isSlug(data.postSlug) &&
+        isShortString(data.name, 2, 80) &&
+        isShortString(data.content, 3, 1500) &&
+        data.createdAt is timestamp;
     }
 
-    function isValidMessage(data) {
-      return data.name is string && data.name.size() > 0
-        && data.email is string && data.email.size() > 0
-        && data.message is string && data.message.size() > 0
-        && data.createdAt is timestamp;
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['name', 'email', 'subject', 'message', 'createdAt']) &&
+        data.keys().hasOnly(['name', 'email', 'subject', 'message', 'createdAt']) &&
+        isShortString(data.name, 2, 120) &&
+        isValidEmail(data.email) &&
+        isShortString(data.subject, 0, 160) &&
+        isShortString(data.message, 10, 3000) &&
+        data.createdAt is timestamp;
     }
 
-    // --- Posts ---
+    function isValidAdminPasswordLock(data) {
+      return data.keys().hasAll(['algo', 'salt', 'hash', 'updatedAt']) &&
+        data.keys().hasOnly(['algo', 'salt', 'hash', 'updatedAt']) &&
+        data.algo == 'scrypt-v1' &&
+        data.salt is string && data.salt.size() >= 32 && data.salt.size() <= 64 &&
+        data.salt.matches('^[a-f0-9]+$') &&
+        data.hash is string && data.hash.size() == 128 &&
+        data.hash.matches('^[a-f0-9]+$') &&
+        data.updatedAt is timestamp;
+    }
+
+    // ---------- Admins Allowlist (Read Self Only; Managed Outside Client) ----------
+    match /admins/{uid} {
+      allow get: if isVerifiedUser() && isValidId(uid) && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // ---------- Admin Password Lock (Strictly Admin Read/Write; Salted Scrypt Hash) ----------
+    match /adminConfig/lock {
+      allow get: if isVerifiedUser() && isAdmin();
+      allow list: if false;
+      allow create: if isVerifiedUser() && isValidAdminPasswordLock(incoming()) && incoming().updatedAt == request.time && isAdmin();
+      allow update: if isVerifiedUser() && isValidAdminPasswordLock(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['algo', 'salt', 'hash', 'updatedAt']) && isAdmin();
+      allow delete: if false;
+    }
+
+    // ---------- Site Configuration (Public Read, Admin Write) ----------
+    match /siteConfig/profile {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isVerifiedUser() && isValidSiteProfile(incoming()) && incoming().updatedAt == request.time && isAdmin();
+      allow update: if isVerifiedUser() && isValidSiteProfile(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'monogram', 'role', 'location', 'availability',
+          'heroHeadline', 'heroSubheadline', 'heroImage', 'heroImageAlt', 'heroCaption',
+          'bioIntro', 'bioParagraphs', 'philosophyQuote', 'capabilities',
+          'education', 'recognition', 'projectCategories', 'blogCategories', 'updatedAt'
+        ]) && isAdmin();
+      allow delete: if false;
+    }
+
+    match /siteConfig/contact {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isVerifiedUser() && isValidSiteContact(incoming()) && incoming().updatedAt == request.time && isAdmin();
+      allow update: if isVerifiedUser() && isValidSiteContact(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'headline', 'lead', 'email', 'responseNote', 'locationNote', 'socials', 'updatedAt'
+        ]) && isAdmin();
+      allow delete: if false;
+    }
+
+    // ---------- Experience Ledger ----------
+    match /experience/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isVerifiedUser() && isValidId(itemId) && isValidExperienceItem(incoming()) && incoming().updatedAt == request.time && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(itemId) && isValidExperienceItem(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'order', 'period', 'role', 'organization', 'location',
+          'discipline', 'summary', 'highlights', 'updatedAt'
+        ]) && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(itemId) && isAdmin();
+    }
+
+    // ---------- Research & Projects ----------
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId);
+      allow list: if true;
+      allow create: if isVerifiedUser() && isValidId(projectId) && isValidProjectItem(incoming()) && incoming().updatedAt == request.time && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(projectId) && isValidProjectItem(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'order', 'slug', 'index', 'title', 'subtitle', 'year', 'category', 'role',
+          'location', 'stack', 'image', 'imageAlt', 'summary', 'problem', 'approach',
+          'architecture', 'outcome', 'metrics', 'liveUrl', 'repoUrl', 'updatedAt'
+        ]) && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(projectId) && isAdmin();
+    }
+
+    // ---------- Blog Posts (Drafts Strictly Restricted to Admin) ----------
     match /posts/{postId} {
-      allow read: if true;
-      allow create: if isValidPost(incoming());
-      allow update: if isValidPost(incoming());
+      allow get: if isValidId(postId) && (existing().status == 'published' || isAdmin());
+      allow list: if existing().status == 'published' || isAdmin();
+      allow create: if isVerifiedUser() && isValidId(postId) && isValidBlogPost(incoming()) && incoming().updatedAt == request.time && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(postId) && isValidBlogPost(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'title', 'excerpt', 'date', 'readTime', 'category', 'status', 'blocks', 'updatedAt'
+        ]) && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(postId) && isAdmin();
     }
 
-    // --- Comments ---
-    match /posts/{postId}/comments/{commentId} {
-      allow read: if true;
-      allow create: if isValidComment(incoming());
+    // ---------- Visual Archive Gallery ----------
+    match /gallery/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isVerifiedUser() && isValidId(itemId) && isValidGalleryItem(incoming()) && incoming().updatedAt == request.time && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(itemId) && isValidGalleryItem(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'order', 'title', 'album', 'albumDescription', 'location', 'year', 'medium', 'camera',
+          'caption', 'image', 'imageAlt', 'aspect', 'updatedAt'
+        ]) && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(itemId) && isAdmin();
     }
 
-    // --- Messages ---
-    match /messages/{messageId} {
-      allow read: if true;
-      allow create: if isValidMessage(incoming());
+    // ---------- Extracurriculars ----------
+    match /extracurriculars/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isVerifiedUser() && isValidId(itemId) && isValidExtracurricularItem(incoming()) && incoming().updatedAt == request.time && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(itemId) && isValidExtracurricularItem(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'order', 'category', 'title', 'period', 'organization',
+          'description', 'linkLabel', 'linkUrl', 'updatedAt'
+        ]) && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(itemId) && isAdmin();
+    }
+
+    // ---------- Public Blog Comments (No PII; Must Target Existing Published Post) ----------
+    match /comments/{commentId} {
+      allow get: if isValidId(commentId) && existing().postSlug is string;
+      allow list: if existing().postSlug is string || isAdmin();
+      allow create: if isValidId(commentId) &&
+        isValidComment(incoming()) &&
+        incoming().createdAt == request.time &&
+        exists(/databases/$(database)/documents/posts/$(incoming().postId)) &&
+        get(/databases/$(database)/documents/posts/$(incoming().postId)).data.status == 'published' &&
+        get(/databases/$(database)/documents/posts/$(incoming().postId)).data.slug == incoming().postSlug;
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(commentId) && isAdmin();
+    }
+
+    // ---------- Private Contact Inquiries (PII Isolated: Public Create, Admin Read/Delete) ----------
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(inquiryId) &&
+        isValidInquiry(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(inquiryId) && isAdmin();
     }
   }
 }

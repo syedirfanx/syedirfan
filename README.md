@@ -1,28 +1,20 @@
-# Syed Irfan's Personal Website & Portfolio
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-A modern, responsive static portfolio and personal website showcasing academic research, professional experience, project portfolios, and visual life stories.
+# Run and deploy your AI Studio app
 
-## Highlights
+This contains everything you need to run your app locally.
 
-- **Home & Biography**: Overview of projects, skills, and research background.
-- **Academic & Research**: Academic achievements, research focus areas, and publications.
-- **Experience**: Detailed career timeline and key achievements.
-- **The Person**: Interests and personal reflections.
-- **The Odyssey**: An interactive photo gallery and travelogue organized into curated photo albums.
-- **Blog**: Personal essays, tech insights, and thoughts.
-- **Contact**: Direct contact form and social links.
+View your app in AI Studio: https://ai.studio/apps/0708a829-94c0-4d32-b9c1-6801952d50ee
 
----
+## Run Locally
 
-## Tech Stack
+**Prerequisites:**  Node.js
 
-- **HTML5 & Vanilla JavaScript**
-- **Tailwind CSS (CDN)**
-- **Lucide Icons**
-- **Vite**
 
----
-
-## License
-
-Distributed under the MIT License. See `LICENSE` for more information.
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`
