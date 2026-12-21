@@ -19,6 +19,12 @@ export interface CapabilityGroup {
   items: string;
 }
 
+export interface MusicTrack {
+  id: string;
+  spotifyUrl: string;
+  note?: string;
+}
+
 export interface ProfileData {
   name: string;
   monogram: string;
@@ -38,6 +44,7 @@ export interface ProfileData {
   recognition: string[];
   projectCategories?: string[];
   blogCategories?: string[];
+  music?: MusicTrack[];
 }
 
 export interface ExperienceItem {

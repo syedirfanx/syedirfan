@@ -32,6 +32,7 @@ import type {
   SocialLink,
 } from '../types/site.ts';
 import { db, handleFirestoreError, OperationType } from './firebase.ts';
+import { parseSpotifyLink } from './spotify.ts';
 
 function sanitizeText(value: unknown, maxLen: number): string {
   if (typeof value !== 'string') return '';
@@ -147,6 +148,22 @@ function serializeProfile(profile: ProfileData) {
                 .filter(Boolean)
             )
           ),
+        }
+      : {}),
+    ...(profile.music !== undefined
+      ? {
+          music: profile.music
+            .slice(0, 6)
+            .map((track, idx) => {
+              const parsed = parseSpotifyLink(track.spotifyUrl);
+              const normalizedUrl = parsed ? parsed.canonicalUrl : sanitizeUrl(track.spotifyUrl);
+              return {
+                id: sanitizeId(track.id, 'mus', idx),
+                spotifyUrl: normalizedUrl,
+                note: sanitizeText(track.note, 200),
+              };
+            })
+            .filter((t) => Boolean(t.spotifyUrl)),
         }
       : {}),
     updatedAt: serverTimestamp(),
@@ -473,6 +490,21 @@ export async function saveAdminContentToFirestore(
       ...next.profile,
       name: sanitizeText(next.profile.name, 100) || 'Portfolio',
       monogram: sanitizeText(next.profile.monogram, 6) || 'SI',
+      ...(next.profile.music !== undefined
+        ? {
+            music: next.profile.music
+              .slice(0, 6)
+              .map((track, idx) => {
+                const parsed = parseSpotifyLink(track.spotifyUrl);
+                return {
+                  id: sanitizeId(track.id, 'mus', idx),
+                  spotifyUrl: parsed ? parsed.canonicalUrl : sanitizeUrl(track.spotifyUrl),
+                  note: sanitizeText(track.note, 200),
+                };
+              })
+              .filter((t) => Boolean(t.spotifyUrl)),
+          }
+        : {}),
     },
     contact: next.contact,
     experience: next.experience.slice(0, 30).map((item, idx) => ({

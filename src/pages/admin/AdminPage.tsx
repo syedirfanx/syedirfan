@@ -39,6 +39,7 @@ import {
   type AdminPasswordLock,
 } from '../../lib/firestoreStore.ts';
 import { slugify } from '../../lib/router.ts';
+import { parseSpotifyLink } from '../../lib/spotify.ts';
 import type {
   BlogComment,
   ContactMessage,
@@ -2302,7 +2303,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
           return (
           <div className="space-y-8">
             <EditorSection
-              title="Visual Studies (Albums)"
+              title="Gallery (Albums)"
               description="Each album shows as a single thumbnail on /archive. Add photos and captions inside each album."
               action={
                 <button
@@ -2585,6 +2586,133 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                 </div>
               )}
             </EditorSection>
+
+            {(() => {
+              const musicList = draft.profile.music || [];
+              const updateMusicList = (nextMusic: typeof musicList) =>
+                setDraft({
+                  ...draft,
+                  profile: {
+                    ...draft.profile,
+                    music: nextMusic.slice(0, 6),
+                  },
+                });
+
+              return (
+                <EditorSection
+                  title="Recently Playing (Music)"
+                  description="Add up to 6 Spotify tracks, albums, or playlists to play on-site previews in /archive."
+                  action={
+                    <button
+                      type="button"
+                      disabled={musicList.length >= 6}
+                      onClick={() =>
+                        updateMusicList([
+                          ...musicList,
+                          {
+                            id: `mus-${Date.now()}`,
+                            spotifyUrl: '',
+                            note: '',
+                          },
+                        ])
+                      }
+                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F4F2FF] hover:border-[#00E5FF] hover:text-[#00E5FF] disabled:opacity-40 cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4" /> Add Track ({musicList.length}/6)
+                    </button>
+                  }
+                >
+                  {musicList.length === 0 ? (
+                    <p className="text-sm text-[#9F97BD]">
+                      No music tracks yet. Click &ldquo;Add Track&rdquo; and paste any open.spotify.com share link.
+                    </p>
+                  ) : (
+                    <div className="space-y-4">
+                      {musicList.map((track, idx) => {
+                        const parsed = parseSpotifyLink(track.spotifyUrl);
+                        return (
+                          <div
+                            key={track.id}
+                            {...getDragTargetProps('music', idx, musicList, updateMusicList)}
+                            className={`p-4 sm:p-5 border bg-[#090814] space-y-4 transition-colors ${
+                              isDragHighlighted('music', idx) ? 'border-[#00E5FF]' : 'border-[#262040]'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-4">
+                              <div className="flex items-center gap-3 min-w-0">
+                                <span className="font-tabular text-sm font-medium text-[#00E5FF]">
+                                  Track {String(idx + 1).padStart(2, '0')}
+                                </span>
+                                <span className="text-xs font-medium text-[#9F97BD] truncate">
+                                  {parsed
+                                    ? `Spotify ${parsed.type} ready for preview`
+                                    : track.spotifyUrl.trim()
+                                      ? 'Invalid Spotify URL — use open.spotify.com/track/...'
+                                      : 'Paste a Spotify share link'}
+                                </span>
+                              </div>
+                              <div className="flex items-center gap-1 shrink-0">
+                                {renderDragHandle('music', idx, `track ${idx + 1}`)}
+                                <button
+                                  type="button"
+                                  aria-label="Move track up"
+                                  onClick={() => updateMusicList(moveItem(musicList, idx, -1))}
+                                  disabled={idx === 0}
+                                  className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                                >
+                                  <ArrowUp className="w-4 h-4" />
+                                </button>
+                                <button
+                                  type="button"
+                                  aria-label="Move track down"
+                                  onClick={() => updateMusicList(moveItem(musicList, idx, 1))}
+                                  disabled={idx === musicList.length - 1}
+                                  className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                                >
+                                  <ArrowDown className="w-4 h-4" />
+                                </button>
+                                <button
+                                  type="button"
+                                  aria-label="Delete track"
+                                  onClick={() => updateMusicList(musicList.filter((m) => m.id !== track.id))}
+                                  className="p-1.5 text-[#9F97BD] hover:text-[#FF6B9E] cursor-pointer"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                              <FieldInput
+                                label="Spotify Share Link"
+                                type="url"
+                                value={track.spotifyUrl}
+                                placeholder="https://open.spotify.com/track/..."
+                                onChange={(val) => {
+                                  const next = [...musicList];
+                                  next[idx] = { ...track, spotifyUrl: val };
+                                  updateMusicList(next);
+                                }}
+                              />
+                              <FieldInput
+                                label="Note (Optional)"
+                                value={track.note || ''}
+                                placeholder="e.g. On repeat while building"
+                                onChange={(val) => {
+                                  const next = [...musicList];
+                                  next[idx] = { ...track, note: val };
+                                  updateMusicList(next);
+                                }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </EditorSection>
+              );
+            })()}
 
             <EditorSection
               title="Beyond Code (Extracurriculars)"

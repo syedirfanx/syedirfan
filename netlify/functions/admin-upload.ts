@@ -1,5 +1,5 @@
 import { getStore } from '@netlify/blobs';
-import type { Config, Context } from '@netlify/functions';
+import type { Context } from '@netlify/functions';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 const ADMIN_EMAIL = 'syed111042@gmail.com';
@@ -9,10 +9,6 @@ const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 const JWKS = createRemoteJWKSet(
   new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com')
 );
-
-export const config: Config = {
-  path: ['/api/admin/upload', '/.netlify/functions/admin-upload'],
-};
 
 function jsonResponse(body: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -137,7 +133,7 @@ export default async function handler(req: Request, _context: Context): Promise<
 
     return jsonResponse(
       {
-        url: `/api/media/${safeName}`,
+        url: `/.netlify/functions/media?key=${safeName}`,
         mimeType: detected.mime,
         size: bytes.length,
       },

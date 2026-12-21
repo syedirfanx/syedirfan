@@ -71,7 +71,7 @@ service cloud.firestore {
           'name', 'monogram', 'role', 'location', 'availability',
           'heroHeadline', 'heroSubheadline', 'heroImage', 'heroImageAlt', 'heroCaption',
           'bioIntro', 'bioParagraphs', 'philosophyQuote', 'capabilities',
-          'education', 'recognition', 'projectCategories', 'blogCategories', 'updatedAt'
+          'education', 'recognition', 'projectCategories', 'blogCategories', 'music', 'updatedAt'
         ]) &&
         isShortString(data.name, 1, 100) &&
         isShortString(data.monogram, 1, 6) &&
@@ -91,6 +91,7 @@ service cloud.firestore {
         isBoundedStringList(data.recognition, 20, 300) &&
         (!('projectCategories' in data) || isBoundedStringList(data.projectCategories, 20, 60)) &&
         (!('blogCategories' in data) || isBoundedStringList(data.blogCategories, 20, 60)) &&
+        (!('music' in data) || isBoundedMapList(data.music, 6)) &&
         data.updatedAt is timestamp;
     }
 
@@ -283,7 +284,7 @@ service cloud.firestore {
           'name', 'monogram', 'role', 'location', 'availability',
           'heroHeadline', 'heroSubheadline', 'heroImage', 'heroImageAlt', 'heroCaption',
           'bioIntro', 'bioParagraphs', 'philosophyQuote', 'capabilities',
-          'education', 'recognition', 'projectCategories', 'blogCategories', 'updatedAt'
+          'education', 'recognition', 'projectCategories', 'blogCategories', 'music', 'updatedAt'
         ]) && isAdmin();
       allow delete: if false;
     }

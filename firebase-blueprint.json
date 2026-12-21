@@ -23,6 +23,7 @@
         "recognition": { "type": "array", "description": "Bounded list (max 20) of recognition items." },
         "projectCategories": { "type": "array", "description": "Optional bounded list (max 20) of project category names." },
         "blogCategories": { "type": "array", "description": "Optional bounded list (max 20) of blog category names." },
+        "music": { "type": "array", "description": "Optional bounded list (max 6) of recently playing Spotify tracks." },
         "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last update." }
       },
       "required": [
