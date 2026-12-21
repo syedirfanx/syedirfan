@@ -126,7 +126,7 @@ export default async function handler(req: Request, _context: Context): Promise<
     }
 
     const safeName = `${crypto.randomUUID()}.${detected.ext}`;
-    const store = getStore('uploads');
+    const store = getStore({ name: 'uploads', consistency: 'strong' });
     const payloadBuffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
     await store.set(safeName, payloadBuffer, {
       metadata: {
@@ -135,10 +135,9 @@ export default async function handler(req: Request, _context: Context): Promise<
       },
     });
 
-    const origin = new URL(req.url).origin;
     return jsonResponse(
       {
-        url: `${origin}/uploads/${safeName}`,
+        url: `/api/media/${safeName}`,
         mimeType: detected.mime,
         size: bytes.length,
       },
