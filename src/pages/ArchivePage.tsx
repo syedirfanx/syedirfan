@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MediaPlate } from '../components/MediaPlate.tsx';
+import { SpotifyPreviewGrid } from '../components/SpotifyPreviewGrid.tsx';
 import { isSafeHref } from '../lib/router.ts';
 import { parseSpotifyLink } from '../lib/spotify.ts';
 import type { GalleryItem, SiteContent } from '../types/site.ts';
@@ -219,13 +220,7 @@ export function ArchivePage({ content }: ArchivePageProps) {
       {(() => {
         const musicTracks = (content.profile.music || [])
           .slice(0, 6)
-          .map((track) => ({
-            track,
-            parsed: parseSpotifyLink(track.spotifyUrl),
-          }))
-          .filter((entry): entry is { track: NonNullable<typeof entry.track>; parsed: NonNullable<typeof entry.parsed> } =>
-            Boolean(entry.parsed)
-          );
+          .filter((track) => Boolean(parseSpotifyLink(track.spotifyUrl)));
 
         return (
           <section className="mt-16 sm:mt-24 pt-10 sm:pt-14 border-t border-[#262040]">
@@ -238,33 +233,7 @@ export function ArchivePage({ content }: ArchivePageProps) {
               </span>
             </div>
 
-            {musicTracks.length === 0 ? (
-              <p className="text-[15px] text-[#B4ADD1] py-4">No tracks added yet.</p>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                {musicTracks.map(({ track, parsed }, idx) => (
-                  <div
-                    key={track.id}
-                    className="border border-[#262040] bg-[#0E0C1C] p-3 hover:border-[#00E5FF]/55 transition-colors flex flex-col gap-2.5"
-                  >
-                    <iframe
-                      src={parsed.embedUrl}
-                      width="100%"
-                      height="152"
-                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                      loading="lazy"
-                      title={`Spotify player ${idx + 1}`}
-                      className="block w-full border-0 rounded-xl bg-[#121212]"
-                    />
-                    {track.note && (
-                      <p className="px-1 text-sm leading-[1.55] text-[#B4ADD1]">
-                        {track.note}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
+            <SpotifyPreviewGrid tracks={musicTracks} />
           </section>
         );
       })()}
