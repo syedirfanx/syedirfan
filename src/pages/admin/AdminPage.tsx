@@ -858,7 +858,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     key={item.label}
                     type="button"
                     onClick={() => setActiveTab(item.tab)}
-                    className="p-4 border border-[#221D3D] text-left text-sm text-[#F4F2FF] hover:border-[#FF2E88] hover:text-[#FF2E88] transition-colors cursor-pointer"
+                    className="p-4 border border-[#262040] text-left text-sm text-[#F4F2FF] hover:border-[#FF2E88] hover:text-[#FF2E88] transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -1032,7 +1032,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                       setDraft({ ...draft, profile: { ...draft.profile, capabilities: next } })
                     )}
                     className={`p-4 border bg-[#090814] space-y-3 transition-colors ${
-                      isDragHighlighted('capabilities', idx) ? 'border-[#00E5FF]' : 'border-[#221D3D]'
+                      isDragHighlighted('capabilities', idx) ? 'border-[#00E5FF]' : 'border-[#262040]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -1158,7 +1158,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                       setDraft({ ...draft, profile: { ...draft.profile, education: next } })
                     )}
                     className={`p-4 border bg-[#090814] space-y-4 transition-colors ${
-                      isDragHighlighted('education', idx) ? 'border-[#00E5FF]' : 'border-[#221D3D]'
+                      isDragHighlighted('education', idx) ? 'border-[#00E5FF]' : 'border-[#262040]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -1313,7 +1313,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     setDraft({ ...draft, experience: next })
                   )}
                   className={`p-4 sm:p-5 border bg-[#090814] space-y-4 transition-colors ${
-                    isDragHighlighted('experience', idx) ? 'border-[#00E5FF]' : 'border-[#221D3D]'
+                    isDragHighlighted('experience', idx) ? 'border-[#00E5FF]' : 'border-[#262040]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-4">
@@ -1556,7 +1556,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               {categoryList.length === 0 ? (
                 <p className="text-sm text-[#9F97BD] py-2">No categories yet.</p>
               ) : (
-                <div className="divide-y divide-[#221D3D] border-y border-[#221D3D]">
+                <div className="divide-y divide-[#262040] border-y border-[#262040]">
                   {categoryList.map((cat, catIdx) => {
                     const usageCount = draft.projects.filter((p) => p.category === cat).length;
                     const isEditing = editingCat?.index === catIdx;
@@ -1704,7 +1704,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     setDraft({ ...draft, projects: next })
                   )}
                   className={`p-4 sm:p-5 border bg-[#090814] space-y-4 transition-colors ${
-                    isDragHighlighted('projects', idx) ? 'border-[#00E5FF]' : 'border-[#221D3D]'
+                    isDragHighlighted('projects', idx) ? 'border-[#00E5FF]' : 'border-[#262040]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-4">
@@ -2053,7 +2053,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               {blogCategoryList.length === 0 ? (
                 <p className="text-sm text-[#9F97BD] py-2">No categories yet.</p>
               ) : (
-                <div className="divide-y divide-[#221D3D] border-y border-[#221D3D]">
+                <div className="divide-y divide-[#262040] border-y border-[#262040]">
                   {blogCategoryList.map((cat, catIdx) => {
                     const usageCount = draft.posts.filter((p) => p.category === cat).length;
                     const isEditing = editingBlogCat?.index === catIdx;
@@ -2163,14 +2163,14 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               {comments.length === 0 ? (
                 <p className="text-sm text-[#9F97BD] py-2">No reader comments yet.</p>
               ) : (
-                <div className="divide-y divide-[#221D3D] border-y border-[#221D3D]">
+                <div className="divide-y divide-[#262040] border-y border-[#262040]">
                   {comments.map((cmt) => (
                     <div key={cmt.id} className="py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                       <div className="space-y-1 min-w-0">
                         <p className="text-[15px] text-[#F4F2FF] font-semibold">
                           {cmt.name}
                           <span className="mx-2 text-[#4D4378]">·</span>
-                          <span className="font-tabular text-sm font-medium text-[#00E5FF]">
+                          <span className="font-tabular text-sm font-medium text-[#FF2E88]">
                             /blog/{cmt.postSlug}
                           </span>
                         </p>
@@ -2358,7 +2358,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                           <h3 className="font-editorial text-2xl text-[#F4F2FF] truncate">
                             {group.name || 'General'}
                           </h3>
-                          <span className="font-tabular text-sm font-medium text-[#00E5FF] shrink-0">
+                          <span className="font-tabular text-sm font-medium text-[#FF2E88] shrink-0">
                             {group.itemIndices.length}{' '}
                             {group.itemIndices.length === 1 ? 'photo' : 'photos'}
                           </span>
@@ -2409,7 +2409,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                                 ],
                               })
                             }
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#00E5FF]/60 text-[#00E5FF] text-sm font-medium hover:bg-[#00E5FF]/10 hover:border-[#00E5FF] cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#FF2E88]/60 text-[#FF2E88] text-sm font-medium hover:bg-[#FF2E88]/10 hover:border-[#FF2E88] cursor-pointer"
                           >
                             <Plus className="w-4 h-4" /> Add Image
                           </button>
@@ -2461,7 +2461,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               className={`p-4 border bg-[#07060F] space-y-4 transition-colors ${
                                 isDragHighlighted('gallery', flatIdx)
                                   ? 'border-[#00E5FF]'
-                                  : 'border-[#221D3D]'
+                                  : 'border-[#262040]'
                               }`}
                             >
                               <div className="flex items-center justify-between gap-4">
@@ -2609,7 +2609,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                       setDraft({ ...draft, extracurriculars: next })
                     )}
                     className={`p-4 sm:p-5 border bg-[#090814] space-y-4 transition-colors ${
-                      isDragHighlighted('extracurriculars', idx) ? 'border-[#00E5FF]' : 'border-[#221D3D]'
+                      isDragHighlighted('extracurriculars', idx) ? 'border-[#00E5FF]' : 'border-[#262040]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-4">
@@ -2745,7 +2745,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               {messages.length === 0 ? (
                 <p className="text-sm text-[#9F97BD] py-4">No inquiries received yet.</p>
               ) : (
-                <div className="divide-y divide-[#221D3D] border-y border-[#221D3D]">
+                <div className="divide-y divide-[#262040] border-y border-[#262040]">
                   {messages.map((msg) => (
                     <div key={msg.id} className="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                       <div className="space-y-1.5 min-w-0">
@@ -2844,7 +2844,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                       setDraft({ ...draft, contact: { ...draft.contact, socials: next } })
                     )}
                     className={`p-3 border bg-[#090814] grid grid-cols-1 sm:grid-cols-12 gap-3 sm:items-end transition-colors ${
-                      isDragHighlighted('socials', idx) ? 'border-[#00E5FF]' : 'border-[#221D3D]'
+                      isDragHighlighted('socials', idx) ? 'border-[#00E5FF]' : 'border-[#262040]'
                     }`}
                   >
                     <div className="sm:col-span-3">

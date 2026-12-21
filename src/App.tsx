@@ -15,34 +15,8 @@ import type { SiteContent } from './types/site.ts';
 
 type CurtainPhase = 'idle' | 'covering' | 'revealing';
 
-function getPageTitle(route: ParsedRoute, content: SiteContent): string {
-  const brand = content.profile.name;
-  switch (route.page) {
-    case 'home':
-      return `${brand} — ${content.profile.role}`;
-    case 'background':
-      return `Background — ${brand}`;
-    case 'experience':
-      return `Experience — ${brand}`;
-    case 'works':
-      return `Research & Projects — ${brand}`;
-    case 'work-detail': {
-      const proj = content.projects.find((p) => p.slug === route.slug);
-      return proj ? `${proj.title} — ${brand}` : `Research & Projects — ${brand}`;
-    }
-    case 'blog':
-      return `Blog — ${brand}`;
-    case 'blog-detail': {
-      const post = content.posts.find((p) => p.slug === route.slug);
-      return post ? `${post.title} — ${brand}` : `Blog — ${brand}`;
-    }
-    case 'archive':
-      return `Archive — ${brand}`;
-    case 'contact':
-      return `Contact — ${brand}`;
-    case 'admin':
-      return 'Admin';
-  }
+function getPageTitle(route: ParsedRoute): string {
+  return route.page === 'admin' ? 'Admin' : 'Syed Irfan';
 }
 
 export default function App() {
@@ -69,8 +43,8 @@ export default function App() {
   }, [loadContent]);
 
   useEffect(() => {
-    document.title = getPageTitle(route, content);
-  }, [route, content]);
+    document.title = getPageTitle(route);
+  }, [route]);
 
   useEffect(() => {
     const clearTimers = () => {

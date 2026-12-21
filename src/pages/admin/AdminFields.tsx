@@ -252,4 +252,3 @@ export function EditorSection({
     </section>
   );
 }
-
