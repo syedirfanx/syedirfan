@@ -204,8 +204,20 @@ export function ImageUploadField({
           </div>
 
           <p className="text-[13px] text-[#9F97BD] truncate">
-            {hasPreview ? 'Image ready — drag a new file here or click Replace Image.' : `Drop an image here or browse. ${hint}`}
+            {hasPreview ? 'Image ready — drag a new file here, replace, or paste a URL.' : `Drop an image here, browse, or paste a URL. ${hint}`}
           </p>
+
+          <input
+            type="url"
+            value={value}
+            onChange={(e) => {
+              setError(null);
+              onChange(e.target.value);
+            }}
+            placeholder="https://... or /uploads/..."
+            aria-label={`${label} URL`}
+            className="w-full bg-[#0E0C1C] border border-[#262040] focus:border-[#00E5FF] px-3 py-1.5 text-[13px] text-[#F4F2FF] placeholder:text-[#8A82A8] outline-none transition-colors"
+          />
 
           {error && (
             <p role="alert" className="text-[13px] font-medium text-[#FF6B9E]">

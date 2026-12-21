@@ -16,6 +16,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ADMIN_EMAIL,
   auth,
+  FIREBASE_PROJECT_ID,
   FIRESTORE_DATABASE_ID,
   signInWithGoogle,
   signOutAdmin,
@@ -212,7 +213,20 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
     try {
       await signInWithGoogle();
     } catch (err) {
-      setAuthError(err instanceof Error ? err.message : 'Google sign-in failed.');
+      const code = (err as { code?: string } | null)?.code || '';
+      const rawMessage = err instanceof Error ? err.message : String(err || '');
+      if (code === 'auth/unauthorized-domain' || rawMessage.includes('auth/unauthorized-domain')) {
+        const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+        setAuthError(
+          `Domain "${host}" is not authorized for Google Sign-In yet. Add "${host}" in Firebase Console → Authentication → Settings → Authorized domains (project: ${FIREBASE_PROJECT_ID}).`
+        );
+      } else if (code === 'auth/popup-blocked') {
+        setAuthError('Sign-in popup was blocked by your browser. Please allow popups for this site and try again.');
+      } else if (code === 'auth/popup-closed-by-user') {
+        setAuthError('Sign-in popup was closed before completing.');
+      } else {
+        setAuthError(rawMessage || 'Google sign-in failed.');
+      }
     } finally {
       setAuthBusy(false);
     }

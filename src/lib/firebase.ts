@@ -13,6 +13,7 @@ import {
 import firebaseConfig from '../../firebase-applet-config.json';
 
 export const ADMIN_EMAIL = 'syed111042@gmail.com';
+export const FIREBASE_PROJECT_ID = firebaseConfig.projectId;
 export const FIRESTORE_DATABASE_ID = firebaseConfig.firestoreDatabaseId;
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);

@@ -1,6 +1,15 @@
+import { scrypt } from 'scrypt-js';
 import { getCurrentIdToken } from './firebase.ts';
 
+function isJsonResponse(res: Response): boolean {
+  const ct = res.headers.get('content-type') || '';
+  return ct.toLowerCase().includes('application/json');
+}
+
 async function readJson<T>(res: Response): Promise<T> {
+  if (!isJsonResponse(res)) {
+    throw new Error(`API_UNAVAILABLE:${res.status}`);
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const msg = (data as { error?: string }).error || `Request failed (${res.status}).`;
@@ -41,14 +50,29 @@ export async function uploadAdminImage(
     throw new Error('Please sign in again before uploading images.');
   }
   const dataBase64 = await fileToBase64(file);
-  const res = await fetch('/api/admin/upload', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${idToken}`,
-    },
-    body: JSON.stringify({ dataBase64 }),
-  });
+
+  let res: Response;
+  try {
+    res = await fetch('/api/admin/upload', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
+      body: JSON.stringify({ dataBase64 }),
+    });
+  } catch {
+    throw new Error(
+      'Direct file upload needs the Express upload server. Paste a hosted https:// image URL in the Image URL field below.'
+    );
+  }
+
+  if (!isJsonResponse(res) || res.status === 404 || res.status === 405) {
+    throw new Error(
+      'Direct file upload is unavailable on static hosting (Netlify). Paste a hosted https:// image URL in the Image URL field below.'
+    );
+  }
+
   return readJson<{ url: string; mimeType: string; size: number }>(res);
 }
 
@@ -56,6 +80,50 @@ export interface AdminPasswordLockPayload {
   algo: 'scrypt-v1';
   salt: string;
   hash: string;
+}
+
+function bytesToHex(bytes: Uint8Array): string {
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function hexToBytes(hex: string): Uint8Array {
+  const bytes = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < bytes.length; i++) {
+    bytes[i] = Number.parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  }
+  return bytes;
+}
+
+function isValidHexLock(value: unknown): value is AdminPasswordLockPayload {
+  if (!value || typeof value !== 'object') return false;
+  const obj = value as Record<string, unknown>;
+  return (
+    obj.algo === 'scrypt-v1' &&
+    typeof obj.salt === 'string' &&
+    obj.salt.length >= 32 &&
+    obj.salt.length <= 64 &&
+    /^[a-f0-9]+$/.test(obj.salt) &&
+    typeof obj.hash === 'string' &&
+    obj.hash.length === 128 &&
+    /^[a-f0-9]+$/.test(obj.hash)
+  );
+}
+
+function safeHexEqual(a: string, b: string): boolean {
+  if (a.length !== b.length || a.length === 0) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+async function clientScryptHex(password: string, saltHex: string): Promise<string> {
+  const passwordBytes = new TextEncoder().encode(password);
+  const saltBytes = hexToBytes(saltHex);
+  // Matches Node.js crypto.scryptSync default cost parameters (N=16384, r=8, p=1, dkLen=64)
+  const derived = await scrypt(passwordBytes, saltBytes, 16384, 8, 1, 64);
+  return bytesToHex(derived);
 }
 
 async function requireAuthHeaders(): Promise<Record<string, string>> {
@@ -71,29 +139,75 @@ async function requireAuthHeaders(): Promise<Record<string, string>> {
 
 export async function getAdminPasswordStatus(): Promise<{ envPasswordConfigured: boolean }> {
   const headers = await requireAuthHeaders();
-  const res = await fetch('/api/admin/password/status', { headers });
-  return readJson<{ envPasswordConfigured: boolean }>(res);
+  try {
+    const res = await fetch('/api/admin/password/status', { headers });
+    if (!isJsonResponse(res) || res.status === 404 || res.status === 405) {
+      return { envPasswordConfigured: false };
+    }
+    return await readJson<{ envPasswordConfigured: boolean }>(res);
+  } catch {
+    return { envPasswordConfigured: false };
+  }
 }
 
 export async function hashAdminPassword(password: string): Promise<AdminPasswordLockPayload> {
+  if (password.length < 8) {
+    throw new Error('Password must be at least 8 characters.');
+  }
+  if (password.length > 200) {
+    throw new Error('Password is too long.');
+  }
+
   const headers = await requireAuthHeaders();
-  const res = await fetch('/api/admin/password/hash', {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({ password }),
-  });
-  return readJson<AdminPasswordLockPayload>(res);
+  try {
+    const res = await fetch('/api/admin/password/hash', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ password }),
+    });
+    if (isJsonResponse(res) && res.status !== 404 && res.status !== 405) {
+      return await readJson<AdminPasswordLockPayload>(res);
+    }
+  } catch {
+    // Fall back to client-side scrypt when deployed statically (e.g., Netlify)
+  }
+
+  const saltBytes = new Uint8Array(16);
+  crypto.getRandomValues(saltBytes);
+  const salt = bytesToHex(saltBytes);
+  const hash = await clientScryptHex(password, salt);
+  return { algo: 'scrypt-v1', salt, hash };
 }
 
 export async function verifyAdminPassword(
   password: string,
   lock?: AdminPasswordLockPayload | null
 ): Promise<{ ok: boolean }> {
+  if (!password) {
+    throw new Error('Please enter your password.');
+  }
+
   const headers = await requireAuthHeaders();
-  const res = await fetch('/api/admin/password/verify', {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({ password, lock: lock ?? undefined }),
-  });
-  return readJson<{ ok: boolean }>(res);
+  try {
+    const res = await fetch('/api/admin/password/verify', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ password, lock: lock ?? undefined }),
+    });
+    if (isJsonResponse(res) && res.status !== 404 && res.status !== 405) {
+      return await readJson<{ ok: boolean }>(res);
+    }
+  } catch {
+    // Fall back to client-side scrypt verification when deployed statically (e.g., Netlify)
+  }
+
+  if (!isValidHexLock(lock)) {
+    throw new Error('No admin password is configured yet.');
+  }
+
+  const candidateHash = await clientScryptHex(password, lock.salt);
+  if (!safeHexEqual(candidateHash, lock.hash)) {
+    throw new Error('Incorrect password.');
+  }
+  return { ok: true };
 }

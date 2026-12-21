@@ -176,21 +176,21 @@ async function createApp() {
     next();
   });
 
-  // Safely serve uploaded raster images
+  const PUBLIC_UPLOADS_DIR = resolveConfined(path.resolve(__dirname, 'public'), 'uploads');
+  const uploadStaticOptions = {
+    dotfiles: 'ignore' as const,
+    index: false,
+    maxAge: '7d',
+    setHeaders: (res: Response) => {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Content-Disposition', 'inline');
+    },
+  };
+
+  // Safely serve uploaded raster images (runtime uploads first, then committed public/uploads)
   ensureUploadsDir();
-  app.use(
-    '/uploads',
-    express.static(UPLOADS_DIR, {
-      fallthrough: false,
-      dotfiles: 'ignore',
-      index: false,
-      maxAge: '7d',
-      setHeaders: (res) => {
-        res.setHeader('X-Content-Type-Options', 'nosniff');
-        res.setHeader('Content-Disposition', 'inline');
-      },
-    })
-  );
+  app.use('/uploads', express.static(UPLOADS_DIR, { ...uploadStaticOptions, fallthrough: true }));
+  app.use('/uploads', express.static(PUBLIC_UPLOADS_DIR, { ...uploadStaticOptions, fallthrough: false }));
 
   // Admin Password Lock Endpoints (verified owner ID token required)
   app.get('/api/admin/password/status', requireFirebaseAdmin, (_req: Request, res: Response) => {
