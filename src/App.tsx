@@ -19,8 +19,34 @@ function getPageTitle(route: ParsedRoute): string {
   return route.page === 'admin' ? 'Admin' : 'Syed Irfan';
 }
 
+const CACHE_KEY = 'syedirfanx_public_content_v1';
+
+function readCachedContent(): SiteContent | null {
+  try {
+    const raw = window.localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<SiteContent>;
+    if (parsed && parsed.profile && parsed.contact && Array.isArray(parsed.projects)) {
+      return parsed as SiteContent;
+    }
+  } catch {
+    // Ignore storage access or parse errors
+  }
+  return null;
+}
+
+function writeCachedContent(data: SiteContent): void {
+  try {
+    window.localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+  } catch {
+    // Ignore storage quota or private mode errors
+  }
+}
+
 export default function App() {
-  const [content, setContent] = useState<SiteContent>(DEFAULT_SITE_CONTENT);
+  const [initialCache] = useState<SiteContent | null>(() => readCachedContent());
+  const [content, setContent] = useState<SiteContent>(() => initialCache ?? DEFAULT_SITE_CONTENT);
+  const [bootReady, setBootReady] = useState<boolean>(() => initialCache !== null);
   const [pathname, setPathname] = useState<string>(() => window.location.pathname || '/');
   const [curtainPhase, setCurtainPhase] = useState<CurtainPhase>('idle');
   const [renderKey, setRenderKey] = useState(0);
@@ -33,8 +59,11 @@ export default function App() {
     try {
       const data = await fetchPublicContentFromFirestore();
       setContent(data);
+      writeCachedContent(data);
     } catch {
       // Keep current content state gracefully if network call fails
+    } finally {
+      setBootReady(true);
     }
   }, []);
 
@@ -113,6 +142,14 @@ export default function App() {
           <AdminPage onContentSaved={loadContent} onNavigate={navigate} />
         </div>
       </>
+    );
+  }
+
+  if (!bootReady) {
+    return (
+      <div className="min-h-screen synthwave-ambient bg-[#07060F] text-[#B4ADD1] flex items-center justify-center p-6">
+        <p className="font-tabular text-sm font-medium tracking-[0.06em]">Loading...</p>
+      </div>
     );
   }
 

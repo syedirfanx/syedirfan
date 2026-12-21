@@ -15,11 +15,6 @@
   status = 200
 
 [[redirects]]
-  from = "/api/spotify-preview"
-  to = "/.netlify/functions/spotify-preview"
-  status = 200
-
-[[redirects]]
   from = "/api/media/*"
   to = "/.netlify/functions/media?key=:splat"
   status = 200
