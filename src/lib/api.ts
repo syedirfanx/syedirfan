@@ -19,6 +19,7 @@ async function readJson<T>(res: Response): Promise<T> {
 }
 
 const MAX_CLIENT_UPLOAD_BYTES = 8 * 1024 * 1024;
+const NETLIFY_SAFE_RAW_BYTES = 3.5 * 1024 * 1024;
 const ALLOWED_UPLOAD_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 
 function fileToBase64(file: File): Promise<string> {
@@ -36,6 +37,45 @@ function fileToBase64(file: File): Promise<string> {
   });
 }
 
+async function optimizeImageIfNeeded(file: File): Promise<string> {
+  if (file.size <= NETLIFY_SAFE_RAW_BYTES || file.type === 'image/gif') {
+    return fileToBase64(file);
+  }
+
+  const bitmapUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('Could not decode image file.'));
+      el.src = bitmapUrl;
+    });
+
+    const maxDim = 2400;
+    const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+    const width = Math.max(1, Math.round(img.width * scale));
+    const height = Math.max(1, Math.round(img.height * scale));
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      return fileToBase64(file);
+    }
+    ctx.drawImage(img, 0, 0, width, height);
+
+    const outType = file.type === 'image/png' ? 'image/webp' : 'image/jpeg';
+    const dataUrl = canvas.toDataURL(outType, 0.88);
+    if (dataUrl.length > 5_200_000) {
+      return canvas.toDataURL('image/jpeg', 0.78);
+    }
+    return dataUrl;
+  } finally {
+    URL.revokeObjectURL(bitmapUrl);
+  }
+}
+
 export async function uploadAdminImage(
   file: File
 ): Promise<{ url: string; mimeType: string; size: number }> {
@@ -49,7 +89,7 @@ export async function uploadAdminImage(
   if (!idToken) {
     throw new Error('Please sign in again before uploading images.');
   }
-  const dataBase64 = await fileToBase64(file);
+  const dataBase64 = await optimizeImageIfNeeded(file);
 
   let res: Response;
   try {
@@ -63,13 +103,13 @@ export async function uploadAdminImage(
     });
   } catch {
     throw new Error(
-      'Direct file upload needs the Express upload server. Paste a hosted https:// image URL in the Image URL field below.'
+      'Upload service could not be reached. Please try again or paste a hosted https:// image URL.'
     );
   }
 
   if (!isJsonResponse(res) || res.status === 404 || res.status === 405) {
     throw new Error(
-      'Direct file upload is unavailable on static hosting (Netlify). Paste a hosted https:// image URL in the Image URL field below.'
+      'Upload endpoint is not deployed on this host yet. Redeploy to Netlify (with netlify/functions) or paste a hosted https:// image URL.'
     );
   }
 
