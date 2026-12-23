@@ -146,41 +146,44 @@ export default function App() {
 
   if (!bootReady) {
     return (
-      <div className="min-h-screen synthwave-ambient bg-[#07060F] text-[#B4ADD1] flex items-center justify-center p-6">
+      <div className="min-h-screen synthwave-ambient bg-[#0C0F14] text-[#A8B0BE] flex items-center justify-center p-6">
         <p className="font-tabular text-sm font-medium tracking-[0.06em]">Loading...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen synthwave-ambient text-[#F4F2FF] flex flex-col">
+    <div className="min-h-screen synthwave-ambient text-[#F2F4F7] flex flex-col">
+      <div className="ambient-layer" aria-hidden="true" />
       <CurtainOverlay phase={curtainPhase} />
 
-      <SiteHeader brandName={content.profile.name} route={route} onNavigate={navigate} />
+      <div className="relative z-10 flex flex-col flex-1">
+        <SiteHeader brandName={content.profile.name} route={route} onNavigate={navigate} />
 
-      <main className="flex-1">
-        <div key={renderKey} className="page-reveal">
-          {route.page === 'home' && <HomePage content={content} onNavigate={navigate} />}
-          {route.page === 'background' && (
-            <BackgroundPage content={content} onNavigate={navigate} />
-          )}
-          {route.page === 'works' && <WorksPage content={content} onNavigate={navigate} />}
-          {route.page === 'work-detail' && (
-            <WorkDetailPage content={content} slug={route.slug} onNavigate={navigate} />
-          )}
-          {route.page === 'blog' && <BlogPage content={content} onNavigate={navigate} />}
-          {route.page === 'blog-detail' && (
-            <BlogDetailPage content={content} slug={route.slug} onNavigate={navigate} />
-          )}
-          {route.page === 'archive' && <ArchivePage content={content} />}
-          {route.page === 'contact' && <ContactPage content={content} />}
-        </div>
-      </main>
+        <main className="flex-1">
+          <div key={renderKey} className="page-reveal">
+            {route.page === 'home' && <HomePage content={content} onNavigate={navigate} />}
+            {route.page === 'background' && (
+              <BackgroundPage content={content} onNavigate={navigate} />
+            )}
+            {route.page === 'works' && <WorksPage content={content} onNavigate={navigate} />}
+            {route.page === 'work-detail' && (
+              <WorkDetailPage content={content} slug={route.slug} onNavigate={navigate} />
+            )}
+            {route.page === 'blog' && <BlogPage content={content} onNavigate={navigate} />}
+            {route.page === 'blog-detail' && (
+              <BlogDetailPage content={content} slug={route.slug} onNavigate={navigate} />
+            )}
+            {route.page === 'archive' && <ArchivePage content={content} />}
+            {route.page === 'contact' && <ContactPage content={content} />}
+          </div>
+        </main>
 
-      <SiteFooter
-        brandName={content.profile.name}
-        location={content.profile.location}
-      />
+        <SiteFooter
+          brandName={content.profile.name}
+          location={content.profile.location}
+        />
+      </div>
     </div>
   );
 }

@@ -29,11 +29,11 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#07060F] text-[#F4F2FF] flex items-center justify-center p-6">
-          <div className="max-w-md w-full border border-[#262040] bg-[#0E0C1C] p-8 space-y-4">
-            <p className="text-sm font-medium text-[#FF2E88] font-tabular">Something went wrong</p>
-            <h1 className="font-editorial text-3xl font-semibold text-[#F4F2FF]">Unable to display this view</h1>
-            <p className="text-sm leading-relaxed text-[#B4ADD1] break-words">
+        <div className="min-h-screen bg-[#0C0F14] text-[#F2F4F7] flex items-center justify-center p-6">
+          <div className="max-w-md w-full border border-[#222833] bg-[#13171E] p-8 space-y-4">
+            <p className="text-sm font-medium text-[#8EB2DC] font-tabular">Something went wrong</p>
+            <h1 className="font-editorial text-3xl font-semibold text-[#F2F4F7]">Unable to display this view</h1>
+            <p className="text-sm leading-relaxed text-[#A8B0BE] break-words">
               {this.state.message}
             </p>
             <button

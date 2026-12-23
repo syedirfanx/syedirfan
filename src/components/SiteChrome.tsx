@@ -40,19 +40,19 @@ export function SiteHeader({ brandName, route, onNavigate }: SiteHeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#07060F]/86 backdrop-blur-lg border-b border-[#262040] neon-rule-bottom">
+      <header className="sticky top-0 z-40 bg-[#0E1118]/82 backdrop-blur-xl border-b border-[#222833]/85 shadow-[0_6px_28px_rgba(4,6,12,0.28)]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 h-16 md:h-20 flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Single text element wordmark */}
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="font-editorial text-xl md:text-2xl font-bold tracking-[-0.02em] synthwave-gradient-text hover:opacity-85 transition-opacity whitespace-nowrap shrink-0"
+            className="font-brand text-[18px] md:text-[20px] font-semibold tracking-[0.02em] text-[#F2F4F7] hover:text-[#8EB2DC] transition-colors whitespace-nowrap shrink-0"
           >
             {brandName}
           </a>
 
-          {/* Zone 2: Four concise single-line text links (desktop lg+ to prevent tablet crowding) */}
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-5 xl:gap-8">
+          {/* Zone 2: Four concise single-line text links */}
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 xl:gap-9">
             {NAV_ITEMS.map((item) => {
               const active = (item.match as readonly string[]).includes(route.page);
               return (
@@ -61,8 +61,8 @@ export function SiteHeader({ brandName, route, onNavigate }: SiteHeaderProps) {
                   href={item.path}
                   onClick={(e) => handleLinkClick(e, item.path)}
                   data-active={active ? 'true' : 'false'}
-                  className={`editorial-link text-[15px] font-medium transition-colors whitespace-nowrap shrink-0 ${
-                    active ? 'text-[#F4F2FF]' : 'text-[#B4ADD1] hover:text-[#F4F2FF]'
+                  className={`editorial-link text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    active ? 'text-[#F2F4F7]' : 'text-[#A8B0BE] hover:text-[#F2F4F7]'
                   }`}
                 >
                   {item.label}
@@ -76,10 +76,10 @@ export function SiteHeader({ brandName, route, onNavigate }: SiteHeaderProps) {
             <a
               href="/contact"
               onClick={(e) => handleLinkClick(e, '/contact')}
-              className={`px-4 py-2 text-sm font-medium tracking-[0.02em] border transition-all whitespace-nowrap shrink-0 ${
+              className={`rounded-md px-4 py-2 text-sm font-medium tracking-[0.01em] border transition-all duration-200 whitespace-nowrap shrink-0 ${
                 route.page === 'contact'
-                  ? 'border-[#FF2E88] text-[#F4F2FF] bg-[#FF2E88] shadow-[0_0_20px_rgba(255,46,136,0.4)]'
-                  : 'border-[#00E5FF]/55 text-[#00E5FF] hover:border-[#00E5FF] hover:bg-[#00E5FF]/10 hover:shadow-[0_0_18px_rgba(0,229,255,0.22)]'
+                  ? 'border-[#8EB2DC] bg-[#8EB2DC] text-[#0C0F14]'
+                  : 'border-[#2E3646] bg-[#151A22]/70 text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC]'
               }`}
             >
               Contact
@@ -92,16 +92,16 @@ export function SiteHeader({ brandName, route, onNavigate }: SiteHeaderProps) {
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="lg:hidden w-11 h-11 flex items-center justify-center text-[#F4F2FF] hover:text-[#00E5FF] transition-colors shrink-0"
+            className="lg:hidden w-11 h-11 flex items-center justify-center text-[#F2F4F7] hover:text-[#8EB2DC] transition-colors shrink-0"
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
-        {/* Mobile & tablet overlay navigation panel (does not push page content) */}
+        {/* Mobile & tablet overlay navigation panel */}
         {menuOpen && (
-          <div className="lg:hidden absolute left-0 right-0 top-full z-50 border-t border-b border-[#262040] bg-[#090714] px-4 sm:px-6 md:px-10 py-4 sm:py-6 max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-5rem)] overflow-y-auto shadow-[0_24px_48px_rgba(4,3,10,0.85)]">
-            <nav aria-label="Mobile" className="flex flex-col divide-y divide-[#1D1833]">
+          <div className="lg:hidden absolute left-0 right-0 top-full z-50 border-t border-b border-[#222833] bg-[#10141B]/98 backdrop-blur-xl px-4 sm:px-6 md:px-10 py-4 sm:py-6 max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-5rem)] overflow-y-auto shadow-[0_24px_48px_rgba(4,6,12,0.65)]">
+            <nav aria-label="Mobile" className="flex flex-col divide-y divide-[#1C212B]">
               {NAV_ITEMS.map((item) => {
                 const active = (item.match as readonly string[]).includes(route.page);
                 return (
@@ -109,8 +109,8 @@ export function SiteHeader({ brandName, route, onNavigate }: SiteHeaderProps) {
                     key={item.path}
                     href={item.path}
                     onClick={(e) => handleLinkClick(e, item.path)}
-                    className={`py-4 font-editorial text-xl sm:text-2xl font-medium transition-colors ${
-                      active ? 'text-[#FF2E88]' : 'text-[#F4F2FF] hover:text-[#00E5FF]'
+                    className={`py-3.5 font-editorial text-lg sm:text-xl font-medium transition-colors ${
+                      active ? 'text-[#8EB2DC]' : 'text-[#F2F4F7] hover:text-[#8EB2DC]'
                     }`}
                   >
                     {item.label}
@@ -120,8 +120,8 @@ export function SiteHeader({ brandName, route, onNavigate }: SiteHeaderProps) {
               <a
                 href="/contact"
                 onClick={(e) => handleLinkClick(e, '/contact')}
-                className={`py-4 font-editorial text-xl sm:text-2xl font-medium transition-colors ${
-                  route.page === 'contact' ? 'text-[#FF2E88]' : 'text-[#00E5FF] hover:text-[#FF2E88]'
+                className={`py-3.5 font-editorial text-lg sm:text-xl font-medium transition-colors ${
+                  route.page === 'contact' ? 'text-[#8EB2DC]' : 'text-[#F2F4F7] hover:text-[#8EB2DC]'
                 }`}
               >
                 Contact
@@ -135,7 +135,7 @@ export function SiteHeader({ brandName, route, onNavigate }: SiteHeaderProps) {
         <div
           aria-hidden="true"
           onClick={() => setMenuOpen(false)}
-          className="lg:hidden fixed inset-0 top-16 md:top-20 z-30 bg-[#05040B]/55 backdrop-blur-[2px]"
+          className="lg:hidden fixed inset-0 top-16 md:top-20 z-30 bg-[#080A0F]/60 backdrop-blur-[3px]"
         />
       )}
     </>
@@ -151,12 +151,12 @@ export function SiteFooter({ brandName, location }: SiteFooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#262040] neon-rule-top bg-[#07060F]">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-10 sm:py-12 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-sm font-medium text-[#B4ADD1]">
-        <span className="font-editorial text-base synthwave-gradient-text font-semibold">{brandName}</span>
-        <span className="hidden sm:inline text-[#4D4378]" aria-hidden="true">·</span>
+    <footer className="border-t border-[#222833]/85 bg-[#0D1016]/80 backdrop-blur-sm">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-10 sm:py-12 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-[13px] font-normal text-[#A8B0BE]">
+        <span className="font-editorial text-sm text-[#F2F4F7] font-semibold">{brandName}</span>
+        <span className="hidden sm:inline text-[#4B5466]" aria-hidden="true">·</span>
         <span className="font-tabular">© {year}</span>
-        <span className="hidden sm:inline text-[#4D4378]" aria-hidden="true">·</span>
+        <span className="hidden sm:inline text-[#4B5466]" aria-hidden="true">·</span>
         <span>{location}</span>
       </div>
     </footer>

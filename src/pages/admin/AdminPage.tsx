@@ -516,7 +516,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
         dragSourceRef.current = null;
         setDragOver(null);
       }}
-      className="p-1.5 text-[#9F97BD] hover:text-[#00E5FF] cursor-grab active:cursor-grabbing touch-none"
+      className="p-1.5 text-[#8890A0] hover:text-[#8EB2DC] cursor-grab active:cursor-grabbing touch-none"
     >
       <GripVertical className="w-4 h-4" />
     </span>
@@ -524,7 +524,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#07060F] text-[#B4ADD1] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#0C0F14] text-[#A8B0BE] flex items-center justify-center p-6">
         <p className="font-tabular text-sm font-medium tracking-[0.04em]">Checking session...</p>
       </div>
     );
@@ -534,25 +534,25 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
   if (!user || !isAuthorizedAdmin) {
     const wrongAccount = Boolean(user && !isAuthorizedAdmin);
     return (
-      <div className="min-h-screen bg-[#07060F] text-[#F4F2FF] flex items-center justify-center px-4 sm:px-6 py-12 sm:py-16">
-        <div className="w-full max-w-md border border-[#262040] bg-[#0E0C1C] p-6 sm:p-8 md:p-10">
-          <div className="flex items-center gap-2.5 text-[#FF2E88] text-sm font-medium mb-6">
+      <div className="min-h-screen bg-[#0C0F14] text-[#F2F4F7] flex items-center justify-center px-4 sm:px-6 py-12 sm:py-16">
+        <div className="w-full max-w-md border border-[#222833] bg-[#13171E] p-6 sm:p-8 md:p-10">
+          <div className="flex items-center gap-2.5 text-[#8EB2DC] text-sm font-medium mb-6">
             <Lock className="w-4 h-4" />
             <span>Private Console</span>
           </div>
 
-          <h1 className="font-editorial text-4xl font-semibold text-[#F4F2FF]">
+          <h1 className="font-editorial text-4xl font-semibold text-[#F2F4F7]">
             {wrongAccount ? 'Access denied' : 'Sign in'}
           </h1>
 
-          <p className="mt-3 text-sm leading-[1.65] text-[#B4ADD1]">
+          <p className="mt-3 text-sm leading-[1.65] text-[#A8B0BE]">
             {wrongAccount
               ? `Signed in as ${user?.email || 'another account'}. Only the verified owner account (${ADMIN_EMAIL}) can edit the ${FIRESTORE_DATABASE_ID} database.`
               : `Sign in with Google using your verified owner account to manage pages, blog posts, comments, and inquiries stored in ${FIRESTORE_DATABASE_ID}.`}
           </p>
 
           {authError && (
-            <p role="alert" className="mt-5 text-sm font-medium text-[#FF6B9E]">
+            <p role="alert" className="mt-5 text-sm font-medium text-[#D97878]">
               {authError}
             </p>
           )}
@@ -562,7 +562,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="w-full py-3 bg-[#FF2E88] text-[#F4F2FF] text-sm font-medium hover:bg-[#FF54A0] transition-colors cursor-pointer"
+                className="w-full py-3 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:bg-[#B4CCE9] transition-colors cursor-pointer"
               >
                 Sign out &amp; switch account
               </button>
@@ -571,18 +571,18 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                 type="button"
                 onClick={handleGoogleSignIn}
                 disabled={authBusy}
-                className="w-full py-3 bg-[#FF2E88] text-[#F4F2FF] text-sm font-medium hover:bg-[#FF54A0] disabled:opacity-60 transition-colors cursor-pointer"
+                className="w-full py-3 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:bg-[#B4CCE9] disabled:opacity-60 transition-colors cursor-pointer"
               >
                 {authBusy ? 'Signing in...' : 'Sign in with Google'}
               </button>
             )}
           </div>
 
-          <div className="mt-8 pt-6 border-t border-[#1E1936]">
+          <div className="mt-8 pt-6 border-t border-[#1D222C]">
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="text-sm font-medium text-[#B4ADD1] hover:text-[#F4F2FF] transition-colors cursor-pointer"
+              className="text-sm font-medium text-[#A8B0BE] hover:text-[#F2F4F7] transition-colors cursor-pointer"
             >
               Return to public site
             </button>
@@ -595,7 +595,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
   // Loading password lock metadata after Google sign-in
   if (!pwReady) {
     return (
-      <div className="min-h-screen bg-[#07060F] text-[#B4ADD1] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#0C0F14] text-[#A8B0BE] flex items-center justify-center p-6">
         <p className="font-tabular text-sm font-medium tracking-[0.04em]">Verifying security lock...</p>
       </div>
     );
@@ -605,18 +605,18 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
   if (!pwUnlocked) {
     const needsSetup = !pwLock && !envPwConfigured;
     return (
-      <div className="min-h-screen bg-[#07060F] text-[#F4F2FF] flex items-center justify-center px-4 sm:px-6 py-12 sm:py-16">
-        <div className="w-full max-w-md border border-[#262040] bg-[#0E0C1C] p-6 sm:p-8 md:p-10">
-          <div className="flex items-center gap-2.5 text-[#FF2E88] text-sm font-medium mb-6">
+      <div className="min-h-screen bg-[#0C0F14] text-[#F2F4F7] flex items-center justify-center px-4 sm:px-6 py-12 sm:py-16">
+        <div className="w-full max-w-md border border-[#222833] bg-[#13171E] p-6 sm:p-8 md:p-10">
+          <div className="flex items-center gap-2.5 text-[#8EB2DC] text-sm font-medium mb-6">
             <Lock className="w-4 h-4" />
             <span>{needsSetup ? 'Password Setup' : 'Password Protected'}</span>
           </div>
 
-          <h1 className="font-editorial text-4xl font-semibold text-[#F4F2FF]">
+          <h1 className="font-editorial text-4xl font-semibold text-[#F2F4F7]">
             {needsSetup ? 'Set admin password' : 'Enter password'}
           </h1>
 
-          <p className="mt-3 text-sm leading-[1.65] text-[#B4ADD1]">
+          <p className="mt-3 text-sm leading-[1.65] text-[#A8B0BE]">
             {needsSetup
               ? `Verified as ${user.email}. Create an admin password (at least 8 characters) to lock this console. It is stored securely as a salted hash in ${FIRESTORE_DATABASE_ID}.`
               : `Verified as ${user.email}. Enter your admin password to unlock the editing console.`}
@@ -627,7 +627,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
             className="mt-8 space-y-5"
           >
             <div>
-              <label htmlFor="admin-password" className="block text-sm font-medium text-[#B4ADD1] mb-2">
+              <label htmlFor="admin-password" className="block text-sm font-medium text-[#A8B0BE] mb-2">
                 {needsSetup ? 'New Password' : 'Password'}
               </label>
               <input
@@ -638,13 +638,13 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                 value={pwInput}
                 onChange={(e) => setPwInput(e.target.value)}
                 placeholder={needsSetup ? 'Minimum 8 characters' : 'Enter admin password'}
-                className="w-full bg-[#07060F] border border-[#262040] focus:border-[#00E5FF] px-3.5 py-2.5 text-[15px] text-[#F4F2FF] placeholder:text-[#8A82A8] outline-none transition-colors"
+                className="w-full bg-[#0C0F14] border border-[#222833] focus:border-[#8EB2DC] px-3.5 py-2.5 text-[15px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors"
               />
             </div>
 
             {needsSetup && (
               <div>
-                <label htmlFor="admin-password-confirm" className="block text-sm font-medium text-[#B4ADD1] mb-2">
+                <label htmlFor="admin-password-confirm" className="block text-sm font-medium text-[#A8B0BE] mb-2">
                   Confirm Password
                 </label>
                 <input
@@ -654,13 +654,13 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                   value={pwConfirm}
                   onChange={(e) => setPwConfirm(e.target.value)}
                   placeholder="Re-enter password"
-                  className="w-full bg-[#07060F] border border-[#262040] focus:border-[#00E5FF] px-3.5 py-2.5 text-[15px] text-[#F4F2FF] placeholder:text-[#8A82A8] outline-none transition-colors"
+                  className="w-full bg-[#0C0F14] border border-[#222833] focus:border-[#8EB2DC] px-3.5 py-2.5 text-[15px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors"
                 />
               </div>
             )}
 
             {pwError && (
-              <p role="alert" className="text-sm font-medium text-[#FF6B9E]">
+              <p role="alert" className="text-sm font-medium text-[#D97878]">
                 {pwError}
               </p>
             )}
@@ -668,7 +668,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
             <button
               type="submit"
               disabled={pwBusy}
-              className="w-full py-3 bg-[#FF2E88] text-[#F4F2FF] text-[15px] font-medium hover:bg-[#FF54A0] disabled:opacity-60 transition-colors cursor-pointer"
+              className="w-full py-3 bg-[#8EB2DC] text-[#0C0F14] text-[15px] font-medium hover:bg-[#B4CCE9] disabled:opacity-60 transition-colors cursor-pointer"
             >
               {pwBusy
                 ? needsSetup
@@ -680,18 +680,18 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
             </button>
           </form>
 
-          <div className="mt-8 pt-6 border-t border-[#1E1936] flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-8 pt-6 border-t border-[#1D222C] flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={handleLogout}
-              className="text-sm font-medium text-[#B4ADD1] hover:text-[#FF6B9E] transition-colors cursor-pointer"
+              className="text-sm font-medium text-[#A8B0BE] hover:text-[#D97878] transition-colors cursor-pointer"
             >
               Sign out &amp; switch account
             </button>
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="text-sm font-medium text-[#B4ADD1] hover:text-[#F4F2FF] transition-colors cursor-pointer"
+              className="text-sm font-medium text-[#A8B0BE] hover:text-[#F2F4F7] transition-colors cursor-pointer"
             >
               Return to public site
             </button>
@@ -703,22 +703,22 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
 
   if (!draft) {
     return (
-      <div className="min-h-screen bg-[#07060F] text-[#B4ADD1] flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#0C0F14] text-[#A8B0BE] flex items-center justify-center p-6">
         <p className="text-sm font-medium">Loading content...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#07060F] text-[#F4F2FF]">
+    <div className="min-h-screen bg-[#0C0F14] text-[#F2F4F7]">
       {/* Private Admin Top Bar */}
-      <header className="sticky top-0 z-40 bg-[#07060F]/95 backdrop-blur-md border-b border-[#262040]">
+      <header className="sticky top-0 z-40 bg-[#0C0F14]/95 backdrop-blur-md border-b border-[#222833]">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-10 h-16 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-            <span className="font-editorial text-lg sm:text-xl font-semibold text-[#FF2E88] whitespace-nowrap truncate">
+            <span className="font-editorial text-lg sm:text-xl font-semibold text-[#8EB2DC] whitespace-nowrap truncate">
               Editorial Admin
             </span>
-            <span className="hidden md:inline text-sm font-medium text-[#B4ADD1] font-tabular">
+            <span className="hidden md:inline text-sm font-medium text-[#A8B0BE] font-tabular">
               {isDirty ? 'Unsaved edits' : 'Saved'}
             </span>
           </div>
@@ -728,7 +728,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               type="button"
               onClick={() => onNavigate('/')}
               aria-label="View site"
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 border border-[#262040] text-xs sm:text-sm font-medium text-[#B4ADD1] hover:text-[#F4F2FF] hover:border-[#3E3469] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 border border-[#222833] text-xs sm:text-sm font-medium text-[#A8B0BE] hover:text-[#F2F4F7] hover:border-[#3E3469] transition-colors cursor-pointer whitespace-nowrap"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">View Site</span>
@@ -737,7 +737,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               type="button"
               onClick={handleSave}
               disabled={!isDirty || saveState === 'saving'}
-              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 bg-[#FF2E88] text-[#F4F2FF] text-xs sm:text-sm font-medium hover:bg-[#FF54A0] disabled:opacity-45 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 bg-[#8EB2DC] text-[#0C0F14] text-xs sm:text-sm font-medium hover:bg-[#B4CCE9] disabled:opacity-45 transition-colors cursor-pointer whitespace-nowrap"
             >
               <Save className="w-3.5 h-3.5" />
               {saveState === 'saving' ? (
@@ -753,7 +753,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               type="button"
               onClick={handleLogout}
               aria-label="Sign out"
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 border border-[#262040] text-xs sm:text-sm font-medium text-[#B4ADD1] hover:text-[#FF6B9E] hover:border-[#4D2339] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 border border-[#222833] text-xs sm:text-sm font-medium text-[#A8B0BE] hover:text-[#D97878] hover:border-[#4D2339] transition-colors cursor-pointer whitespace-nowrap"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span className="hidden md:inline">Sign Out</span>
@@ -765,15 +765,15 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 md:px-10 py-6 sm:py-8 md:py-10">
         {/* First-Run Database Seed Banner */}
         {isEmptyDb && (
-          <div className="mb-6 px-5 py-4 border border-[#00E5FF]/50 bg-[#0E0C1C] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-sm leading-relaxed text-[#F4F2FF]">
-              Your Firestore database <span className="font-tabular text-[#00E5FF]">{FIRESTORE_DATABASE_ID}</span> is connected and empty. Initialize it once with the starter content below, or make edits and click <span className="text-[#FF2E88]">Save Changes</span>.
+          <div className="mb-6 px-5 py-4 border border-[#8EB2DC]/50 bg-[#13171E] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-sm leading-relaxed text-[#F2F4F7]">
+              Your Firestore database <span className="font-tabular text-[#8EB2DC]">{FIRESTORE_DATABASE_ID}</span> is connected and empty. Initialize it once with the starter content below, or make edits and click <span className="text-[#8EB2DC]">Save Changes</span>.
             </p>
             <button
               type="button"
               onClick={handleSeedDatabase}
               disabled={seeding}
-              className="shrink-0 px-4 py-2 bg-[#00E5FF] text-[#07060F] text-sm font-medium hover:opacity-90 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+              className="shrink-0 px-4 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:opacity-90 disabled:opacity-50 cursor-pointer whitespace-nowrap"
             >
               {seeding ? 'Initializing...' : 'Initialize Database'}
             </button>
@@ -786,8 +786,8 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
             role="status"
             className={`mb-6 px-4 py-3 border text-sm font-medium flex items-center justify-between gap-4 ${
               saveState === 'error'
-                ? 'border-[#5E2540] bg-[#1F0E19] text-[#FF6B9E]'
-                : 'border-[#00E5FF] bg-[#141029] text-[#FF2E88]'
+                ? 'border-[#5E2540] bg-[#1F0E19] text-[#D97878]'
+                : 'border-[#8EB2DC] bg-[#141029] text-[#8EB2DC]'
             }`}
           >
             <span>{saveMessage}</span>
@@ -795,7 +795,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               <button
                 type="button"
                 onClick={handleDiscard}
-                className="underline text-[#B4ADD1] hover:text-[#F4F2FF] cursor-pointer"
+                className="underline text-[#A8B0BE] hover:text-[#F2F4F7] cursor-pointer"
               >
                 Discard edits
               </button>
@@ -806,7 +806,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
         {/* Section Tabs */}
         <nav
           aria-label="Admin sections"
-          className="flex items-center gap-5 sm:gap-6 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-[#262040] mb-8 sm:mb-10 pb-2"
+          className="flex items-center gap-5 sm:gap-6 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-[#222833] mb-8 sm:mb-10 pb-2"
         >
           {TABS.map((tab) => {
             const active = activeTab === tab.id;
@@ -821,7 +821,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                 data-active={active ? 'true' : 'false'}
                 onClick={() => setActiveTab(tab.id)}
                 className={`editorial-link text-sm font-medium tracking-[0.02em] pb-1 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                  active ? 'text-[#FF2E88]' : 'text-[#B4ADD1] hover:text-[#F4F2FF]'
+                  active ? 'text-[#8EB2DC]' : 'text-[#A8B0BE] hover:text-[#F2F4F7]'
                 }`}
               >
                 {label}
@@ -848,10 +848,10 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                   key={stat.label}
                   type="button"
                   onClick={() => setActiveTab(stat.tab)}
-                  className="text-left p-4 sm:p-6 border border-[#262040] bg-[#0E0C1C] hover:border-[#FF2E88]/60 transition-colors cursor-pointer"
+                  className="text-left p-4 sm:p-6 border border-[#222833] bg-[#13171E] hover:border-[#8EB2DC]/60 transition-colors cursor-pointer"
                 >
-                  <p className="font-editorial text-3xl sm:text-4xl font-semibold text-[#F4F2FF] tabular-nums">{stat.value}</p>
-                  <p className="mt-2 text-sm font-medium text-[#B4ADD1]">{stat.label}</p>
+                  <p className="font-editorial text-3xl sm:text-4xl font-semibold text-[#F2F4F7] tabular-nums">{stat.value}</p>
+                  <p className="mt-2 text-sm font-medium text-[#A8B0BE]">{stat.label}</p>
                 </button>
               ))}
             </div>
@@ -873,7 +873,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     key={item.label}
                     type="button"
                     onClick={() => setActiveTab(item.tab)}
-                    className="p-4 border border-[#262040] text-left text-sm text-[#F4F2FF] hover:border-[#FF2E88] hover:text-[#FF2E88] transition-colors cursor-pointer"
+                    className="p-4 border border-[#222833] text-left text-sm text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -1033,7 +1033,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                       },
                     })
                   }
-                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F4F2FF] hover:border-[#FF2E88] hover:text-[#FF2E88] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] cursor-pointer"
                 >
                   <Plus className="w-4 h-4" /> Add Group
                 </button>
@@ -1046,12 +1046,12 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     {...getDragTargetProps('capabilities', idx, draft.profile.capabilities, (next) =>
                       setDraft({ ...draft, profile: { ...draft.profile, capabilities: next } })
                     )}
-                    className={`p-4 border bg-[#090814] space-y-3 transition-colors ${
-                      isDragHighlighted('capabilities', idx) ? 'border-[#00E5FF]' : 'border-[#262040]'
+                    className={`p-4 border bg-[#151921] space-y-3 transition-colors ${
+                      isDragHighlighted('capabilities', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-medium text-[#B4ADD1]">{cap.title || 'Focus Group'}</span>
+                      <span className="text-sm font-medium text-[#A8B0BE]">{cap.title || 'Focus Group'}</span>
                       <div className="flex items-center gap-1">
                         {renderDragHandle('capabilities', idx, cap.title || 'capability')}
                         <button
@@ -1067,7 +1067,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                             })
                           }
                           disabled={idx === 0}
-                          className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                         >
                           <ArrowUp className="w-4 h-4" />
                         </button>
@@ -1084,7 +1084,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                             })
                           }
                           disabled={idx === draft.profile.capabilities.length - 1}
-                          className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                         >
                           <ArrowDown className="w-4 h-4" />
                         </button>
@@ -1100,7 +1100,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               },
                             })
                           }
-                          className="p-1.5 text-[#9F97BD] hover:text-[#FF6B9E] cursor-pointer"
+                          className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -1159,7 +1159,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                       },
                     })
                   }
-                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F4F2FF] hover:border-[#FF2E88] hover:text-[#FF2E88] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] cursor-pointer"
                 >
                   <Plus className="w-4 h-4" /> Add Education
                 </button>
@@ -1172,12 +1172,12 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     {...getDragTargetProps('education', idx, draft.profile.education, (next) =>
                       setDraft({ ...draft, profile: { ...draft.profile, education: next } })
                     )}
-                    className={`p-4 border bg-[#090814] space-y-4 transition-colors ${
-                      isDragHighlighted('education', idx) ? 'border-[#00E5FF]' : 'border-[#262040]'
+                    className={`p-4 border bg-[#151921] space-y-4 transition-colors ${
+                      isDragHighlighted('education', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm text-[#F4F2FF] font-medium truncate">
+                      <p className="text-sm text-[#F2F4F7] font-medium truncate">
                         {edu.degree || 'Education Entry'}
                       </p>
                       <div className="flex items-center gap-1 shrink-0">
@@ -1195,7 +1195,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                             })
                           }
                           disabled={idx === 0}
-                          className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                         >
                           <ArrowUp className="w-4 h-4" />
                         </button>
@@ -1212,7 +1212,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                             })
                           }
                           disabled={idx === draft.profile.education.length - 1}
-                          className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                         >
                           <ArrowDown className="w-4 h-4" />
                         </button>
@@ -1228,7 +1228,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               },
                             })
                           }
-                          className="p-1.5 text-[#9F97BD] hover:text-[#FF6B9E] cursor-pointer"
+                          className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -1314,7 +1314,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     ],
                   })
                 }
-                className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#FF2E88] text-[#F4F2FF] text-sm font-medium hover:bg-[#FF54A0] cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:bg-[#B4CCE9] cursor-pointer whitespace-nowrap"
               >
                 <Plus className="w-4 h-4" /> Add Role
               </button>
@@ -1327,12 +1327,12 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                   {...getDragTargetProps('experience', idx, draft.experience, (next) =>
                     setDraft({ ...draft, experience: next })
                   )}
-                  className={`p-4 sm:p-5 border bg-[#090814] space-y-4 transition-colors ${
-                    isDragHighlighted('experience', idx) ? 'border-[#00E5FF]' : 'border-[#262040]'
+                  className={`p-4 sm:p-5 border bg-[#151921] space-y-4 transition-colors ${
+                    isDragHighlighted('experience', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-4">
-                    <p className="font-editorial text-2xl text-[#F4F2FF] truncate">
+                    <p className="font-editorial text-2xl text-[#F2F4F7] truncate">
                       {exp.role || 'Untitled Role'}
                     </p>
                     <div className="flex items-center gap-1 shrink-0">
@@ -1344,7 +1344,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                           setDraft({ ...draft, experience: moveItem(draft.experience, idx, -1) })
                         }
                         disabled={idx === 0}
-                        className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                        className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                       >
                         <ArrowUp className="w-4 h-4" />
                       </button>
@@ -1355,7 +1355,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                           setDraft({ ...draft, experience: moveItem(draft.experience, idx, 1) })
                         }
                         disabled={idx === draft.experience.length - 1}
-                        className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                        className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                       >
                         <ArrowDown className="w-4 h-4" />
                       </button>
@@ -1368,7 +1368,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                             experience: draft.experience.filter((e) => e.id !== exp.id),
                           })
                         }
-                        className="p-1.5 text-[#9F97BD] hover:text-[#FF6B9E] cursor-pointer"
+                        className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -1549,7 +1549,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               title="Project Categories"
               description="Add, rename, reorder, or remove the filter tabs shown on /portfolio (e.g. Systems, Product, Open Source)."
             >
-              <div className="flex flex-col sm:flex-row sm:items-end gap-3 pb-4 border-b border-[#1E1936]">
+              <div className="flex flex-col sm:flex-row sm:items-end gap-3 pb-4 border-b border-[#1D222C]">
                 <div className="flex-1">
                   <FieldInput
                     label="Add New Category"
@@ -1562,16 +1562,16 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                   type="button"
                   onClick={addCategory}
                   disabled={!newProjectCategory.trim()}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#00E5FF] text-[#07060F] text-sm font-semibold hover:bg-[#5CF0FF] disabled:opacity-40 cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#8EB2DC] text-[#0C0F14] text-sm font-semibold hover:bg-[#B4CCE9] disabled:opacity-40 cursor-pointer shrink-0"
                 >
                   <Plus className="w-4 h-4" /> Add Category
                 </button>
               </div>
 
               {categoryList.length === 0 ? (
-                <p className="text-sm text-[#9F97BD] py-2">No categories yet.</p>
+                <p className="text-sm text-[#8890A0] py-2">No categories yet.</p>
               ) : (
-                <div className="divide-y divide-[#262040] border-y border-[#262040]">
+                <div className="divide-y divide-[#222833] border-y border-[#222833]">
                   {categoryList.map((cat, catIdx) => {
                     const usageCount = draft.projects.filter((p) => p.category === cat).length;
                     const isEditing = editingCat?.index === catIdx;
@@ -1597,29 +1597,29 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                                 }
                               }}
                               aria-label="Category name"
-                              className="flex-1 min-w-[160px] bg-[#07060F] border border-[#00E5FF] px-3 py-1.5 text-[15px] text-[#F4F2FF] outline-none"
+                              className="flex-1 min-w-[160px] bg-[#0C0F14] border border-[#8EB2DC] px-3 py-1.5 text-[15px] text-[#F2F4F7] outline-none"
                             />
                             <button
                               type="button"
                               onClick={() => renameCategory(catIdx, editingCat.value)}
-                              className="px-3 py-1.5 bg-[#00E5FF] text-[#07060F] text-sm font-semibold hover:bg-[#5CF0FF] cursor-pointer"
+                              className="px-3 py-1.5 bg-[#8EB2DC] text-[#0C0F14] text-sm font-semibold hover:bg-[#B4CCE9] cursor-pointer"
                             >
                               Save
                             </button>
                             <button
                               type="button"
                               onClick={() => setEditingCat(null)}
-                              className="px-3 py-1.5 border border-[#262040] text-sm font-medium text-[#B4ADD1] hover:text-[#F4F2FF] cursor-pointer"
+                              className="px-3 py-1.5 border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:text-[#F2F4F7] cursor-pointer"
                             >
                               Cancel
                             </button>
                           </div>
                         ) : (
                           <div className="flex items-baseline gap-3 min-w-0">
-                            <span className="text-[15px] font-medium text-[#F4F2FF] truncate">
+                            <span className="text-[15px] font-medium text-[#F2F4F7] truncate">
                               {cat}
                             </span>
-                            <span className="font-tabular text-xs text-[#9F97BD] shrink-0">
+                            <span className="font-tabular text-xs text-[#8890A0] shrink-0">
                               {usageCount} {usageCount === 1 ? 'project' : 'projects'}
                             </span>
                           </div>
@@ -1630,7 +1630,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                             <button
                               type="button"
                               onClick={() => setEditingCat({ index: catIdx, value: cat })}
-                              className="px-2.5 py-1 border border-[#262040] text-xs font-medium text-[#00E5FF] hover:border-[#00E5FF] hover:bg-[#00E5FF]/10 cursor-pointer mr-1"
+                              className="px-2.5 py-1 border border-[#222833] text-xs font-medium text-[#8EB2DC] hover:border-[#8EB2DC] hover:bg-[#8EB2DC]/10 cursor-pointer mr-1"
                             >
                               Rename
                             </button>
@@ -1639,7 +1639,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               aria-label={`Move ${cat} up`}
                               onClick={() => moveCategory(catIdx, -1)}
                               disabled={catIdx === 0}
-                              className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                              className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                             >
                               <ArrowUp className="w-4 h-4" />
                             </button>
@@ -1648,7 +1648,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               aria-label={`Move ${cat} down`}
                               onClick={() => moveCategory(catIdx, 1)}
                               disabled={catIdx === categoryList.length - 1}
-                              className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                              className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                             >
                               <ArrowDown className="w-4 h-4" />
                             </button>
@@ -1656,7 +1656,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               type="button"
                               aria-label={`Delete ${cat} category`}
                               onClick={() => removeCategory(catIdx)}
-                              className="p-1.5 text-[#9F97BD] hover:text-[#FF6B9E] cursor-pointer"
+                              className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -1708,7 +1708,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     ],
                   })
                 }
-                className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#FF2E88] text-[#F4F2FF] text-sm font-medium hover:bg-[#FF54A0] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:bg-[#B4CCE9] cursor-pointer"
               >
                 <Plus className="w-4 h-4" /> Add Project
               </button>
@@ -1721,13 +1721,13 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                   {...getDragTargetProps('projects', idx, draft.projects, (next) =>
                     setDraft({ ...draft, projects: next })
                   )}
-                  className={`p-4 sm:p-5 border bg-[#090814] space-y-4 transition-colors ${
-                    isDragHighlighted('projects', idx) ? 'border-[#00E5FF]' : 'border-[#262040]'
+                  className={`p-4 sm:p-5 border bg-[#151921] space-y-4 transition-colors ${
+                    isDragHighlighted('projects', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-4">
-                    <p className="font-editorial text-2xl font-medium text-[#F4F2FF] truncate">
-                      <span className="font-tabular text-sm font-medium text-[#FF2E88] mr-3">{proj.index}</span>
+                    <p className="font-editorial text-2xl font-medium text-[#F2F4F7] truncate">
+                      <span className="font-tabular text-sm font-medium text-[#8EB2DC] mr-3">{proj.index}</span>
                       {proj.title || 'Untitled Project'}
                     </p>
                     <div className="flex items-center gap-1 shrink-0">
@@ -1739,7 +1739,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                           setDraft({ ...draft, projects: moveItem(draft.projects, idx, -1) })
                         }
                         disabled={idx === 0}
-                        className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                        className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                       >
                         <ArrowUp className="w-4 h-4" />
                       </button>
@@ -1750,7 +1750,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                           setDraft({ ...draft, projects: moveItem(draft.projects, idx, 1) })
                         }
                         disabled={idx === draft.projects.length - 1}
-                        className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                        className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                       >
                         <ArrowDown className="w-4 h-4" />
                       </button>
@@ -1763,7 +1763,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                             projects: draft.projects.filter((p) => p.id !== proj.id),
                           })
                         }
-                        className="p-1.5 text-[#9F97BD] hover:text-[#FF6B9E] cursor-pointer"
+                        className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -2082,7 +2082,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               title="Blog Categories"
               description="Add, rename, reorder, or remove the topic tabs shown on /blog (e.g. Engineering, Systems, Notes)."
             >
-              <div className="flex flex-col sm:flex-row sm:items-end gap-3 pb-4 border-b border-[#1E1936]">
+              <div className="flex flex-col sm:flex-row sm:items-end gap-3 pb-4 border-b border-[#1D222C]">
                 <div className="flex-1">
                   <FieldInput
                     label="Add New Category"
@@ -2095,16 +2095,16 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                   type="button"
                   onClick={addBlogCategory}
                   disabled={!newBlogCategory.trim()}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#00E5FF] text-[#07060F] text-sm font-semibold hover:bg-[#5CF0FF] disabled:opacity-40 cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#8EB2DC] text-[#0C0F14] text-sm font-semibold hover:bg-[#B4CCE9] disabled:opacity-40 cursor-pointer shrink-0"
                 >
                   <Plus className="w-4 h-4" /> Add Category
                 </button>
               </div>
 
               {blogCategoryList.length === 0 ? (
-                <p className="text-sm text-[#9F97BD] py-2">No categories yet.</p>
+                <p className="text-sm text-[#8890A0] py-2">No categories yet.</p>
               ) : (
-                <div className="divide-y divide-[#262040] border-y border-[#262040]">
+                <div className="divide-y divide-[#222833] border-y border-[#222833]">
                   {blogCategoryList.map((cat, catIdx) => {
                     const usageCount = draft.posts.filter((p) => p.category === cat).length;
                     const isEditing = editingBlogCat?.index === catIdx;
@@ -2130,29 +2130,29 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                                 }
                               }}
                               aria-label="Blog category name"
-                              className="flex-1 min-w-[160px] bg-[#07060F] border border-[#00E5FF] px-3 py-1.5 text-[15px] text-[#F4F2FF] outline-none"
+                              className="flex-1 min-w-[160px] bg-[#0C0F14] border border-[#8EB2DC] px-3 py-1.5 text-[15px] text-[#F2F4F7] outline-none"
                             />
                             <button
                               type="button"
                               onClick={() => renameBlogCategory(catIdx, editingBlogCat.value)}
-                              className="px-3 py-1.5 bg-[#00E5FF] text-[#07060F] text-sm font-semibold hover:bg-[#5CF0FF] cursor-pointer"
+                              className="px-3 py-1.5 bg-[#8EB2DC] text-[#0C0F14] text-sm font-semibold hover:bg-[#B4CCE9] cursor-pointer"
                             >
                               Save
                             </button>
                             <button
                               type="button"
                               onClick={() => setEditingBlogCat(null)}
-                              className="px-3 py-1.5 border border-[#262040] text-sm font-medium text-[#B4ADD1] hover:text-[#F4F2FF] cursor-pointer"
+                              className="px-3 py-1.5 border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:text-[#F2F4F7] cursor-pointer"
                             >
                               Cancel
                             </button>
                           </div>
                         ) : (
                           <div className="flex items-baseline gap-3 min-w-0">
-                            <span className="text-[15px] font-medium text-[#F4F2FF] truncate">
+                            <span className="text-[15px] font-medium text-[#F2F4F7] truncate">
                               {cat}
                             </span>
-                            <span className="font-tabular text-xs text-[#9F97BD] shrink-0">
+                            <span className="font-tabular text-xs text-[#8890A0] shrink-0">
                               {usageCount} {usageCount === 1 ? 'article' : 'articles'}
                             </span>
                           </div>
@@ -2163,7 +2163,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                             <button
                               type="button"
                               onClick={() => setEditingBlogCat({ index: catIdx, value: cat })}
-                              className="px-2.5 py-1 border border-[#262040] text-xs font-medium text-[#00E5FF] hover:border-[#00E5FF] hover:bg-[#00E5FF]/10 cursor-pointer mr-1"
+                              className="px-2.5 py-1 border border-[#222833] text-xs font-medium text-[#8EB2DC] hover:border-[#8EB2DC] hover:bg-[#8EB2DC]/10 cursor-pointer mr-1"
                             >
                               Rename
                             </button>
@@ -2172,7 +2172,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               aria-label={`Move ${cat} up`}
                               onClick={() => moveBlogCategory(catIdx, -1)}
                               disabled={catIdx === 0}
-                              className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                              className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                             >
                               <ArrowUp className="w-4 h-4" />
                             </button>
@@ -2181,7 +2181,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               aria-label={`Move ${cat} down`}
                               onClick={() => moveBlogCategory(catIdx, 1)}
                               disabled={catIdx === blogCategoryList.length - 1}
-                              className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                              className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                             >
                               <ArrowDown className="w-4 h-4" />
                             </button>
@@ -2189,7 +2189,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               type="button"
                               aria-label={`Delete ${cat} category`}
                               onClick={() => removeBlogCategory(catIdx)}
-                              className="p-1.5 text-[#9F97BD] hover:text-[#FF6B9E] cursor-pointer"
+                              className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -2212,30 +2212,30 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               description="Moderate comments posted on published blog articles."
             >
               {comments.length === 0 ? (
-                <p className="text-sm text-[#9F97BD] py-2">No reader comments yet.</p>
+                <p className="text-sm text-[#8890A0] py-2">No reader comments yet.</p>
               ) : (
-                <div className="divide-y divide-[#262040] border-y border-[#262040]">
+                <div className="divide-y divide-[#222833] border-y border-[#222833]">
                   {comments.map((cmt) => (
                     <div key={cmt.id} className="py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                       <div className="space-y-1 min-w-0">
-                        <p className="text-[15px] text-[#F4F2FF] font-semibold">
+                        <p className="text-[15px] text-[#F2F4F7] font-semibold">
                           {cmt.name}
-                          <span className="mx-2 text-[#4D4378]">·</span>
-                          <span className="font-tabular text-sm font-medium text-[#FF2E88]">
+                          <span className="mx-2 text-[#4B5466]">·</span>
+                          <span className="font-tabular text-sm font-medium text-[#8EB2DC]">
                             /blog/{cmt.postSlug}
                           </span>
                         </p>
-                        <p className="text-sm text-[#B4ADD1] font-tabular">
+                        <p className="text-sm text-[#A8B0BE] font-tabular">
                           {new Date(cmt.createdAt).toLocaleString()}
                         </p>
-                        <p className="pt-1.5 text-[15px] text-[#F4F2FF]/95 whitespace-pre-wrap max-w-[68ch]">
+                        <p className="pt-1.5 text-[15px] text-[#F2F4F7]/95 whitespace-pre-wrap max-w-[68ch]">
                           {cmt.content}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleDeleteComment(cmt.id)}
-                        className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#4D2339] text-sm font-medium text-[#FF6B9E] hover:bg-[#2B1221] cursor-pointer"
+                        className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#4D2339] text-sm font-medium text-[#D97878] hover:bg-[#2B1221] cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                         Delete
@@ -2345,14 +2345,14 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                 <button
                   type="button"
                   onClick={() => setShowNewAlbum((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#FF2E88] text-[#F4F2FF] text-sm font-medium hover:bg-[#FF54A0] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:bg-[#B4CCE9] cursor-pointer"
                 >
                   <Plus className="w-4 h-4" /> Add Album
                 </button>
               }
             >
               {showNewAlbum && (
-                <div className="p-4 sm:p-5 border border-[#00E5FF]/40 bg-[#07060F] space-y-4">
+                <div className="p-4 sm:p-5 border border-[#8EB2DC]/40 bg-[#0C0F14] space-y-4">
                   <FieldInput
                     label="New Album Name"
                     value={newAlbumName}
@@ -2371,7 +2371,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                       type="button"
                       onClick={createAlbumEntry}
                       disabled={!newAlbumName.trim()}
-                      className="px-4 py-2 bg-[#00E5FF] text-[#07060F] text-sm font-semibold hover:bg-[#5CF0FF] disabled:opacity-40 cursor-pointer"
+                      className="px-4 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-semibold hover:bg-[#B4CCE9] disabled:opacity-40 cursor-pointer"
                     >
                       Create Album
                     </button>
@@ -2382,7 +2382,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                         setNewAlbumName('');
                         setNewAlbumDescription('');
                       }}
-                      className="px-3.5 py-2 border border-[#262040] text-sm font-medium text-[#B4ADD1] hover:text-[#F4F2FF] cursor-pointer"
+                      className="px-3.5 py-2 border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:text-[#F2F4F7] cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -2391,25 +2391,25 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               )}
 
               {albumGroups.length === 0 ? (
-                <p className="text-sm text-[#9F97BD] py-2">No albums yet. Click Add Album to create one.</p>
+                <p className="text-sm text-[#8890A0] py-2">No albums yet. Click Add Album to create one.</p>
               ) : (
                 <div className="space-y-6">
                   {albumGroups.map((group, groupIdx) => (
                     <div
                       key={group.anchorId}
                       {...getDragTargetProps('albums', groupIdx, albumGroups, reorderAlbums)}
-                      className={`p-4 sm:p-5 border bg-[#090814] space-y-5 transition-colors ${
+                      className={`p-4 sm:p-5 border bg-[#151921] space-y-5 transition-colors ${
                         isDragHighlighted('albums', groupIdx)
-                          ? 'border-[#00E5FF]'
-                          : 'border-[#262040]'
+                          ? 'border-[#8EB2DC]'
+                          : 'border-[#222833]'
                       }`}
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#1E1936]">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#1D222C]">
                         <div className="flex items-baseline gap-3 min-w-0">
-                          <h3 className="font-editorial text-2xl text-[#F4F2FF] truncate">
+                          <h3 className="font-editorial text-2xl text-[#F2F4F7] truncate">
                             {group.name || 'General'}
                           </h3>
-                          <span className="font-tabular text-sm font-medium text-[#FF2E88] shrink-0">
+                          <span className="font-tabular text-sm font-medium text-[#8EB2DC] shrink-0">
                             {group.itemIndices.length}{' '}
                             {group.itemIndices.length === 1 ? 'photo' : 'photos'}
                           </span>
@@ -2422,7 +2422,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               aria-label="Move album up"
                               onClick={() => reorderAlbums(moveItem(albumGroups, groupIdx, -1))}
                               disabled={groupIdx === 0}
-                              className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                              className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                             >
                               <ArrowUp className="w-4 h-4" />
                             </button>
@@ -2431,7 +2431,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               aria-label="Move album down"
                               onClick={() => reorderAlbums(moveItem(albumGroups, groupIdx, 1))}
                               disabled={groupIdx === albumGroups.length - 1}
-                              className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                              className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                             >
                               <ArrowDown className="w-4 h-4" />
                             </button>
@@ -2460,7 +2460,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                                 ],
                               })
                             }
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#FF2E88]/60 text-[#FF2E88] text-sm font-medium hover:bg-[#FF2E88]/10 hover:border-[#FF2E88] cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#8EB2DC]/60 text-[#8EB2DC] text-sm font-medium hover:bg-[#8EB2DC]/10 hover:border-[#8EB2DC] cursor-pointer"
                           >
                             <Plus className="w-4 h-4" /> Add Image
                           </button>
@@ -2475,7 +2475,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                                 gallery: draft.gallery.filter((g) => !idsToRemove.has(g.id)),
                               });
                             }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#4D2339] text-sm font-medium text-[#FF6B9E] hover:bg-[#2B1221] cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#4D2339] text-sm font-medium text-[#D97878] hover:bg-[#2B1221] cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" /> Delete Album
                           </button>
@@ -2509,14 +2509,14 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               {...getDragTargetProps('gallery', flatIdx, draft.gallery, (next) =>
                                 setDraft({ ...draft, gallery: next })
                               )}
-                              className={`p-4 border bg-[#07060F] space-y-4 transition-colors ${
+                              className={`p-4 border bg-[#0C0F14] space-y-4 transition-colors ${
                                 isDragHighlighted('gallery', flatIdx)
-                                  ? 'border-[#00E5FF]'
-                                  : 'border-[#262040]'
+                                  ? 'border-[#8EB2DC]'
+                                  : 'border-[#222833]'
                               }`}
                             >
                               <div className="flex items-center justify-between gap-4">
-                                <span className="font-tabular text-sm font-medium text-[#B4ADD1]">
+                                <span className="font-tabular text-sm font-medium text-[#A8B0BE]">
                                   Image {String(idxInAlbum + 1).padStart(2, '0')}
                                 </span>
                                 <div className="flex items-center gap-1 shrink-0">
@@ -2535,7 +2535,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                                       )
                                     }
                                     disabled={idxInAlbum === 0}
-                                    className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                                    className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                                   >
                                     <ArrowUp className="w-4 h-4" />
                                   </button>
@@ -2549,7 +2549,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                                       )
                                     }
                                     disabled={idxInAlbum === group.itemIndices.length - 1}
-                                    className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                                    className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                                   >
                                     <ArrowDown className="w-4 h-4" />
                                   </button>
@@ -2562,7 +2562,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                                         gallery: draft.gallery.filter((g) => g.id !== item.id),
                                       })
                                     }
-                                    className="p-1.5 text-[#9F97BD] hover:text-[#FF6B9E] cursor-pointer"
+                                    className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
                                   >
                                     <Trash2 className="w-4 h-4" />
                                   </button>
@@ -2652,14 +2652,14 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                           },
                         ])
                       }
-                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F4F2FF] hover:border-[#00E5FF] hover:text-[#00E5FF] disabled:opacity-40 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] disabled:opacity-40 cursor-pointer"
                     >
                       <Plus className="w-4 h-4" /> Add Track ({musicList.length}/6)
                     </button>
                   }
                 >
                   {musicList.length === 0 ? (
-                    <p className="text-sm text-[#9F97BD]">
+                    <p className="text-sm text-[#8890A0]">
                       No music tracks yet. Click &ldquo;Add Track&rdquo; and paste any open.spotify.com share link.
                     </p>
                   ) : (
@@ -2670,16 +2670,16 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                           <div
                             key={track.id}
                             {...getDragTargetProps('music', idx, musicList, updateMusicList)}
-                            className={`p-4 sm:p-5 border bg-[#090814] space-y-4 transition-colors ${
-                              isDragHighlighted('music', idx) ? 'border-[#00E5FF]' : 'border-[#262040]'
+                            className={`p-4 sm:p-5 border bg-[#151921] space-y-4 transition-colors ${
+                              isDragHighlighted('music', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-4">
                               <div className="flex items-center gap-3 min-w-0">
-                                <span className="font-tabular text-sm font-medium text-[#00E5FF]">
+                                <span className="font-tabular text-sm font-medium text-[#8EB2DC]">
                                   Track {String(idx + 1).padStart(2, '0')}
                                 </span>
-                                <span className="text-xs font-medium text-[#9F97BD] truncate">
+                                <span className="text-xs font-medium text-[#8890A0] truncate">
                                   {parsed
                                     ? `Spotify ${parsed.type} ready for preview`
                                     : track.spotifyUrl.trim()
@@ -2694,7 +2694,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                                   aria-label="Move track up"
                                   onClick={() => updateMusicList(moveItem(musicList, idx, -1))}
                                   disabled={idx === 0}
-                                  className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                                  className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                                 >
                                   <ArrowUp className="w-4 h-4" />
                                 </button>
@@ -2703,7 +2703,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                                   aria-label="Move track down"
                                   onClick={() => updateMusicList(moveItem(musicList, idx, 1))}
                                   disabled={idx === musicList.length - 1}
-                                  className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                                  className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                                 >
                                   <ArrowDown className="w-4 h-4" />
                                 </button>
@@ -2711,7 +2711,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                                   type="button"
                                   aria-label="Delete track"
                                   onClick={() => updateMusicList(musicList.filter((m) => m.id !== track.id))}
-                                  className="p-1.5 text-[#9F97BD] hover:text-[#FF6B9E] cursor-pointer"
+                                  className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
                                 >
                                   <Trash2 className="w-4 h-4" />
                                 </button>
@@ -2773,7 +2773,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                       ],
                     })
                   }
-                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F4F2FF] hover:border-[#FF2E88] hover:text-[#FF2E88] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] cursor-pointer"
                 >
                   <Plus className="w-4 h-4" /> Add Activity
                 </button>
@@ -2786,12 +2786,12 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     {...getDragTargetProps('extracurriculars', idx, draft.extracurriculars, (next) =>
                       setDraft({ ...draft, extracurriculars: next })
                     )}
-                    className={`p-4 sm:p-5 border bg-[#090814] space-y-4 transition-colors ${
-                      isDragHighlighted('extracurriculars', idx) ? 'border-[#00E5FF]' : 'border-[#262040]'
+                    className={`p-4 sm:p-5 border bg-[#151921] space-y-4 transition-colors ${
+                      isDragHighlighted('extracurriculars', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-4">
-                      <p className="font-editorial text-xl text-[#F4F2FF] truncate">{ext.title || 'Untitled'}</p>
+                      <p className="font-editorial text-xl text-[#F2F4F7] truncate">{ext.title || 'Untitled'}</p>
                       <div className="flex items-center gap-1 shrink-0">
                         {renderDragHandle('extracurriculars', idx, ext.title || 'activity')}
                         <button
@@ -2804,7 +2804,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                             })
                           }
                           disabled={idx === 0}
-                          className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                         >
                           <ArrowUp className="w-4 h-4" />
                         </button>
@@ -2818,7 +2818,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                             })
                           }
                           disabled={idx === draft.extracurriculars.length - 1}
-                          className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                         >
                           <ArrowDown className="w-4 h-4" />
                         </button>
@@ -2831,7 +2831,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               extracurriculars: draft.extracurriculars.filter((x) => x.id !== ext.id),
                             })
                           }
-                          className="p-1.5 text-[#9F97BD] hover:text-[#FF6B9E] cursor-pointer"
+                          className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -2921,28 +2921,28 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               description="Messages submitted through the /contact form."
             >
               {messages.length === 0 ? (
-                <p className="text-sm text-[#9F97BD] py-4">No inquiries received yet.</p>
+                <p className="text-sm text-[#8890A0] py-4">No inquiries received yet.</p>
               ) : (
-                <div className="divide-y divide-[#262040] border-y border-[#262040]">
+                <div className="divide-y divide-[#222833] border-y border-[#222833]">
                   {messages.map((msg) => (
                     <div key={msg.id} className="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                       <div className="space-y-1.5 min-w-0">
-                        <p className="text-[15px] text-[#F4F2FF] font-semibold">
+                        <p className="text-[15px] text-[#F2F4F7] font-semibold">
                           {msg.subject}
-                          <span className="mx-2 text-[#4D4378]">·</span>
-                          <span className="text-[#FF2E88] font-medium">{msg.name}</span>
+                          <span className="mx-2 text-[#4B5466]">·</span>
+                          <span className="text-[#8EB2DC] font-medium">{msg.name}</span>
                         </p>
-                        <p className="text-sm text-[#B4ADD1] font-tabular">
+                        <p className="text-sm text-[#A8B0BE] font-tabular">
                           {msg.email} · {new Date(msg.createdAt).toLocaleString()}
                         </p>
-                        <p className="pt-2 text-[15px] leading-[1.65] text-[#F4F2FF]/95 max-w-[68ch] whitespace-pre-wrap">
+                        <p className="pt-2 text-[15px] leading-[1.65] text-[#F2F4F7]/95 max-w-[68ch] whitespace-pre-wrap">
                           {msg.message}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleDeleteMsg(msg.id)}
-                        className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#4D2339] text-sm font-medium text-[#FF6B9E] hover:bg-[#2B1221] cursor-pointer"
+                        className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#4D2339] text-sm font-medium text-[#D97878] hover:bg-[#2B1221] cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                         Delete
@@ -2993,9 +2993,9 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                   }
                 />
               </div>
-              <div className="pt-4 border-t border-[#1E1936] space-y-3">
+              <div className="pt-4 border-t border-[#1D222C] space-y-3">
                 <div className="flex items-center justify-between">
-                  <p className="text-sm font-medium text-[#B4ADD1]">Social Links</p>
+                  <p className="text-sm font-medium text-[#A8B0BE]">Social Links</p>
                   <button
                     type="button"
                     onClick={() =>
@@ -3010,7 +3010,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                         },
                       })
                     }
-                    className="text-sm font-medium text-[#FF2E88] hover:text-[#F4F2FF] cursor-pointer"
+                    className="text-sm font-medium text-[#8EB2DC] hover:text-[#F2F4F7] cursor-pointer"
                   >
                     + Add Link
                   </button>
@@ -3021,8 +3021,8 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     {...getDragTargetProps('socials', idx, draft.contact.socials, (next) =>
                       setDraft({ ...draft, contact: { ...draft.contact, socials: next } })
                     )}
-                    className={`p-3 border bg-[#090814] grid grid-cols-1 sm:grid-cols-12 gap-3 sm:items-end transition-colors ${
-                      isDragHighlighted('socials', idx) ? 'border-[#00E5FF]' : 'border-[#262040]'
+                    className={`p-3 border bg-[#151921] grid grid-cols-1 sm:grid-cols-12 gap-3 sm:items-end transition-colors ${
+                      isDragHighlighted('socials', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
                     }`}
                   >
                     <div className="sm:col-span-3">
@@ -3062,7 +3062,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                           })
                         }
                         disabled={idx === 0}
-                        className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                        className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                       >
                         <ArrowUp className="w-4 h-4" />
                       </button>
@@ -3079,7 +3079,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                           })
                         }
                         disabled={idx === draft.contact.socials.length - 1}
-                        className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                        className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                       >
                         <ArrowDown className="w-4 h-4" />
                       </button>
@@ -3095,7 +3095,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                             },
                           })
                         }
-                        className="p-1.5 text-[#9F97BD] hover:text-[#FF6B9E] cursor-pointer"
+                        className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -3117,7 +3117,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                 <button
                   type="button"
                   onClick={handleLockConsole}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#B4ADD1] hover:text-[#FF2E88] hover:border-[#FF2E88] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#A8B0BE] hover:text-[#8EB2DC] hover:border-[#8EB2DC] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Lock className="w-4 h-4" />
                   Lock Console
@@ -3125,18 +3125,18 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               }
             >
               <dl className="space-y-3 text-sm">
-                <div className="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-[#1E1936]">
-                  <dt className="text-[#B4ADD1] font-medium">Database</dt>
-                  <dd className="font-tabular text-[#00E5FF] break-all">{FIRESTORE_DATABASE_ID}</dd>
+                <div className="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-[#1D222C]">
+                  <dt className="text-[#A8B0BE] font-medium">Database</dt>
+                  <dd className="font-tabular text-[#8EB2DC] break-all">{FIRESTORE_DATABASE_ID}</dd>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-[#1E1936]">
-                  <dt className="text-[#B4ADD1] font-medium">Authorized Owner</dt>
-                  <dd className="font-tabular text-[#F4F2FF] break-all">{user?.email || ADMIN_EMAIL}</dd>
+                <div className="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-[#1D222C]">
+                  <dt className="text-[#A8B0BE] font-medium">Authorized Owner</dt>
+                  <dd className="font-tabular text-[#F2F4F7] break-all">{user?.email || ADMIN_EMAIL}</dd>
                 </div>
               </dl>
 
-              <form onSubmit={handleChangePassword} className="pt-4 border-t border-[#1E1936] space-y-4">
-                <p className="text-sm text-[#F4F2FF] font-semibold">Change Admin Password</p>
+              <form onSubmit={handleChangePassword} className="pt-4 border-t border-[#1D222C] space-y-4">
+                <p className="text-sm text-[#F2F4F7] font-semibold">Change Admin Password</p>
                 <FieldInput
                   label="Current Password"
                   type="password"
@@ -3164,7 +3164,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                   <p
                     role="status"
                     className={`text-sm font-medium ${
-                      changePwStatus.type === 'error' ? 'text-[#FF6B9E]' : 'text-[#00E5FF]'
+                      changePwStatus.type === 'error' ? 'text-[#D97878]' : 'text-[#8EB2DC]'
                     }`}
                   >
                     {changePwStatus.text}
@@ -3173,7 +3173,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                 <button
                   type="submit"
                   disabled={changePwBusy}
-                  className="px-4 py-2.5 bg-[#FF2E88] text-[#F4F2FF] text-sm font-medium hover:bg-[#FF54A0] disabled:opacity-50 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:bg-[#B4CCE9] disabled:opacity-50 transition-colors cursor-pointer"
                 >
                   {changePwBusy ? 'Updating...' : 'Update Password'}
                 </button>
@@ -3188,7 +3188,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                 <button
                   type="button"
                   onClick={handleExportJson}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#302854] text-sm font-medium text-[#F4F2FF] hover:border-[#FF2E88] hover:text-[#FF2E88] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   Export JSON
@@ -3196,7 +3196,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#302854] text-sm font-medium text-[#F4F2FF] hover:border-[#FF2E88] hover:text-[#FF2E88] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] cursor-pointer"
                 >
                   <Upload className="w-4 h-4" />
                   Import JSON
@@ -3209,7 +3209,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                   className="hidden"
                 />
               </div>
-              <p className="text-sm text-[#B4ADD1] leading-[1.65]">
+              <p className="text-sm text-[#A8B0BE] leading-[1.65]">
                 Importing loads the snapshot into the editor for review. Nothing changes on the public site until you click Save Changes.
               </p>
             </EditorSection>

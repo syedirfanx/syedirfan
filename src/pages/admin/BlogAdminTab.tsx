@@ -91,23 +91,23 @@ export function BlogAdminTab({ posts, categories, onChange }: BlogAdminTabProps)
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       {/* Posts List */}
-      <div className="lg:col-span-4 border border-[#262040] bg-[#0E0C1C]">
-        <div className="p-5 border-b border-[#1E1936] flex items-center justify-between gap-3">
+      <div className="lg:col-span-4 border border-[#222833] bg-[#13171E]">
+        <div className="p-5 border-b border-[#1D222C] flex items-center justify-between gap-3">
           <div>
-            <h2 className="font-editorial text-2xl font-semibold text-[#F4F2FF]">Articles</h2>
-            <p className="text-sm font-medium text-[#B4ADD1] font-tabular">{posts.length} total</p>
+            <h2 className="font-editorial text-2xl font-semibold text-[#F2F4F7]">Articles</h2>
+            <p className="text-sm font-medium text-[#A8B0BE] font-tabular">{posts.length} total</p>
           </div>
           <button
             type="button"
             onClick={handleAddPost}
-            className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#FF2E88] text-[#F4F2FF] text-sm font-medium hover:bg-[#FF54A0] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:bg-[#B4CCE9] transition-colors cursor-pointer whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             New Post
           </button>
         </div>
 
-        <div className="divide-y divide-[#1E1936]">
+        <div className="divide-y divide-[#1D222C]">
           {posts.map((post) => {
             const active = activePost?.id === post.id;
             return (
@@ -116,28 +116,28 @@ export function BlogAdminTab({ posts, categories, onChange }: BlogAdminTabProps)
                 type="button"
                 onClick={() => setSelectedId(post.id)}
                 className={`w-full p-4 text-left transition-colors cursor-pointer ${
-                  active ? 'bg-[#181430]' : 'hover:bg-[#141128]'
+                  active ? 'bg-[#181430]' : 'hover:bg-[#202530]'
                 }`}
               >
                 <p
                   className={`font-editorial text-xl font-medium leading-snug ${
-                    active ? 'text-[#FF2E88]' : 'text-[#F4F2FF]'
+                    active ? 'text-[#8EB2DC]' : 'text-[#F2F4F7]'
                   }`}
                 >
                   {post.title || 'Untitled Note'}
                 </p>
-                <p className="mt-1.5 text-[13px] font-medium text-[#B4ADD1] font-tabular">
+                <p className="mt-1.5 text-[13px] font-medium text-[#A8B0BE] font-tabular">
                   <span>{post.status === 'published' ? 'Published' : 'Draft'}</span>
-                  <span className="mx-1.5 text-[#4D4378]">·</span>
+                  <span className="mx-1.5 text-[#4B5466]">·</span>
                   <span>{post.category}</span>
-                  <span className="mx-1.5 text-[#4D4378]">·</span>
+                  <span className="mx-1.5 text-[#4B5466]">·</span>
                   <span>{post.date}</span>
                 </p>
               </button>
             );
           })}
           {posts.length === 0 && (
-            <p className="p-6 text-sm text-[#B4ADD1]">No posts yet. Create your first article.</p>
+            <p className="p-6 text-sm text-[#A8B0BE]">No posts yet. Create your first article.</p>
           )}
         </div>
       </div>
@@ -152,7 +152,7 @@ export function BlogAdminTab({ posts, categories, onChange }: BlogAdminTabProps)
               <button
                 type="button"
                 onClick={() => handleDeletePost(activePost.id)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#4D2339] text-sm font-medium text-[#FF6B9E] hover:bg-[#2B1221] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#4D2339] text-sm font-medium text-[#D97878] hover:bg-[#2B1221] transition-colors cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
                 Delete
@@ -211,16 +211,16 @@ export function BlogAdminTab({ posts, categories, onChange }: BlogAdminTabProps)
             />
 
             {/* Content Blocks */}
-            <div className="pt-4 border-t border-[#1E1936] space-y-5">
+            <div className="pt-4 border-t border-[#1D222C] space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-[15px] text-[#F4F2FF] font-semibold">Article Blocks</h3>
+                <h3 className="text-[15px] text-[#F2F4F7] font-semibold">Article Blocks</h3>
                 <div className="flex flex-wrap gap-2">
                   {BLOCK_TYPES.map((bt) => (
                     <button
                       key={bt.value}
                       type="button"
                       onClick={() => addBlock(activePost, bt.value)}
-                      className="px-3 py-1.5 border border-[#302854] text-[13px] font-medium text-[#B4ADD1] hover:border-[#FF2E88] hover:text-[#FF2E88] transition-colors cursor-pointer"
+                      className="px-3 py-1.5 border border-[#302854] text-[13px] font-medium text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors cursor-pointer"
                     >
                       + {bt.label}
                     </button>
@@ -232,10 +232,10 @@ export function BlogAdminTab({ posts, categories, onChange }: BlogAdminTabProps)
                 {activePost.blocks.map((block, idx) => (
                   <div
                     key={block.id}
-                    className="p-4 border border-[#221D3D] bg-[#090814] space-y-3"
+                    className="p-4 border border-[#221D3D] bg-[#151921] space-y-3"
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-[13px] font-medium text-[#FF2E88] font-tabular">
+                      <span className="text-[13px] font-medium text-[#8EB2DC] font-tabular">
                         {String(idx + 1).padStart(2, '0')} · {block.type}
                       </span>
                       <div className="flex items-center gap-1.5">
@@ -244,7 +244,7 @@ export function BlogAdminTab({ posts, categories, onChange }: BlogAdminTabProps)
                           onClick={() => moveBlock(activePost, idx, -1)}
                           disabled={idx === 0}
                           aria-label="Move block up"
-                          className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                         >
                           <ArrowUp className="w-3.5 h-3.5" />
                         </button>
@@ -253,7 +253,7 @@ export function BlogAdminTab({ posts, categories, onChange }: BlogAdminTabProps)
                           onClick={() => moveBlock(activePost, idx, 1)}
                           disabled={idx === activePost.blocks.length - 1}
                           aria-label="Move block down"
-                          className="p-1.5 text-[#9F97BD] hover:text-[#F4F2FF] disabled:opacity-30 cursor-pointer"
+                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
                         >
                           <ArrowDown className="w-3.5 h-3.5" />
                         </button>
@@ -261,7 +261,7 @@ export function BlogAdminTab({ posts, categories, onChange }: BlogAdminTabProps)
                           type="button"
                           onClick={() => removeBlock(activePost, block.id)}
                           aria-label="Remove block"
-                          className="p-1.5 text-[#9F97BD] hover:text-[#FF6B9E] cursor-pointer"
+                          className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -308,8 +308,8 @@ export function BlogAdminTab({ posts, categories, onChange }: BlogAdminTabProps)
             </div>
           </EditorSection>
         ) : (
-          <div className="p-8 sm:p-12 border border-[#262040] bg-[#0E0C1C] text-center">
-            <p className="font-editorial text-2xl text-[#9F97BD]">
+          <div className="p-8 sm:p-12 border border-[#222833] bg-[#13171E] text-center">
+            <p className="font-editorial text-2xl text-[#8890A0]">
               Select an article or click New Post to begin writing.
             </p>
           </div>

@@ -103,17 +103,17 @@ export function ArchivePage({ content }: ArchivePageProps) {
       <section>
         {!activeAlbum ? (
           <>
-            <div className="flex flex-wrap items-baseline justify-between gap-4 mb-8 sm:mb-10 pb-4 border-b border-[#262040] neon-rule-bottom">
-              <h1 className="font-editorial text-3xl md:text-4xl font-semibold text-[#F4F2FF]">
+            <div className="flex flex-wrap items-baseline justify-between gap-4 mb-8 sm:mb-10 pb-4 border-b border-[#222833] neon-rule-bottom">
+              <h1 className="font-editorial text-2xl md:text-[28px] font-semibold text-[#F2F4F7]">
                 Gallery
               </h1>
-              <span className="font-tabular text-sm font-medium text-[#00E5FF]">
+              <span className="font-tabular text-[13px] font-medium text-[#8EB2DC]">
                 {albums.length} {albums.length === 1 ? 'album' : 'albums'}
               </span>
             </div>
 
             {albums.length === 0 ? (
-              <p className="text-[15px] text-[#B4ADD1] py-8">No albums added yet.</p>
+              <p className="text-[15px] text-[#A8B0BE] py-8">No albums added yet.</p>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                 {albums.map((album) => (
@@ -136,15 +136,15 @@ export function ArchivePage({ content }: ArchivePageProps) {
 
                       <div className="mt-3 flex flex-col gap-1">
                         <div className="flex items-baseline justify-between gap-2">
-                          <h2 className="font-editorial text-lg sm:text-xl font-semibold text-[#F4F2FF] group-hover:text-[#00E5FF] transition-colors leading-snug truncate">
+                          <h2 className="font-editorial text-base sm:text-[17px] font-semibold text-[#F2F4F7] group-hover:text-[#8EB2DC] transition-colors leading-snug truncate">
                             {album.name}
                           </h2>
-                          <span className="font-tabular text-xs sm:text-[13px] font-medium text-[#FF2E88] shrink-0">
+                          <span className="font-tabular text-xs font-medium text-[#8EB2DC] shrink-0">
                             {album.items.length}
                           </span>
                         </div>
                         {album.description && (
-                          <p className="text-sm leading-[1.5] text-[#B4ADD1] line-clamp-2">
+                          <p className="text-[13px] leading-[1.5] text-[#A8B0BE] line-clamp-2">
                             {album.description}
                           </p>
                         )}
@@ -157,28 +157,28 @@ export function ArchivePage({ content }: ArchivePageProps) {
           </>
         ) : (
           <>
-            <div className="mb-6 sm:mb-8 pb-5 border-b border-[#262040] neon-rule-bottom">
+            <div className="mb-6 sm:mb-8 pb-5 border-b border-[#222833] neon-rule-bottom">
               <button
                 type="button"
                 onClick={() => setOpenAlbumId(null)}
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#00E5FF] hover:text-[#F4F2FF] transition-colors mb-4 cursor-pointer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#8EB2DC] hover:text-[#F2F4F7] transition-colors mb-4 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 All Albums
               </button>
 
               <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h1 className="font-editorial text-2xl sm:text-3xl md:text-4xl font-semibold text-[#F4F2FF]">
+                <h1 className="font-editorial text-2xl md:text-[28px] font-semibold text-[#F2F4F7]">
                   {activeAlbum.name}
                 </h1>
-                <span className="font-tabular text-sm font-medium text-[#FF2E88]">
+                <span className="font-tabular text-[13px] font-medium text-[#8EB2DC]">
                   {activeAlbum.items.length}{' '}
                   {activeAlbum.items.length === 1 ? 'photo' : 'photos'}
                 </span>
               </div>
 
               {activeAlbum.description && (
-                <p className="mt-2.5 text-[15px] leading-[1.65] text-[#B4ADD1] max-w-[68ch]">
+                <p className="mt-2.5 text-sm leading-[1.65] text-[#A8B0BE] max-w-[68ch]">
                   {activeAlbum.description}
                 </p>
               )}
@@ -203,7 +203,7 @@ export function ArchivePage({ content }: ArchivePageProps) {
                   </button>
                   {item.caption && (
                     <figcaption className="mt-2">
-                      <p className="text-sm leading-[1.5] text-[#B4ADD1] line-clamp-2">
+                      <p className="text-sm leading-[1.5] text-[#A8B0BE] line-clamp-2">
                         {item.caption}
                       </p>
                     </figcaption>
@@ -228,24 +228,24 @@ export function ArchivePage({ content }: ArchivePageProps) {
           );
 
         return (
-          <section className="mt-16 sm:mt-24 pt-10 sm:pt-14 border-t border-[#262040]">
-            <div className="flex flex-wrap items-baseline justify-between gap-4 mb-8 sm:mb-10 pb-4 border-b border-[#262040] neon-rule-bottom">
-              <h2 className="font-editorial text-3xl md:text-4xl font-semibold text-[#F4F2FF]">
+          <section className="mt-16 sm:mt-24 pt-10 sm:pt-14 border-t border-[#222833]">
+            <div className="flex flex-wrap items-baseline justify-between gap-4 mb-8 sm:mb-10 pb-4 border-b border-[#222833] neon-rule-bottom">
+              <h2 className="font-editorial text-2xl md:text-[28px] font-semibold text-[#F2F4F7]">
                 Recently Playing
               </h2>
-              <span className="font-tabular text-sm font-medium text-[#00E5FF]">
+              <span className="font-tabular text-[13px] font-medium text-[#8EB2DC]">
                 {musicTracks.length} {musicTracks.length === 1 ? 'track' : 'tracks'}
               </span>
             </div>
 
             {musicTracks.length === 0 ? (
-              <p className="text-[15px] text-[#B4ADD1] py-4">No tracks added yet.</p>
+              <p className="text-[15px] text-[#A8B0BE] py-4">No tracks added yet.</p>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                 {musicTracks.map(({ track, parsed }, idx) => (
                   <div
                     key={track.id}
-                    className="border border-[#262040] bg-[#0E0C1C] p-3 hover:border-[#00E5FF]/55 transition-colors flex flex-col gap-2.5"
+                    className="luxury-surface rounded-xl p-3 hover:border-[#8EB2DC]/50 transition-all duration-300 hover:-translate-y-0.5 flex flex-col gap-2.5"
                   >
                     <iframe
                       src={parsed.embedUrl}
@@ -257,7 +257,7 @@ export function ArchivePage({ content }: ArchivePageProps) {
                       className="block w-full border-0 rounded-xl bg-[#121212]"
                     />
                     {track.note && (
-                      <p className="px-1 text-sm leading-[1.55] text-[#B4ADD1]">
+                      <p className="px-1 text-sm leading-[1.55] text-[#A8B0BE]">
                         {track.note}
                       </p>
                     )}
@@ -270,29 +270,29 @@ export function ArchivePage({ content }: ArchivePageProps) {
       })()}
 
       {/* Extracurricular Works */}
-      <section className="mt-16 sm:mt-24 pt-10 sm:pt-14 border-t border-[#262040]">
+      <section className="mt-16 sm:mt-24 pt-10 sm:pt-14 border-t border-[#222833]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-8 sm:mb-10">
-          <h2 className="font-editorial text-3xl md:text-4xl font-semibold text-[#F4F2FF]">
+          <h2 className="font-editorial text-2xl md:text-[28px] font-semibold text-[#F2F4F7]">
             Extracurriculars &amp; Community
           </h2>
         </div>
 
-        <div className="divide-y divide-[#262040] border-y border-[#262040]">
+        <div className="divide-y divide-[#222833] border-y border-[#222833]">
           {extracurriculars.map((item) => (
             <div
               key={item.id}
-              className="py-7 md:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8"
+              className="py-6 md:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8"
             >
-              <div className="md:col-span-3 pt-1">
-                <p className="font-tabular text-sm font-medium text-[#00E5FF]">{item.period}</p>
-                <p className="mt-1.5 text-sm font-medium text-[#FF2E88]">{item.category}</p>
+              <div className="md:col-span-3 pt-0.5">
+                <p className="font-tabular text-[13px] font-medium text-[#8EB2DC]">{item.period}</p>
+                <p className="mt-1 text-[13px] font-medium text-[#8EB2DC]">{item.category}</p>
               </div>
               <div className="md:col-span-7">
-                <h3 className="font-editorial text-2xl md:text-[28px] font-semibold text-[#F4F2FF]">
+                <h3 className="font-editorial text-lg md:text-xl font-semibold text-[#F2F4F7]">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-[#B4ADD1]">{item.organization}</p>
-                <p className="mt-3 text-[15px] leading-[1.7] text-[#B4ADD1] max-w-[60ch]">
+                <p className="mt-1 text-[13px] font-medium text-[#A8B0BE]">{item.organization}</p>
+                <p className="mt-2.5 text-sm leading-[1.68] text-[#A8B0BE] max-w-[60ch]">
                   {item.description}
                 </p>
               </div>
@@ -302,7 +302,7 @@ export function ArchivePage({ content }: ArchivePageProps) {
                     href={item.linkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 min-h-[36px] text-sm font-medium text-[#F4F2FF] hover:text-[#00E5FF] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 min-h-[36px] text-sm font-medium text-[#F2F4F7] hover:text-[#8EB2DC] transition-colors whitespace-nowrap"
                   >
                     <span>{item.linkLabel}</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -324,20 +324,20 @@ export function ArchivePage({ content }: ArchivePageProps) {
             aria-modal="true"
             aria-label={`${activeAlbum.name} photo ${lightboxIdx + 1}`}
             onClick={() => setLightboxIdx(null)}
-            className="fixed inset-0 z-[100] bg-[#05040B]/95 backdrop-blur-md p-3 sm:p-5 md:p-8 flex items-center justify-center overflow-hidden"
+            className="fixed inset-0 z-[100] bg-[#090B10]/95 backdrop-blur-md p-3 sm:p-5 md:p-8 flex items-center justify-center overflow-hidden"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[960px] max-h-full flex flex-col bg-[#0A0816] border border-[#262040] overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.75)]"
+              className="w-full max-w-[960px] max-h-full flex flex-col bg-[#171B23] border border-[#222833] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.75)]"
             >
-              <div className="flex items-center justify-between gap-3 shrink-0 px-3.5 py-2.5 sm:px-5 sm:py-3.5 border-b border-[#262040]">
-                <p className="font-tabular text-xs sm:text-sm font-medium text-[#B4ADD1] truncate min-w-0">
-                  <span className="text-[#00E5FF]">
+              <div className="flex items-center justify-between gap-3 shrink-0 px-3.5 py-2.5 sm:px-5 sm:py-3.5 border-b border-[#222833]">
+                <p className="font-tabular text-xs sm:text-sm font-medium text-[#A8B0BE] truncate min-w-0">
+                  <span className="text-[#8EB2DC]">
                     {String(lightboxIdx + 1).padStart(2, '0')} /{' '}
                     {String(activeItems.length).padStart(2, '0')}
                   </span>
-                  <span className="mx-2 text-[#4D4378]" aria-hidden="true">·</span>
-                  <span className="font-editorial text-base sm:text-lg text-[#F4F2FF]">
+                  <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
+                  <span className="font-editorial text-base sm:text-lg text-[#F2F4F7]">
                     {activeAlbum.name}
                   </span>
                 </p>
@@ -345,26 +345,26 @@ export function ArchivePage({ content }: ArchivePageProps) {
                   type="button"
                   onClick={() => setLightboxIdx(null)}
                   aria-label="Close viewer"
-                  className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center border border-[#262040] text-[#F4F2FF] hover:border-[#FF2E88] hover:text-[#FF2E88] transition-colors cursor-pointer"
+                  className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center border border-[#222833] text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="w-full min-h-0 flex-1 bg-[#06050D] flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+              <div className="w-full min-h-0 flex-1 bg-[#0F1218] flex items-center justify-center p-2 sm:p-4 overflow-hidden">
                 <img
                   src={activeFrame.image}
                   alt={activeFrame.imageAlt || activeFrame.caption || activeAlbum.name}
                   referrerPolicy="no-referrer"
-                  className="block max-w-full max-h-[60vh] sm:max-h-[68vh] w-auto h-auto object-contain border border-[#262040]"
+                  className="block max-w-full max-h-[60vh] sm:max-h-[68vh] w-auto h-auto object-contain border border-[#222833]"
                 />
               </div>
 
               {(activeFrame.caption || activeItems.length > 1) && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0 px-3.5 py-3 sm:px-5 sm:py-3.5 border-t border-[#262040]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0 px-3.5 py-3 sm:px-5 sm:py-3.5 border-t border-[#222833]">
                   <div className="min-w-0 flex-1">
                     {activeFrame.caption && (
-                      <p className="text-sm sm:text-[15px] text-[#F4F2FF] leading-[1.55] max-h-20 sm:max-h-24 overflow-y-auto pr-1">
+                      <p className="text-sm sm:text-[15px] text-[#F2F4F7] leading-[1.55] max-h-20 sm:max-h-24 overflow-y-auto pr-1">
                         {activeFrame.caption}
                       </p>
                     )}
@@ -380,7 +380,7 @@ export function ArchivePage({ content }: ArchivePageProps) {
                           )
                         }
                         aria-label="Previous image"
-                        className="min-h-[40px] px-4 py-2 border border-[#262040] text-sm font-medium text-[#F4F2FF] hover:border-[#00E5FF] hover:text-[#00E5FF] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                        className="min-h-[40px] px-4 py-2 border border-[#222833] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <ArrowLeft className="w-4 h-4" />
                         Prev
@@ -389,7 +389,7 @@ export function ArchivePage({ content }: ArchivePageProps) {
                         type="button"
                         onClick={() => setLightboxIdx((lightboxIdx + 1) % activeItems.length)}
                         aria-label="Next image"
-                        className="min-h-[40px] px-4 py-2 border border-[#262040] text-sm font-medium text-[#F4F2FF] hover:border-[#FF2E88] hover:text-[#FF2E88] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                        className="min-h-[40px] px-4 py-2 border border-[#222833] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                       >
                         Next
                         <ArrowRight className="w-4 h-4" />

@@ -55,7 +55,7 @@ export function BlogPage({ content, onNavigate }: BlogPageProps) {
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-8 sm:py-10 md:py-16">
       <h1 className="sr-only">Blog</h1>
 
-      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-[#262040] neon-rule-bottom pb-4 mb-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-[#222833] neon-rule-bottom pb-4 mb-2">
         <div
           role="tablist"
           aria-label="Filter articles"
@@ -71,8 +71,8 @@ export function BlogPage({ content, onNavigate }: BlogPageProps) {
                 aria-selected={active}
                 data-active={active ? 'true' : 'false'}
                 onClick={() => setActiveFilter(cat)}
-                className={`editorial-link text-sm font-medium tracking-[0.02em] transition-colors cursor-pointer whitespace-nowrap shrink-0 pb-1 ${
-                  active ? 'text-[#00E5FF]' : 'text-[#B4ADD1] hover:text-[#F4F2FF]'
+                className={`editorial-link text-[13px] font-medium tracking-[0.02em] transition-colors cursor-pointer whitespace-nowrap shrink-0 pb-1 ${
+                  active ? 'text-[#8EB2DC]' : 'text-[#A8B0BE] hover:text-[#F2F4F7]'
                 }`}
               >
                 {cat}
@@ -81,48 +81,48 @@ export function BlogPage({ content, onNavigate }: BlogPageProps) {
           })}
         </div>
 
-        <span className="font-tabular text-sm font-medium text-[#FF2E88] whitespace-nowrap">
+        <span className="font-tabular text-[13px] font-medium text-[#8EB2DC] whitespace-nowrap">
           {String(filtered.length).padStart(2, '0')} {filtered.length === 1 ? 'article' : 'articles'}
         </span>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="py-20 border-b border-[#262040] text-center">
-          <p className="font-editorial text-2xl text-[#B4ADD1]">
+        <div className="py-20 border-b border-[#222833] text-center">
+          <p className="font-editorial text-xl text-[#A8B0BE]">
             No published notes in this topic yet.
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-[#262040] border-b border-[#262040]">
+        <div className="divide-y divide-[#222833] border-b border-[#222833]">
           {filtered.map((post) => (
             <article key={post.id} className="py-8 md:py-10">
               <button
                 type="button"
                 onClick={() => onNavigate(`/blog/${post.slug}`)}
-                className="w-full grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 text-left group cursor-pointer"
+                className="row-shade w-full px-3 -mx-3 py-2 rounded-md grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 text-left group cursor-pointer"
               >
-                <div className="md:col-span-3 pt-1">
-                  <p className="font-tabular text-sm font-medium text-[#B4ADD1]">
+                <div className="md:col-span-3 pt-0.5">
+                  <p className="font-tabular text-[13px] font-medium text-[#A8B0BE]">
                     {formatReadableDate(post.date)}
                   </p>
-                  <p className="mt-1.5 text-sm font-medium text-[#FF2E88]">
+                  <p className="mt-1 text-[13px] font-medium text-[#8EB2DC]">
                     <span>{post.category}</span>
-                    <span className="mx-2 text-[#4D4378]" aria-hidden="true">·</span>
-                    <span className="text-[#00E5FF] font-tabular">{post.readTime}</span>
+                    <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
+                    <span className="text-[#8EB2DC] font-tabular">{post.readTime}</span>
                   </p>
                 </div>
 
                 <div className="md:col-span-8">
-                  <h2 className="font-editorial text-2xl sm:text-3xl md:text-[34px] leading-[1.14] font-semibold text-[#F4F2FF] group-hover:text-[#00E5FF] transition-colors text-balance">
+                  <h2 className="font-editorial text-xl sm:text-[22px] md:text-2xl leading-[1.24] font-semibold text-[#F2F4F7] group-hover:text-[#8EB2DC] transition-colors text-balance">
                     {post.title}
                   </h2>
-                  <p className="mt-3 text-base leading-[1.7] text-[#B4ADD1] max-w-[60ch]">
+                  <p className="mt-2.5 text-[15px] leading-[1.68] text-[#A8B0BE] max-w-[60ch]">
                     {post.excerpt}
                   </p>
                 </div>
 
                 <div className="hidden md:flex md:col-span-1 justify-end items-start pt-2">
-                  <ArrowUpRight className="w-4 h-4 text-[#B4ADD1] group-hover:text-[#FF2E88] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  <ArrowUpRight className="w-4 h-4 text-[#A8B0BE] group-hover:text-[#8EB2DC] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
               </button>
             </article>
@@ -137,30 +137,30 @@ function ArticleBlockRenderer({ block }: { block: BlogBlock }) {
   switch (block.type) {
     case 'heading':
       return (
-        <h2 className="font-editorial text-2xl md:text-3xl font-semibold text-[#F4F2FF] pt-6">
+        <h2 className="font-editorial text-xl md:text-[24px] font-semibold text-[#F2F4F7] pt-5">
           {block.content}
         </h2>
       );
     case 'quote':
       return (
-        <blockquote className="py-7 my-4 border-y border-[#262040] neon-rule-top neon-rule-bottom">
-          <p className="font-editorial text-2xl md:text-[28px] leading-[1.35] synthwave-gradient-text font-semibold text-balance">
+        <blockquote className="py-6 my-4 border-y border-[#222833] neon-rule-top neon-rule-bottom">
+          <p className="font-editorial text-xl md:text-[22px] leading-[1.4] text-[#F2F4F7] font-semibold text-balance">
             “{block.content}”
           </p>
           {block.caption && (
-            <footer className="mt-3 text-sm font-medium text-[#B4ADD1]">— {block.caption}</footer>
+            <footer className="mt-2.5 text-[13px] font-medium text-[#A8B0BE]">— {block.caption}</footer>
           )}
         </blockquote>
       );
     case 'code':
       return (
-        <figure className="my-4 bg-[#0D0B1A] border border-[#262040] overflow-hidden">
+        <figure className="my-4 bg-[#13171E] border border-[#222833] overflow-hidden">
           {block.language && (
-            <div className="px-4 sm:px-5 py-2.5 border-b border-[#262040] text-sm font-medium font-tabular text-[#00E5FF]">
+            <div className="px-4 sm:px-5 py-2 border-b border-[#222833] text-[13px] font-medium font-tabular text-[#8EB2DC]">
               {block.language}
             </div>
           )}
-          <pre className="p-4 sm:p-5 overflow-x-auto text-[13px] sm:text-sm leading-[1.65] font-mono text-[#F4F2FF]">
+          <pre className="p-4 sm:p-5 overflow-x-auto text-[13px] leading-[1.65] font-mono text-[#F2F4F7]">
             <code>{block.content}</code>
           </pre>
         </figure>
@@ -175,14 +175,14 @@ function ArticleBlockRenderer({ block }: { block: BlogBlock }) {
             className="aspect-[16/10]"
           />
           {block.caption && (
-            <figcaption className="mt-3 text-sm text-[#B4ADD1]">{block.caption}</figcaption>
+            <figcaption className="mt-2.5 text-[13px] text-[#A8B0BE]">{block.caption}</figcaption>
           )}
         </figure>
       );
     case 'paragraph':
     default:
       return (
-        <p className="text-base sm:text-[17px] leading-[1.82] text-[#F4F2FF]/95">{block.content}</p>
+        <p className="text-[15px] sm:text-base leading-[1.78] text-[#F2F4F7]/94">{block.content}</p>
       );
   }
 }
@@ -233,14 +233,14 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
   if (!post) {
     return (
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-20 sm:py-28 text-center">
-        <p className="text-sm font-medium text-[#FF2E88] mb-4">Note Not Found</p>
-        <h1 className="font-editorial text-4xl font-semibold text-[#F4F2FF] mb-8">
+        <p className="text-[13px] font-medium text-[#8EB2DC] mb-3">Note Not Found</p>
+        <h1 className="font-editorial text-2xl md:text-3xl font-semibold text-[#F2F4F7] mb-7">
           This article could not be located.
         </h1>
         <button
           type="button"
           onClick={() => onNavigate('/blog')}
-          className="editorial-link text-[15px] font-medium text-[#F4F2FF] hover:text-[#00E5FF] cursor-pointer"
+          className="editorial-link text-[15px] font-medium text-[#F2F4F7] hover:text-[#8EB2DC] cursor-pointer"
         >
           Back to Blog
         </button>
@@ -300,29 +300,29 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
       <button
         type="button"
         onClick={() => onNavigate('/blog')}
-        className="inline-flex items-center gap-2 text-sm font-medium text-[#B4ADD1] hover:text-[#00E5FF] transition-colors mb-8 sm:mb-12 cursor-pointer"
+        className="inline-flex items-center gap-2 text-sm font-medium text-[#A8B0BE] hover:text-[#8EB2DC] transition-colors mb-8 sm:mb-12 cursor-pointer"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>All Articles</span>
       </button>
 
       <header className="max-w-[70ch]">
-        <p className="text-sm font-medium text-[#B4ADD1] font-tabular mb-5">
-          <span className="text-[#FF2E88]">{post.category}</span>
-          <span className="mx-2 text-[#4D4378]" aria-hidden="true">·</span>
+        <p className="text-[13px] font-medium text-[#A8B0BE] font-tabular mb-4">
+          <span className="text-[#8EB2DC]">{post.category}</span>
+          <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
           <span>{formatReadableDate(post.date)}</span>
-          <span className="mx-2 text-[#4D4378]" aria-hidden="true">·</span>
-          <span className="text-[#00E5FF]">{post.readTime}</span>
+          <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
+          <span className="text-[#8EB2DC]">{post.readTime}</span>
         </p>
 
-        <h1 className="font-editorial text-[clamp(1.95rem,4.8vw,4rem)] leading-[1.08] font-semibold text-[#F4F2FF] text-balance">
+        <h1 className="font-editorial text-[clamp(1.7rem,3.2vw,2.65rem)] leading-[1.14] font-semibold text-[#F2F4F7] text-balance">
           {post.title}
         </h1>
 
-        <p className="mt-5 sm:mt-6 text-base sm:text-lg leading-[1.65] text-[#B4ADD1]">{post.excerpt}</p>
+        <p className="mt-4 sm:mt-5 text-[15px] sm:text-base leading-[1.68] text-[#A8B0BE]">{post.excerpt}</p>
       </header>
 
-      <div className="my-12 border-t border-[#262040] neon-rule-top" />
+      <div className="my-12 border-t border-[#222833] neon-rule-top" />
 
       <div className="max-w-[68ch] space-y-6">
         {post.blocks.map((block) => (
@@ -331,21 +331,21 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
       </div>
 
       {/* Share Options */}
-      <div className="max-w-[68ch] mt-16 pt-8 border-t border-[#262040] flex flex-wrap items-center justify-between gap-4">
-        <span className="inline-flex items-center gap-2 text-sm font-medium text-[#B4ADD1]">
-          <Share2 className="w-4 h-4 text-[#00E5FF]" />
+      <div className="max-w-[68ch] mt-16 pt-8 border-t border-[#222833] flex flex-wrap items-center justify-between gap-4">
+        <span className="inline-flex items-center gap-2 text-sm font-medium text-[#A8B0BE]">
+          <Share2 className="w-4 h-4 text-[#8EB2DC]" />
           Share this article
         </span>
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={handleCopyLink}
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 border border-[#262040] text-sm font-medium text-[#F4F2FF] hover:border-[#00E5FF] hover:text-[#00E5FF] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 border border-[#222833] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors cursor-pointer whitespace-nowrap"
           >
             {copied ? (
               <>
-                <Check className="w-4 h-4 text-[#00E5FF]" />
-                <span className="text-[#00E5FF]">Copied</span>
+                <Check className="w-4 h-4 text-[#8EB2DC]" />
+                <span className="text-[#8EB2DC]">Copied</span>
               </>
             ) : (
               <>
@@ -358,7 +358,7 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
             href={xShareHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 border border-[#262040] text-sm font-medium text-[#B4ADD1] hover:border-[#00E5FF] hover:text-[#F4F2FF] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7] transition-colors whitespace-nowrap"
           >
             <span>X</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -367,7 +367,7 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
             href={linkedInShareHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 border border-[#262040] text-sm font-medium text-[#B4ADD1] hover:border-[#FF2E88] hover:text-[#F4F2FF] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7] transition-colors whitespace-nowrap"
           >
             <span>LinkedIn</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -376,7 +376,7 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
             href={facebookShareHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 border border-[#262040] text-sm font-medium text-[#B4ADD1] hover:border-[#FF2E88] hover:text-[#F4F2FF] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7] transition-colors whitespace-nowrap"
           >
             <span>Facebook</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -385,18 +385,18 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
       </div>
 
       {/* Comments Section */}
-      <section aria-labelledby="comments-heading" className="max-w-[68ch] mt-16 pt-12 border-t border-[#262040]">
-        <div className="flex items-baseline justify-between gap-4 mb-8">
-          <h2 id="comments-heading" className="font-editorial text-3xl font-semibold text-[#F4F2FF] inline-flex items-center gap-3">
-            <MessageSquare className="w-5 h-5 text-[#FF2E88]" />
+      <section aria-labelledby="comments-heading" className="max-w-[68ch] mt-16 pt-12 border-t border-[#222833]">
+        <div className="flex items-baseline justify-between gap-4 mb-7">
+          <h2 id="comments-heading" className="font-editorial text-2xl font-semibold text-[#F2F4F7] inline-flex items-center gap-2.5">
+            <MessageSquare className="w-5 h-5 text-[#8EB2DC]" />
             Comments
           </h2>
-          <span className="font-tabular text-sm font-medium text-[#00E5FF]">{comments.length}</span>
+          <span className="font-tabular text-[13px] font-medium text-[#8EB2DC]">{comments.length}</span>
         </div>
 
-        <form onSubmit={handleCommentSubmit} className="space-y-5 border border-[#262040] bg-[#0E0C1C] p-5 sm:p-6 md:p-8 mb-10" noValidate>
+        <form onSubmit={handleCommentSubmit} className="luxury-surface rounded-xl space-y-5 p-5 sm:p-6 md:p-8 mb-10" noValidate>
           <div>
-            <label htmlFor="comment-name" className="block text-sm font-medium text-[#B4ADD1] mb-2">
+            <label htmlFor="comment-name" className="block text-sm font-medium text-[#A8B0BE] mb-2">
               Name *
             </label>
             <input
@@ -407,11 +407,11 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
               value={commentName}
               onChange={(e) => setCommentName(e.target.value)}
               placeholder="Your name"
-              className="w-full bg-[#07060F] border border-[#262040] focus:border-[#00E5FF] px-3.5 py-2.5 text-[15px] text-[#F4F2FF] placeholder:text-[#8A82A8] outline-none transition-colors"
+              className="w-full bg-[#0C0F14] border border-[#222833] focus:border-[#8EB2DC] px-3.5 py-2.5 text-[15px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors"
             />
           </div>
           <div>
-            <label htmlFor="comment-body" className="block text-sm font-medium text-[#B4ADD1] mb-2">
+            <label htmlFor="comment-body" className="block text-sm font-medium text-[#A8B0BE] mb-2">
               Comment *
             </label>
             <textarea
@@ -422,16 +422,16 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
               placeholder="Share a thought, question, or observation..."
-              className="w-full bg-[#07060F] border border-[#262040] focus:border-[#00E5FF] px-3.5 py-2.5 text-[15px] text-[#F4F2FF] placeholder:text-[#8A82A8] outline-none transition-colors resize-y"
+              className="w-full bg-[#0C0F14] border border-[#222833] focus:border-[#8EB2DC] px-3.5 py-2.5 text-[15px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors resize-y"
             />
           </div>
           {submitError && (
-            <p role="alert" className="text-sm font-medium text-[#FF6B9E]">
+            <p role="alert" className="text-sm font-medium text-[#D97878]">
               {submitError}
             </p>
           )}
           {submitOk && (
-            <p role="status" className="text-sm font-medium text-[#00E5FF]">
+            <p role="status" className="text-sm font-medium text-[#8EB2DC]">
               Comment posted.
             </p>
           )}
@@ -445,22 +445,22 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
         </form>
 
         {commentsLoading ? (
-          <p className="text-sm text-[#B4ADD1] font-tabular">Loading comments...</p>
+          <p className="text-sm text-[#A8B0BE] font-tabular">Loading comments...</p>
         ) : commentsError ? (
-          <p className="text-sm font-medium text-[#FF6B9E]">{commentsError}</p>
+          <p className="text-sm font-medium text-[#D97878]">{commentsError}</p>
         ) : comments.length === 0 ? (
-          <p className="text-[15px] text-[#B4ADD1] py-4 border-t border-[#1D1833]">
+          <p className="text-[15px] text-[#A8B0BE] py-4 border-t border-[#1D222C]">
             No comments yet. Be the first to share a thought.
           </p>
         ) : (
-          <div className="divide-y divide-[#262040] border-y border-[#262040]">
+          <div className="divide-y divide-[#222833] border-y border-[#222833]">
             {comments.map((comment) => (
               <div key={comment.id} className="py-6 space-y-2">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="text-[15px] font-semibold text-[#F4F2FF]">{comment.name}</p>
+                  <p className="text-[15px] font-semibold text-[#F2F4F7]">{comment.name}</p>
                   <time
                     dateTime={comment.createdAt}
-                    className="font-tabular text-sm font-medium text-[#B4ADD1]"
+                    className="font-tabular text-sm font-medium text-[#A8B0BE]"
                   >
                     {new Date(comment.createdAt).toLocaleDateString('en-US', {
                       month: 'short',
@@ -469,7 +469,7 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
                     })}
                   </time>
                 </div>
-                <p className="text-[15px] leading-[1.7] text-[#F4F2FF]/95 whitespace-pre-wrap">
+                <p className="text-[15px] leading-[1.7] text-[#F2F4F7]/95 whitespace-pre-wrap">
                   {comment.content}
                 </p>
               </div>
@@ -481,7 +481,7 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
       {(prevPost || nextPost) && (
         <nav
           aria-label="Article navigation"
-          className="mt-20 pt-10 border-t border-[#262040] grid grid-cols-1 sm:grid-cols-2 gap-8"
+          className="mt-20 pt-10 border-t border-[#222833] grid grid-cols-1 sm:grid-cols-2 gap-8"
         >
           <div>
             {prevPost && (
@@ -490,11 +490,11 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
                 onClick={() => onNavigate(`/blog/${prevPost.slug}`)}
                 className="text-left group cursor-pointer"
               >
-                <span className="inline-flex items-center gap-2 text-sm font-medium text-[#B4ADD1]">
-                  <ArrowLeft className="w-4 h-4" />
+                <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#A8B0BE]">
+                  <ArrowLeft className="w-3.5 h-3.5" />
                   Newer Note
                 </span>
-                <p className="mt-1.5 font-editorial text-2xl font-semibold text-[#F4F2FF] group-hover:text-[#00E5FF] transition-colors">
+                <p className="mt-1 font-editorial text-lg md:text-xl font-semibold text-[#F2F4F7] group-hover:text-[#8EB2DC] transition-colors">
                   {prevPost.title}
                 </p>
               </button>
@@ -507,11 +507,11 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
                 onClick={() => onNavigate(`/blog/${nextPost.slug}`)}
                 className="sm:text-right group cursor-pointer"
               >
-                <span className="inline-flex items-center gap-2 text-sm font-medium text-[#B4ADD1]">
+                <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#A8B0BE]">
                   Older Note
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </span>
-                <p className="mt-1.5 font-editorial text-2xl font-semibold text-[#F4F2FF] group-hover:text-[#FF2E88] transition-colors">
+                <p className="mt-1 font-editorial text-lg md:text-xl font-semibold text-[#F2F4F7] group-hover:text-[#8EB2DC] transition-colors">
                   {nextPost.title}
                 </p>
               </button>

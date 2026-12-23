@@ -24,16 +24,16 @@ export function FieldInput({
 }: FieldProps) {
   return (
     <div>
-      <label className="block text-sm font-medium text-[#B4ADD1] mb-2">{label}</label>
+      <label className="block text-sm font-medium text-[#A8B0BE] mb-2">{label}</label>
       <input
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         list={list}
-        className="w-full bg-[#07060F] border border-[#262040] focus:border-[#00E5FF] px-3.5 py-2.5 text-[15px] text-[#F4F2FF] placeholder:text-[#8A82A8] outline-none transition-colors"
+        className="w-full bg-[#0C0F14] border border-[#222833] focus:border-[#8EB2DC] px-3.5 py-2.5 text-[15px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors"
       />
-      {hint && <p className="mt-1.5 text-[13px] text-[#9F97BD]">{hint}</p>}
+      {hint && <p className="mt-1.5 text-[13px] text-[#8890A0]">{hint}</p>}
     </div>
   );
 }
@@ -59,17 +59,17 @@ export function FieldTextarea({
 }: TextareaProps) {
   return (
     <div>
-      <label className="block text-sm font-medium text-[#B4ADD1] mb-2">{label}</label>
+      <label className="block text-sm font-medium text-[#A8B0BE] mb-2">{label}</label>
       <textarea
         rows={rows}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className={`w-full bg-[#07060F] border border-[#262040] focus:border-[#00E5FF] px-3.5 py-2.5 text-[15px] text-[#F4F2FF] placeholder:text-[#8A82A8] outline-none transition-colors resize-y ${
+        className={`w-full bg-[#0C0F14] border border-[#222833] focus:border-[#8EB2DC] px-3.5 py-2.5 text-[15px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors resize-y ${
           mono ? 'font-mono text-sm leading-relaxed' : 'leading-relaxed'
         }`}
       />
-      {hint && <p className="mt-1.5 text-[13px] text-[#9F97BD]">{hint}</p>}
+      {hint && <p className="mt-1.5 text-[13px] text-[#8890A0]">{hint}</p>}
     </div>
   );
 }
@@ -92,14 +92,14 @@ export function FieldSelect({
 }) {
   return (
     <div>
-      <label className="block text-sm font-medium text-[#B4ADD1] mb-2">{label}</label>
+      <label className="block text-sm font-medium text-[#A8B0BE] mb-2">{label}</label>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-[#07060F] border border-[#262040] focus:border-[#00E5FF] px-3.5 py-2.5 text-[15px] text-[#F4F2FF] outline-none transition-colors"
+        className="w-full bg-[#0C0F14] border border-[#222833] focus:border-[#8EB2DC] px-3.5 py-2.5 text-[15px] text-[#F2F4F7] outline-none transition-colors"
       >
         {options.map((opt) => (
-          <option key={opt.value} value={opt.value} className="bg-[#07060F] text-[#F4F2FF]">
+          <option key={opt.value} value={opt.value} className="bg-[#0C0F14] text-[#F2F4F7]">
             {opt.label}
           </option>
         ))}
@@ -145,7 +145,7 @@ export function ImageUploadField({
 
   return (
     <div>
-      <label className="block text-sm font-medium text-[#B4ADD1] mb-2">{label}</label>
+      <label className="block text-sm font-medium text-[#A8B0BE] mb-2">{label}</label>
       <div
         onDragOver={(e) => {
           e.preventDefault();
@@ -159,12 +159,12 @@ export function ImageUploadField({
         }}
         className={`flex flex-col sm:flex-row sm:items-center gap-4 p-3.5 border transition-colors ${
           dragging
-            ? 'border-[#00E5FF] bg-[#00E5FF]/5'
-            : 'border-[#262040] bg-[#07060F]'
+            ? 'border-[#8EB2DC] bg-[#8EB2DC]/5'
+            : 'border-[#222833] bg-[#0C0F14]'
         }`}
       >
         <div
-          className={`relative shrink-0 overflow-hidden border border-[#262040] bg-[#0E0C1C] flex items-center justify-center ${previewClassName}`}
+          className={`relative shrink-0 overflow-hidden border border-[#222833] bg-[#13171E] flex items-center justify-center ${previewClassName}`}
         >
           {hasPreview ? (
             <img
@@ -174,7 +174,7 @@ export function ImageUploadField({
               className="w-full h-full object-cover"
             />
           ) : (
-            <ImagePlus className="w-5 h-5 text-[#8A82A8]" />
+            <ImagePlus className="w-5 h-5 text-[#757E8F]" />
           )}
         </div>
 
@@ -184,7 +184,7 @@ export function ImageUploadField({
               type="button"
               disabled={uploading}
               onClick={() => inputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#00E5FF]/55 text-sm font-medium text-[#00E5FF] hover:bg-[#00E5FF]/10 hover:border-[#00E5FF] disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#8EB2DC]/55 text-sm font-medium text-[#8EB2DC] hover:bg-[#8EB2DC]/10 hover:border-[#8EB2DC] disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
             >
               <Upload className="w-4 h-4" />
               {uploading ? 'Uploading...' : hasPreview ? 'Replace Image' : 'Upload Image'}
@@ -195,7 +195,7 @@ export function ImageUploadField({
                 type="button"
                 disabled={uploading}
                 onClick={() => onChange('')}
-                className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#4D2339] text-sm font-medium text-[#FF6B9E] hover:bg-[#2B1221] disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#4D2339] text-sm font-medium text-[#D97878] hover:bg-[#2B1221] disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Trash2 className="w-4 h-4" />
                 Remove
@@ -203,7 +203,7 @@ export function ImageUploadField({
             )}
           </div>
 
-          <p className="text-[13px] text-[#9F97BD] truncate">
+          <p className="text-[13px] text-[#8890A0] truncate">
             {hasPreview ? 'Image ready — drag a new file here, replace, or paste a URL.' : `Drop an image here, browse, or paste a URL. ${hint}`}
           </p>
 
@@ -216,11 +216,11 @@ export function ImageUploadField({
             }}
             placeholder="https://... or /uploads/..."
             aria-label={`${label} URL`}
-            className="w-full bg-[#0E0C1C] border border-[#262040] focus:border-[#00E5FF] px-3 py-1.5 text-[13px] text-[#F4F2FF] placeholder:text-[#8A82A8] outline-none transition-colors"
+            className="w-full bg-[#13171E] border border-[#222833] focus:border-[#8EB2DC] px-3 py-1.5 text-[13px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors"
           />
 
           {error && (
-            <p role="alert" className="text-[13px] font-medium text-[#FF6B9E]">
+            <p role="alert" className="text-[13px] font-medium text-[#D97878]">
               {error}
             </p>
           )}
@@ -250,13 +250,13 @@ export function EditorSection({
   children: ReactNode;
 }) {
   return (
-    <section className="border border-[#262040] bg-[#0E0C1C] p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#1E1936]">
+    <section className="border border-[#222833] bg-[#13171E] p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#1D222C]">
         <div>
-          <h2 className="font-editorial text-2xl md:text-3xl font-semibold text-[#F4F2FF]">
+          <h2 className="font-editorial text-2xl md:text-3xl font-semibold text-[#F2F4F7]">
             {title}
           </h2>
-          {description && <p className="mt-1.5 text-sm text-[#B4ADD1]">{description}</p>}
+          {description && <p className="mt-1.5 text-sm text-[#A8B0BE]">{description}</p>}
         </div>
         {action && <div className="shrink-0">{action}</div>}
       </div>

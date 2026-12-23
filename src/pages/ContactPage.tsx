@@ -72,11 +72,11 @@ export function ContactPage({ content }: ContactPageProps) {
         {/* Left Details Column */}
         <div className="lg:col-span-5 flex flex-col justify-between gap-12">
           <div>
-            <p className="text-sm font-medium text-[#B4ADD1] mb-3">Direct Email</p>
-            <h1 className="font-editorial text-[clamp(1.5rem,3.2vw,2.65rem)] leading-[1.12] font-semibold break-words">
+            <p className="text-[13px] font-medium text-[#A8B0BE] mb-2.5">Direct Email</p>
+            <h1 className="font-editorial text-[clamp(1.15rem,1.8vw,1.45rem)] leading-[1.3] font-semibold break-words">
               <a
                 href={`mailto:${contact.email}`}
-                className="text-[#00E5FF] hover:text-[#FF2E88] transition-colors"
+                className="text-[#8EB2DC] hover:text-[#F2F4F7] transition-colors"
               >
                 {contact.email}
               </a>
@@ -86,12 +86,12 @@ export function ContactPage({ content }: ContactPageProps) {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#262040] text-sm font-medium text-[#B4ADD1] hover:border-[#00E5FF] hover:text-[#00E5FF] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors cursor-pointer"
               >
                 {copied ? (
                   <>
-                    <Check className="w-4 h-4 text-[#00E5FF]" />
-                    <span className="text-[#00E5FF]">Copied</span>
+                    <Check className="w-4 h-4 text-[#8EB2DC]" />
+                    <span className="text-[#8EB2DC]">Copied</span>
                   </>
                 ) : (
                   <>
@@ -102,18 +102,18 @@ export function ContactPage({ content }: ContactPageProps) {
               </button>
             </div>
 
-            <p className="mt-10 pt-8 border-t border-[#262040] text-base leading-[1.75] text-[#B4ADD1] max-w-[44ch]">
+            <p className="mt-9 pt-7 border-t border-[#222833] text-[15px] leading-[1.7] text-[#A8B0BE] max-w-[44ch]">
               {contact.lead}
             </p>
-            <p className="mt-5 text-sm font-medium text-[#F4F2FF]">{contact.responseNote}</p>
+            <p className="mt-4 text-sm font-medium text-[#F2F4F7]">{contact.responseNote}</p>
             {contact.locationNote && (
-              <p className="mt-1.5 text-sm text-[#B4ADD1]">{contact.locationNote}</p>
+              <p className="mt-1 text-[13px] text-[#A8B0BE]">{contact.locationNote}</p>
             )}
           </div>
 
           {contact.socials.length > 0 && (
-            <div className="pt-8 border-t border-[#262040]">
-              <p className="text-sm font-medium text-[#B4ADD1] mb-4">Elsewhere</p>
+            <div className="pt-8 border-t border-[#222833]">
+              <p className="text-sm font-medium text-[#A8B0BE] mb-4">Elsewhere</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6">
                 {contact.socials.filter((s) => isSafeHref(s.href)).map((social) => (
                   <a
@@ -121,10 +121,10 @@ export function ContactPage({ content }: ContactPageProps) {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-between py-2 border-b border-[#1D1833] text-[15px] font-medium text-[#F4F2FF] hover:text-[#00E5FF] hover:border-[#00E5FF]/55 transition-colors"
+                    className="inline-flex items-center justify-between py-2 border-b border-[#1D222C] text-[15px] font-medium text-[#F2F4F7] hover:text-[#8EB2DC] hover:border-[#8EB2DC]/55 transition-colors"
                   >
                     <span>{social.label}</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#B4ADD1]" />
+                    <ArrowUpRight className="w-4 h-4 text-[#A8B0BE]" />
                   </a>
                 ))}
               </div>
@@ -135,18 +135,18 @@ export function ContactPage({ content }: ContactPageProps) {
         {/* Right Inquiry Form Column */}
         <div className="lg:col-span-7">
           {sent ? (
-            <div className="p-6 sm:p-10 md:p-12 border border-[#262040] bg-[#0E0C1C] shadow-[0_0_48px_rgba(0,229,255,0.08)]">
-              <p className="text-sm font-medium text-[#00E5FF] mb-4">Message Received</p>
-              <h2 className="font-editorial text-3xl font-semibold text-[#F4F2FF] mb-4">
+            <div className="luxury-surface rounded-xl p-6 sm:p-10 md:p-12">
+              <p className="text-sm font-medium text-[#8EB2DC] mb-4">Message Received</p>
+              <h2 className="font-editorial text-2xl font-semibold text-[#F2F4F7] mb-3">
                 Thank you for reaching out.
               </h2>
-              <p className="text-[15px] leading-[1.7] text-[#B4ADD1] max-w-[46ch]">
+              <p className="text-sm leading-[1.68] text-[#A8B0BE] max-w-[46ch]">
                 Your note has been saved directly. {contact.responseNote}
               </p>
               <button
                 type="button"
                 onClick={() => setSent(false)}
-                className="mt-8 editorial-link text-[15px] font-medium text-[#F4F2FF] hover:text-[#FF2E88] cursor-pointer"
+                className="mt-7 editorial-link text-sm font-medium text-[#F2F4F7] hover:text-[#8EB2DC] cursor-pointer"
               >
                 Send another message
               </button>
@@ -154,21 +154,21 @@ export function ContactPage({ content }: ContactPageProps) {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="space-y-6 sm:space-y-8 border border-[#262040] bg-[#0E0C1C]/90 backdrop-blur-sm p-5 sm:p-8 md:p-12 shadow-[0_24px_64px_rgba(4,3,10,0.75)] neon-rule-top"
+              className="luxury-surface rounded-xl space-y-6 sm:space-y-7 backdrop-blur-md p-5 sm:p-8 md:p-10"
               noValidate
             >
               <div>
-                <h2 className="font-editorial text-3xl font-semibold text-[#F4F2FF]">
+                <h2 className="font-editorial text-2xl font-semibold text-[#F2F4F7]">
                   Send a Note
                 </h2>
-                <p className="mt-2 text-sm text-[#B4ADD1]">
+                <p className="mt-1.5 text-[13px] text-[#A8B0BE]">
                   All fields marked required are verified before saving.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
                 <div>
-                  <label htmlFor="contact-name" className="block text-sm font-medium text-[#B4ADD1] mb-2">
+                  <label htmlFor="contact-name" className="block text-sm font-medium text-[#A8B0BE] mb-2">
                     Name *
                   </label>
                   <input
@@ -178,11 +178,11 @@ export function ContactPage({ content }: ContactPageProps) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full bg-transparent border-b border-[#2F2752] focus:border-[#00E5FF] py-3 text-[15px] text-[#F4F2FF] placeholder:text-[#8A82A8] outline-none transition-colors"
+                    className="w-full bg-transparent border-b border-[#2C3442] focus:border-[#8EB2DC] py-3 text-[15px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors"
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-email" className="block text-sm font-medium text-[#B4ADD1] mb-2">
+                  <label htmlFor="contact-email" className="block text-sm font-medium text-[#A8B0BE] mb-2">
                     Email *
                   </label>
                   <input
@@ -192,13 +192,13 @@ export function ContactPage({ content }: ContactPageProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@domain.com"
-                    className="w-full bg-transparent border-b border-[#2F2752] focus:border-[#00E5FF] py-3 text-[15px] text-[#F4F2FF] placeholder:text-[#8A82A8] outline-none transition-colors"
+                    className="w-full bg-transparent border-b border-[#2C3442] focus:border-[#8EB2DC] py-3 text-[15px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="contact-subject" className="block text-sm font-medium text-[#B4ADD1] mb-2">
+                <label htmlFor="contact-subject" className="block text-sm font-medium text-[#A8B0BE] mb-2">
                   Subject
                 </label>
                 <input
@@ -207,12 +207,12 @@ export function ContactPage({ content }: ContactPageProps) {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Advisory, collaboration, or note"
-                  className="w-full bg-transparent border-b border-[#2F2752] focus:border-[#00E5FF] py-3 text-[15px] text-[#F4F2FF] placeholder:text-[#8A82A8] outline-none transition-colors"
+                  className="w-full bg-transparent border-b border-[#2C3442] focus:border-[#8EB2DC] py-3 text-[15px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors"
                 />
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="block text-sm font-medium text-[#B4ADD1] mb-2">
+                <label htmlFor="contact-message" className="block text-sm font-medium text-[#A8B0BE] mb-2">
                   Message *
                 </label>
                 <textarea
@@ -222,12 +222,12 @@ export function ContactPage({ content }: ContactPageProps) {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me a bit about what you're working on..."
-                  className="w-full bg-transparent border-b border-[#2F2752] focus:border-[#00E5FF] py-3 text-[15px] text-[#F4F2FF] placeholder:text-[#8A82A8] outline-none transition-colors resize-y"
+                  className="w-full bg-transparent border-b border-[#2C3442] focus:border-[#8EB2DC] py-3 text-[15px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors resize-y"
                 />
               </div>
 
               {error && (
-                <p role="alert" className="text-sm font-medium text-[#FF6B9E]">
+                <p role="alert" className="text-sm font-medium text-[#D97878]">
                   {error}
                 </p>
               )}
@@ -235,7 +235,7 @@ export function ContactPage({ content }: ContactPageProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="neon-cta w-full sm:w-auto px-7 py-3 text-[15px] font-medium disabled:opacity-60 cursor-pointer"
+                className="neon-cta rounded-md w-full sm:w-auto px-6 py-2.5 text-sm font-medium disabled:opacity-60 cursor-pointer"
               >
                 {submitting ? 'Sending...' : 'Send Message'}
               </button>
