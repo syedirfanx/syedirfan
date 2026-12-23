@@ -20,7 +20,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-10 sm:py-12 md:py-14 lg:py-16 flex flex-col lg:flex-row items-start lg:items-center gap-8 sm:gap-10 lg:gap-14 xl:gap-16">
           {/* Clean Portrait Frame */}
           <figure className="shrink-0 w-[184px] sm:w-[216px] lg:w-[252px] stagger-in stagger-1">
-            <div className="relative">
+            <div className="relative group">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-4 -z-10 rounded-2xl blur-2xl opacity-45 bg-[radial-gradient(ellipse_at_top_left,rgba(124,156,206,0.22),transparent_65%),radial-gradient(ellipse_at_bottom_right,rgba(104,158,178,0.16),transparent_65%)]"
@@ -30,12 +30,12 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
                 alt={profile.heroImageAlt}
                 fallbackTitle={profile.name}
                 className="w-full aspect-[3/4] rounded-xl border-[#2C3442]/80 shadow-[0_22px_50px_rgba(2,4,8,0.58)]"
-                imgClassName="object-top hover:scale-[1.02]"
+                imgClassName="object-top group-hover:scale-[1.02]"
                 priority
               />
               {profile.heroCaption && (
-                <figcaption className="pointer-events-none absolute inset-[1px] rounded-[11px] overflow-hidden flex items-end bg-gradient-to-t from-[#080B10]/88 via-[#080B10]/32 to-transparent">
-                  <span className="w-full px-3.5 pb-3 pt-10 text-[11.5px] leading-[1.35] tracking-[0.02em] font-medium text-[#E8ECF2]/92 font-tabular">
+                <figcaption className="pointer-events-none absolute inset-[1px] rounded-[11px] overflow-hidden flex items-end bg-gradient-to-t from-[#080B10]/88 via-[#080B10]/32 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                  <span className="w-full px-3.5 pb-3 pt-10 text-[11.5px] leading-[1.35] tracking-[0.02em] font-medium text-[#E8ECF2]/92 font-tabular translate-y-1.5 group-hover:translate-y-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
                     {profile.heroCaption}
                   </span>
                 </figcaption>
