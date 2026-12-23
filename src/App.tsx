@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { SearchModal } from './components/SearchModal.tsx';
 import { CurtainOverlay, SiteFooter, SiteHeader } from './components/SiteChrome.tsx';
 import { DEFAULT_SITE_CONTENT } from './data/defaultContent.ts';
 import { fetchPublicContentFromFirestore } from './lib/firestoreStore.ts';
@@ -49,6 +50,7 @@ export default function App() {
   const [pathname, setPathname] = useState<string>(() => window.location.pathname || '/');
   const [curtainPhase, setCurtainPhase] = useState<CurtainPhase>('idle');
   const [renderKey, setRenderKey] = useState(0);
+  const [searchOpen, setSearchOpen] = useState(false);
   const transitioningRef = useRef(false);
   const timerIdsRef = useRef<number[]>([]);
 
@@ -93,10 +95,36 @@ export default function App() {
     };
   }, []);
 
-  const navigate = useCallback((targetPath: string) => {
+  useEffect(() => {
+    if (route.page === 'admin') {
+      setSearchOpen(false);
+      return;
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [route.page]);
+
+  const navigate = useCallback((targetPath: string, hash?: string) => {
     const normalized = targetPath.startsWith('/') ? targetPath : `/${targetPath}`;
+    const scrollToTarget = (behavior: ScrollBehavior) => {
+      if (hash) {
+        const el = document.getElementById(hash);
+        if (el) {
+          el.scrollIntoView({ behavior, block: 'start' });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior });
+    };
+
     if (normalized === (window.location.pathname || '/')) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToTarget('smooth');
       return;
     }
     if (transitioningRef.current) return;
@@ -108,7 +136,11 @@ export default function App() {
       window.history.pushState({}, '', normalized);
       setPathname(normalized);
       setRenderKey((k) => k + 1);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (hash) {
+        window.requestAnimationFrame(() => scrollToTarget('auto'));
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
       return;
     }
 
@@ -119,7 +151,11 @@ export default function App() {
       window.history.pushState({}, '', normalized);
       setPathname(normalized);
       setRenderKey((k) => k + 1);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (hash) {
+        window.requestAnimationFrame(() => scrollToTarget('auto'));
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
       setCurtainPhase('revealing');
 
       const t2 = window.setTimeout(() => {
@@ -158,7 +194,12 @@ export default function App() {
       <CurtainOverlay phase={curtainPhase} />
 
       <div className="relative z-10 flex flex-col flex-1">
-        <SiteHeader brandName={content.profile.name} route={route} onNavigate={navigate} />
+        <SiteHeader
+          brandName={content.profile.name}
+          route={route}
+          onNavigate={navigate}
+          onOpenSearch={() => setSearchOpen(true)}
+        />
 
         <main className="flex-1">
           <div key={renderKey} className="page-reveal">
@@ -184,6 +225,13 @@ export default function App() {
           location={content.profile.location}
         />
       </div>
+
+      <SearchModal
+        open={searchOpen}
+        content={content}
+        onClose={() => setSearchOpen(false)}
+        onNavigate={navigate}
+      />
     </div>
   );
 }

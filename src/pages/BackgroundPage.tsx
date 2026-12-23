@@ -1,6 +1,7 @@
-import { ChevronDown } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { MediaPlate } from '../components/MediaPlate.tsx';
+import { isSafeHref } from '../lib/router.ts';
 import type { SiteContent } from '../types/site.ts';
 
 interface BackgroundPageProps {
@@ -9,7 +10,7 @@ interface BackgroundPageProps {
 }
 
 export function BackgroundPage({ content, onNavigate }: BackgroundPageProps) {
-  const { profile, experience } = content;
+  const { profile, experience, extracurriculars } = content;
   const [expandedIds, setExpandedIds] = useState<string[]>([]);
 
   useEffect(() => {
@@ -83,7 +84,7 @@ export function BackgroundPage({ content, onNavigate }: BackgroundPageProps) {
           <h2 className="font-editorial text-2xl md:text-[28px] font-semibold text-[#F2F4F7] mb-7 sm:mb-9">
             Practice &amp; Focus
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-16 gap-y-8 sm:gap-y-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 xl:gap-x-12 gap-y-8 sm:gap-y-10">
             {profile.capabilities.map((cap, idx) => (
               <div key={cap.id} className="pt-5 border-t border-[#1D222C]">
                 <div className="flex items-baseline gap-3.5 mb-2">
@@ -235,6 +236,56 @@ export function BackgroundPage({ content, onNavigate }: BackgroundPageProps) {
           </div>
         </div>
       </section>
+
+      {/* Extracurriculars & Community */}
+      {extracurriculars.length > 0 && (
+        <section
+          id="extracurriculars"
+          className="mt-14 sm:mt-20 md:mt-24 pt-10 sm:pt-14 border-t border-[#222833] scroll-mt-24"
+        >
+          <div className="pb-4 border-b border-[#222833] neon-rule-bottom">
+            <h2 className="font-editorial text-2xl md:text-[28px] font-semibold text-[#F2F4F7]">
+              Extracurriculars &amp; Community
+            </h2>
+          </div>
+
+          <div className="divide-y divide-[#222833] border-b border-[#222833]">
+            {extracurriculars.map((item) => (
+              <div
+                key={item.id}
+                className="py-6 md:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8"
+              >
+                <div className="md:col-span-3 pt-0.5">
+                  <p className="font-tabular text-[13px] font-medium text-[#8EB2DC]">{item.period}</p>
+                  <p className="mt-1 text-[13px] font-medium text-[#8EB2DC]">{item.category}</p>
+                </div>
+                <div className="md:col-span-7">
+                  <h3 className="font-editorial text-lg md:text-xl font-semibold text-[#F2F4F7]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-[13px] font-medium text-[#A8B0BE]">{item.organization}</p>
+                  <p className="mt-2.5 text-sm leading-[1.68] text-[#A8B0BE] max-w-[60ch]">
+                    {item.description}
+                  </p>
+                </div>
+                <div className="md:col-span-2 flex md:justify-end items-start pt-1 md:pt-2">
+                  {item.linkLabel && isSafeHref(item.linkUrl) && (
+                    <a
+                      href={item.linkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 min-h-[36px] text-sm font-medium text-[#F2F4F7] hover:text-[#8EB2DC] transition-colors whitespace-nowrap"
+                    >
+                      <span>{item.linkLabel}</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -1,11 +1,13 @@
 import {
   ArrowDown,
   ArrowUp,
+  Check,
   Download,
   ExternalLink,
   GripVertical,
   Lock,
   LogOut,
+  Pencil,
   Plus,
   Save,
   Trash2,
@@ -51,7 +53,6 @@ import { BlogAdminTab } from './BlogAdminTab.tsx';
 type AdminTab =
   | 'overview'
   | 'profile'
-  | 'experience'
   | 'works'
   | 'blog'
   | 'archive'
@@ -61,7 +62,6 @@ type AdminTab =
 const TABS: Array<{ id: AdminTab; label: string }> = [
   { id: 'overview', label: 'Overview' },
   { id: 'profile', label: 'Home & Background' },
-  { id: 'experience', label: 'Experience' },
   { id: 'works', label: 'Portfolio' },
   { id: 'blog', label: 'Blog' },
   { id: 'archive', label: 'Archive' },
@@ -112,12 +112,19 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
   const dragSourceRef = useRef<{ list: string; index: number } | null>(null);
   const [dragOver, setDragOver] = useState<{ list: string; index: number } | null>(null);
   const [showNewAlbum, setShowNewAlbum] = useState(false);
+  const [newAlbumAnchor, setNewAlbumAnchor] = useState<'top' | 'bottom'>('top');
   const [newAlbumName, setNewAlbumName] = useState('');
   const [newAlbumDescription, setNewAlbumDescription] = useState('');
   const [newProjectCategory, setNewProjectCategory] = useState('');
   const [editingCat, setEditingCat] = useState<{ index: number; value: string } | null>(null);
   const [newBlogCategory, setNewBlogCategory] = useState('');
   const [editingBlogCat, setEditingBlogCat] = useState<{ index: number; value: string } | null>(null);
+  const [openEditIds, setOpenEditIds] = useState<Record<string, string | null>>({});
+  const isEditingItem = (section: string, id: string) => openEditIds[section] === id;
+  const toggleEditItem = (section: string, id: string) =>
+    setOpenEditIds((prev) => ({ ...prev, [section]: prev[section] === id ? null : id }));
+  const openEditItem = (section: string, id: string) =>
+    setOpenEditIds((prev) => ({ ...prev, [section]: id }));
 
   const unlockStorageKey = (uid: string) => `syedirfanx_admin_unlocked_${uid}`;
 
@@ -863,11 +870,11 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {[
                   { label: 'Edit Home & Background', tab: 'profile' as AdminTab },
-                  { label: 'Edit Career Experience', tab: 'experience' as AdminTab },
                   { label: 'Edit Portfolio', tab: 'works' as AdminTab },
                   { label: 'Write & Manage Blog', tab: 'blog' as AdminTab },
-                  { label: 'Edit Archive & Extracurriculars', tab: 'archive' as AdminTab },
+                  { label: 'Edit Archive', tab: 'archive' as AdminTab },
                   { label: 'Read Contact Messages', tab: 'contact' as AdminTab },
+                  { label: 'Security & Backup', tab: 'security' as AdminTab },
                 ].map((item) => (
                   <button
                     key={item.label}
@@ -884,576 +891,1086 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
         )}
 
         {/* HOME & BACKGROUND */}
-        {activeTab === 'profile' && (
+        {activeTab === 'profile' && (() => {
+          const isIdentityOpen = isEditingItem('profile-sections', 'identity');
+          const isNarrativeOpen = isEditingItem('profile-sections', 'narrative');
+
+          return (
           <div className="space-y-8">
-            <EditorSection title="Identity & Hero" description="Displayed on / and in the persistent site header.">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <FieldInput
-                  label="Full Name"
-                  value={draft.profile.name}
-                  onChange={(val) =>
-                    setDraft({ ...draft, profile: { ...draft.profile, name: val } })
-                  }
-                />
-                <FieldInput
-                  label="Role / Title"
-                  value={draft.profile.role}
-                  onChange={(val) =>
-                    setDraft({ ...draft, profile: { ...draft.profile, role: val } })
-                  }
-                />
-                <FieldInput
-                  label="Location"
-                  value={draft.profile.location}
-                  onChange={(val) =>
-                    setDraft({ ...draft, profile: { ...draft.profile, location: val } })
-                  }
-                />
-              </div>
-
-              <FieldInput
-                label="Hero Headline"
-                value={draft.profile.heroHeadline}
-                onChange={(val) =>
-                  setDraft({ ...draft, profile: { ...draft.profile, heroHeadline: val } })
-                }
-              />
-
-              <FieldTextarea
-                label="Hero Subheadline"
-                rows={2}
-                value={draft.profile.heroSubheadline}
-                onChange={(val) =>
-                  setDraft({ ...draft, profile: { ...draft.profile, heroSubheadline: val } })
-                }
-              />
-
-              <ImageUploadField
-                label="Portrait Image"
-                value={draft.profile.heroImage}
-                previewClassName="w-24 h-32"
-                onChange={(val) =>
-                  setDraft({ ...draft, profile: { ...draft.profile, heroImage: val } })
-                }
-              />
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <FieldInput
-                  label="Portrait Alt Text"
-                  value={draft.profile.heroImageAlt}
-                  onChange={(val) =>
-                    setDraft({ ...draft, profile: { ...draft.profile, heroImageAlt: val } })
-                  }
-                />
-                <FieldInput
-                  label="Portrait Caption"
-                  value={draft.profile.heroCaption}
-                  onChange={(val) =>
-                    setDraft({ ...draft, profile: { ...draft.profile, heroCaption: val } })
-                  }
-                />
-              </div>
-
-              <FieldInput
-                label="Availability Note"
-                value={draft.profile.availability}
-                onChange={(val) =>
-                  setDraft({ ...draft, profile: { ...draft.profile, availability: val } })
-                }
-              />
-            </EditorSection>
-
-            <EditorSection title="Background Narrative" description="Displayed on /background.">
-              <FieldTextarea
-                label="Opening Statement"
-                rows={2}
-                value={draft.profile.bioIntro}
-                onChange={(val) =>
-                  setDraft({ ...draft, profile: { ...draft.profile, bioIntro: val } })
-                }
-              />
-              <FieldTextarea
-                label="Bio Paragraphs (separate paragraphs with a blank line)"
-                rows={8}
-                value={draft.profile.bioParagraphs.join('\n\n')}
-                onChange={(val) =>
-                  setDraft({
-                    ...draft,
-                    profile: {
-                      ...draft.profile,
-                      bioParagraphs: val
-                        .split(/\n{2,}/)
-                        .map((s) => s.trim())
-                        .filter(Boolean),
-                    },
-                  })
-                }
-              />
-              <FieldTextarea
-                label="Philosophy Quote"
-                rows={2}
-                value={draft.profile.philosophyQuote}
-                onChange={(val) =>
-                  setDraft({ ...draft, profile: { ...draft.profile, philosophyQuote: val } })
-                }
-              />
-              <FieldTextarea
-                label="A Few Highlights (one line per item)"
-                rows={4}
-                value={draft.profile.recognition.join('\n')}
-                onChange={(val) =>
-                  setDraft({
-                    ...draft,
-                    profile: {
-                      ...draft.profile,
-                      recognition: val
-                        .split('\n')
-                        .map((s) => s.trim())
-                        .filter(Boolean),
-                    },
-                  })
-                }
-              />
-            </EditorSection>
-
             <EditorSection
-              title="Capabilities"
+              title="Identity & Hero"
+              description="Displayed on / and in the persistent site header."
               action={
                 <button
                   type="button"
-                  onClick={() =>
-                    setDraft({
-                      ...draft,
-                      profile: {
-                        ...draft.profile,
-                        capabilities: [
-                          ...draft.profile.capabilities,
-                          { id: `cap-${Date.now()}`, title: 'New Focus', items: '' },
-                        ],
-                      },
-                    })
-                  }
-                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] cursor-pointer"
+                  onClick={() => toggleEditItem('profile-sections', 'identity')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 border text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                    isIdentityOpen
+                      ? 'border-[#8EB2DC] bg-[#8EB2DC]/12 text-[#8EB2DC]'
+                      : 'border-[#222833] text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7]'
+                  }`}
                 >
-                  <Plus className="w-4 h-4" /> Add Group
+                  {isIdentityOpen ? (
+                    <>
+                      <Check className="w-4 h-4" /> Done
+                    </>
+                  ) : (
+                    <>
+                      <Pencil className="w-4 h-4" /> Edit
+                    </>
+                  )}
                 </button>
               }
             >
-              <div className="space-y-4">
-                {draft.profile.capabilities.map((cap, idx) => (
-                  <div
-                    key={cap.id}
-                    {...getDragTargetProps('capabilities', idx, draft.profile.capabilities, (next) =>
-                      setDraft({ ...draft, profile: { ...draft.profile, capabilities: next } })
-                    )}
-                    className={`p-4 border bg-[#151921] space-y-3 transition-colors ${
-                      isDragHighlighted('capabilities', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-medium text-[#A8B0BE]">{cap.title || 'Focus Group'}</span>
-                      <div className="flex items-center gap-1">
-                        {renderDragHandle('capabilities', idx, cap.title || 'capability')}
-                        <button
-                          type="button"
-                          aria-label="Move capability up"
-                          onClick={() =>
-                            setDraft({
-                              ...draft,
-                              profile: {
-                                ...draft.profile,
-                                capabilities: moveItem(draft.profile.capabilities, idx, -1),
-                              },
-                            })
-                          }
-                          disabled={idx === 0}
-                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
-                        >
-                          <ArrowUp className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Move capability down"
-                          onClick={() =>
-                            setDraft({
-                              ...draft,
-                              profile: {
-                                ...draft.profile,
-                                capabilities: moveItem(draft.profile.capabilities, idx, 1),
-                              },
-                            })
-                          }
-                          disabled={idx === draft.profile.capabilities.length - 1}
-                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
-                        >
-                          <ArrowDown className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Remove capability"
-                          onClick={() =>
-                            setDraft({
-                              ...draft,
-                              profile: {
-                                ...draft.profile,
-                                capabilities: draft.profile.capabilities.filter((c) => c.id !== cap.id),
-                              },
-                            })
-                          }
-                          className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-                      <div className="md:col-span-4">
-                        <FieldInput
-                          label="Title"
-                          value={cap.title}
-                          onChange={(val) => {
-                            const next = [...draft.profile.capabilities];
-                            next[idx] = { ...cap, title: val };
-                            setDraft({ ...draft, profile: { ...draft.profile, capabilities: next } });
-                          }}
-                        />
-                      </div>
-                      <div className="md:col-span-8">
-                        <FieldInput
-                          label="Items (use · separators)"
-                          value={cap.items}
-                          onChange={(val) => {
-                            const next = [...draft.profile.capabilities];
-                            next[idx] = { ...cap, items: val };
-                            setDraft({ ...draft, profile: { ...draft.profile, capabilities: next } });
-                          }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </EditorSection>
-
-            <EditorSection
-              title="Education"
-              action={
-                <button
-                  type="button"
-                  onClick={() =>
-                    setDraft({
-                      ...draft,
-                      profile: {
-                        ...draft.profile,
-                        education: [
-                          ...draft.profile.education,
-                          {
-                            id: `edu-${Date.now()}`,
-                            period: '2020 – 2024',
-                            degree: 'Degree',
-                            institution: 'Institution',
-                            location: '',
-                            note: '',
-                          },
-                        ],
-                      },
-                    })
-                  }
-                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] cursor-pointer"
-                >
-                  <Plus className="w-4 h-4" /> Add Education
-                </button>
-              }
-            >
-              <div className="space-y-4">
-                {draft.profile.education.map((edu, idx) => (
-                  <div
-                    key={edu.id}
-                    {...getDragTargetProps('education', idx, draft.profile.education, (next) =>
-                      setDraft({ ...draft, profile: { ...draft.profile, education: next } })
-                    )}
-                    className={`p-4 border bg-[#151921] space-y-4 transition-colors ${
-                      isDragHighlighted('education', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm text-[#F2F4F7] font-medium truncate">
-                        {edu.degree || 'Education Entry'}
-                      </p>
-                      <div className="flex items-center gap-1 shrink-0">
-                        {renderDragHandle('education', idx, edu.degree || 'education')}
-                        <button
-                          type="button"
-                          aria-label="Move education up"
-                          onClick={() =>
-                            setDraft({
-                              ...draft,
-                              profile: {
-                                ...draft.profile,
-                                education: moveItem(draft.profile.education, idx, -1),
-                              },
-                            })
-                          }
-                          disabled={idx === 0}
-                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
-                        >
-                          <ArrowUp className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Move education down"
-                          onClick={() =>
-                            setDraft({
-                              ...draft,
-                              profile: {
-                                ...draft.profile,
-                                education: moveItem(draft.profile.education, idx, 1),
-                              },
-                            })
-                          }
-                          disabled={idx === draft.profile.education.length - 1}
-                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
-                        >
-                          <ArrowDown className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Remove education"
-                          onClick={() =>
-                            setDraft({
-                              ...draft,
-                              profile: {
-                                ...draft.profile,
-                                education: draft.profile.education.filter((e) => e.id !== edu.id),
-                              },
-                            })
-                          }
-                          className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                      <FieldInput
-                        label="Period"
-                        value={edu.period}
-                        onChange={(val) => {
-                          const next = [...draft.profile.education];
-                          next[idx] = { ...edu, period: val };
-                          setDraft({ ...draft, profile: { ...draft.profile, education: next } });
-                        }}
-                      />
-                      <FieldInput
-                        label="Degree"
-                        value={edu.degree}
-                        onChange={(val) => {
-                          const next = [...draft.profile.education];
-                          next[idx] = { ...edu, degree: val };
-                          setDraft({ ...draft, profile: { ...draft.profile, education: next } });
-                        }}
-                      />
-                      <FieldInput
-                        label="Institution"
-                        value={edu.institution}
-                        onChange={(val) => {
-                          const next = [...draft.profile.education];
-                          next[idx] = { ...edu, institution: val };
-                          setDraft({ ...draft, profile: { ...draft.profile, education: next } });
-                        }}
-                      />
-                      <FieldInput
-                        label="Location"
-                        value={edu.location}
-                        onChange={(val) => {
-                          const next = [...draft.profile.education];
-                          next[idx] = { ...edu, location: val };
-                          setDraft({ ...draft, profile: { ...draft.profile, education: next } });
-                        }}
-                      />
-                    </div>
+              {isIdentityOpen ? (
+                <div className="space-y-5 sm:space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <FieldInput
-                      label="Note"
-                      value={edu.note}
-                      onChange={(val) => {
-                        const next = [...draft.profile.education];
-                        next[idx] = { ...edu, note: val };
-                        setDraft({ ...draft, profile: { ...draft.profile, education: next } });
-                      }}
+                      label="Full Name"
+                      value={draft.profile.name}
+                      onChange={(val) =>
+                        setDraft({ ...draft, profile: { ...draft.profile, name: val } })
+                      }
+                    />
+                    <FieldInput
+                      label="Role / Title"
+                      value={draft.profile.role}
+                      onChange={(val) =>
+                        setDraft({ ...draft, profile: { ...draft.profile, role: val } })
+                      }
+                    />
+                    <FieldInput
+                      label="Location"
+                      value={draft.profile.location}
+                      onChange={(val) =>
+                        setDraft({ ...draft, profile: { ...draft.profile, location: val } })
+                      }
                     />
                   </div>
-                ))}
+
+                  <FieldInput
+                    label="Hero Headline"
+                    value={draft.profile.heroHeadline}
+                    onChange={(val) =>
+                      setDraft({ ...draft, profile: { ...draft.profile, heroHeadline: val } })
+                    }
+                  />
+
+                  <FieldTextarea
+                    label="Hero Subheadline"
+                    rows={2}
+                    value={draft.profile.heroSubheadline}
+                    onChange={(val) =>
+                      setDraft({ ...draft, profile: { ...draft.profile, heroSubheadline: val } })
+                    }
+                  />
+
+                  <ImageUploadField
+                    label="Portrait Image"
+                    value={draft.profile.heroImage}
+                    previewClassName="w-24 h-32"
+                    onChange={(val) =>
+                      setDraft({ ...draft, profile: { ...draft.profile, heroImage: val } })
+                    }
+                  />
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <FieldInput
+                      label="Portrait Alt Text"
+                      value={draft.profile.heroImageAlt}
+                      onChange={(val) =>
+                        setDraft({ ...draft, profile: { ...draft.profile, heroImageAlt: val } })
+                      }
+                    />
+                    <FieldInput
+                      label="Portrait Caption"
+                      value={draft.profile.heroCaption}
+                      onChange={(val) =>
+                        setDraft({ ...draft, profile: { ...draft.profile, heroCaption: val } })
+                      }
+                    />
+                  </div>
+
+                  <FieldInput
+                    label="Availability Note"
+                    value={draft.profile.availability}
+                    onChange={(val) =>
+                      setDraft({ ...draft, profile: { ...draft.profile, availability: val } })
+                    }
+                  />
+                  <div className="pt-2 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => toggleEditItem('profile-sections', 'identity')}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#8EB2DC] bg-[#8EB2DC]/12 text-sm font-medium text-[#8EB2DC] hover:bg-[#8EB2DC]/20 transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <Check className="w-4 h-4" /> Done
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-center gap-4 min-w-0">
+                  {draft.profile.heroImage && (
+                    <img
+                      src={draft.profile.heroImage}
+                      alt=""
+                      className="w-12 h-16 object-cover border border-[#222833] bg-[#0C0F14] shrink-0"
+                    />
+                  )}
+                  <div className="min-w-0 space-y-1">
+                    <p className="text-[15px] font-medium text-[#F2F4F7] truncate">
+                      {[draft.profile.name, draft.profile.role, draft.profile.location]
+                        .filter(Boolean)
+                        .join(' · ') || 'Not set yet'}
+                    </p>
+                    {draft.profile.heroHeadline && (
+                      <p className="text-sm text-[#A8B0BE] truncate">
+                        {draft.profile.heroHeadline}
+                      </p>
+                    )}
+                    {draft.profile.availability && (
+                      <p className="text-xs text-[#8890A0] truncate">
+                        {draft.profile.availability}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+            </EditorSection>
+
+            <EditorSection
+              title="Background Narrative"
+              description="Displayed on /background."
+              action={
+                <button
+                  type="button"
+                  onClick={() => toggleEditItem('profile-sections', 'narrative')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 border text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                    isNarrativeOpen
+                      ? 'border-[#8EB2DC] bg-[#8EB2DC]/12 text-[#8EB2DC]'
+                      : 'border-[#222833] text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7]'
+                  }`}
+                >
+                  {isNarrativeOpen ? (
+                    <>
+                      <Check className="w-4 h-4" /> Done
+                    </>
+                  ) : (
+                    <>
+                      <Pencil className="w-4 h-4" /> Edit
+                    </>
+                  )}
+                </button>
+              }
+            >
+              {isNarrativeOpen ? (
+                <div className="space-y-5 sm:space-y-6">
+                  <FieldTextarea
+                    label="Opening Statement"
+                    rows={2}
+                    value={draft.profile.bioIntro}
+                    onChange={(val) =>
+                      setDraft({ ...draft, profile: { ...draft.profile, bioIntro: val } })
+                    }
+                  />
+                  <FieldTextarea
+                    label="Bio Paragraphs (separate paragraphs with a blank line)"
+                    rows={8}
+                    value={draft.profile.bioParagraphs.join('\n\n')}
+                    onChange={(val) =>
+                      setDraft({
+                        ...draft,
+                        profile: {
+                          ...draft.profile,
+                          bioParagraphs: val
+                            .split(/\n{2,}/)
+                            .map((s) => s.trim())
+                            .filter(Boolean),
+                        },
+                      })
+                    }
+                  />
+                  <FieldTextarea
+                    label="Philosophy Quote"
+                    rows={2}
+                    value={draft.profile.philosophyQuote}
+                    onChange={(val) =>
+                      setDraft({ ...draft, profile: { ...draft.profile, philosophyQuote: val } })
+                    }
+                  />
+                  <FieldTextarea
+                    label="A Few Highlights (one line per item)"
+                    rows={4}
+                    value={draft.profile.recognition.join('\n')}
+                    onChange={(val) =>
+                      setDraft({
+                        ...draft,
+                        profile: {
+                          ...draft.profile,
+                          recognition: val
+                            .split('\n')
+                            .map((s) => s.trim())
+                            .filter(Boolean),
+                        },
+                      })
+                    }
+                  />
+                  <div className="pt-2 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => toggleEditItem('profile-sections', 'narrative')}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#8EB2DC] bg-[#8EB2DC]/12 text-sm font-medium text-[#8EB2DC] hover:bg-[#8EB2DC]/20 transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <Check className="w-4 h-4" /> Done
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="min-w-0 space-y-1">
+                  <p className="text-sm text-[#A8B0BE] truncate">
+                    {draft.profile.bioIntro || 'No opening statement yet.'}
+                  </p>
+                  <p className="text-xs text-[#8890A0] font-tabular">
+                    {draft.profile.bioParagraphs.length}{' '}
+                    {draft.profile.bioParagraphs.length === 1 ? 'paragraph' : 'paragraphs'}
+                    <span className="mx-1.5 text-[#4B5466]">·</span>
+                    {draft.profile.recognition.length}{' '}
+                    {draft.profile.recognition.length === 1 ? 'highlight' : 'highlights'}
+                  </p>
+                </div>
+              )}
+            </EditorSection>
+
+            {(() => {
+              const handleAddCapability = () => {
+                const newId = `cap-${Date.now()}`;
+                setDraft({
+                  ...draft,
+                  profile: {
+                    ...draft.profile,
+                    capabilities: [
+                      ...draft.profile.capabilities,
+                      { id: newId, title: 'New Focus', items: '' },
+                    ],
+                  },
+                });
+                openEditItem('capabilities', newId);
+              };
+
+              return (
+                <EditorSection
+                  title="Capabilities"
+                  action={
+                    <button
+                      type="button"
+                      onClick={handleAddCapability}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4" /> Add Group
+                    </button>
+                  }
+                >
+                  <div className="space-y-3">
+                    {draft.profile.capabilities.map((cap, idx) => {
+                      const isOpen = isEditingItem('capabilities', cap.id);
+                      return (
+                        <div
+                          key={cap.id}
+                          {...getDragTargetProps('capabilities', idx, draft.profile.capabilities, (next) =>
+                            setDraft({ ...draft, profile: { ...draft.profile, capabilities: next } })
+                          )}
+                          className={`p-3.5 sm:p-4 border bg-[#151921] space-y-3 transition-colors ${
+                            isDragHighlighted('capabilities', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="min-w-0 flex-1">
+                              <p className="text-sm font-medium text-[#F2F4F7] truncate">
+                                {cap.title || 'Focus Group'}
+                              </p>
+                              {!isOpen && cap.items && (
+                                <p className="mt-0.5 text-xs text-[#8890A0] truncate">{cap.items}</p>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-1 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => toggleEditItem('capabilities', cap.id)}
+                                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap mr-1 ${
+                                  isOpen
+                                    ? 'border-[#8EB2DC] bg-[#8EB2DC]/12 text-[#8EB2DC]'
+                                    : 'border-[#222833] text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7]'
+                                }`}
+                              >
+                                {isOpen ? <><Check className="w-3.5 h-3.5" /> Done</> : <><Pencil className="w-3.5 h-3.5" /> Edit</>}
+                              </button>
+                              {renderDragHandle('capabilities', idx, cap.title || 'capability')}
+                              <button
+                                type="button"
+                                aria-label="Move capability up"
+                                onClick={() =>
+                                  setDraft({
+                                    ...draft,
+                                    profile: {
+                                      ...draft.profile,
+                                      capabilities: moveItem(draft.profile.capabilities, idx, -1),
+                                    },
+                                  })
+                                }
+                                disabled={idx === 0}
+                                className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                              >
+                                <ArrowUp className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label="Move capability down"
+                                onClick={() =>
+                                  setDraft({
+                                    ...draft,
+                                    profile: {
+                                      ...draft.profile,
+                                      capabilities: moveItem(draft.profile.capabilities, idx, 1),
+                                    },
+                                  })
+                                }
+                                disabled={idx === draft.profile.capabilities.length - 1}
+                                className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                              >
+                                <ArrowDown className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label="Remove capability"
+                                onClick={() =>
+                                  setDraft({
+                                    ...draft,
+                                    profile: {
+                                      ...draft.profile,
+                                      capabilities: draft.profile.capabilities.filter((c) => c.id !== cap.id),
+                                    },
+                                  })
+                                }
+                                className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+                          {isOpen && (
+                            <div className="pt-3 border-t border-[#1D222C] grid grid-cols-1 md:grid-cols-12 gap-4">
+                              <div className="md:col-span-4">
+                                <FieldInput
+                                  label="Title"
+                                  value={cap.title}
+                                  onChange={(val) => {
+                                    const next = [...draft.profile.capabilities];
+                                    next[idx] = { ...cap, title: val };
+                                    setDraft({ ...draft, profile: { ...draft.profile, capabilities: next } });
+                                  }}
+                                />
+                              </div>
+                              <div className="md:col-span-8">
+                                <FieldInput
+                                  label="Items (use · separators)"
+                                  value={cap.items}
+                                  onChange={(val) => {
+                                    const next = [...draft.profile.capabilities];
+                                    next[idx] = { ...cap, items: val };
+                                    setDraft({ ...draft, profile: { ...draft.profile, capabilities: next } });
+                                  }}
+                                />
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={handleAddCapability}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4" /> Add Group
+                    </button>
+                  </div>
+                </EditorSection>
+              );
+            })()}
+
+            {(() => {
+              const handleAddRole = (position: 'start' | 'end' = 'start') => {
+                const newId = `exp-${Date.now()}`;
+                const newRole = {
+                  id: newId,
+                  period: '2026 – Present',
+                  role: 'New Role',
+                  organization: 'Organization',
+                  location: '',
+                  discipline: '',
+                  summary: '',
+                  highlights: [],
+                };
+                setDraft({
+                  ...draft,
+                  experience:
+                    position === 'start'
+                      ? [newRole, ...draft.experience]
+                      : [...draft.experience, newRole],
+                });
+                openEditItem('experience', newId);
+              };
+
+              return (
+                <EditorSection
+                  title="Experience Ledger"
+                  description="Edit career roles displayed on /background. Drag the grip handle or use the arrows to reorder."
+                  action={
+                    <button
+                      type="button"
+                      onClick={() => handleAddRole('start')}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:bg-[#B4CCE9] cursor-pointer whitespace-nowrap"
+                    >
+                      <Plus className="w-4 h-4" /> Add Role
+                    </button>
+                  }
+                >
+                  <div className="space-y-3">
+                    {draft.experience.map((exp, idx) => {
+                      const isOpen = isEditingItem('experience', exp.id);
+                      return (
+                        <div
+                          key={exp.id}
+                          {...getDragTargetProps('experience', idx, draft.experience, (next) =>
+                            setDraft({ ...draft, experience: next })
+                          )}
+                          className={`p-4 sm:p-5 border bg-[#151921] space-y-4 transition-colors ${
+                            isDragHighlighted('experience', idx)
+                              ? 'border-[#8EB2DC]'
+                              : 'border-[#222833]'
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div className="min-w-0 flex-1">
+                              <p className="font-editorial text-lg sm:text-xl font-medium text-[#F2F4F7] truncate">
+                                {exp.role || 'Untitled Role'}
+                              </p>
+                              {!isOpen && (exp.organization || exp.period) && (
+                                <p className="mt-0.5 text-xs text-[#8890A0] truncate">
+                                  {[exp.organization, exp.period].filter(Boolean).join(' · ')}
+                                </p>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-1 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => toggleEditItem('experience', exp.id)}
+                                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap mr-1 ${
+                                  isOpen
+                                    ? 'border-[#8EB2DC] bg-[#8EB2DC]/12 text-[#8EB2DC]'
+                                    : 'border-[#222833] text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7]'
+                                }`}
+                              >
+                                {isOpen ? (
+                                  <>
+                                    <Check className="w-3.5 h-3.5" /> Done
+                                  </>
+                                ) : (
+                                  <>
+                                    <Pencil className="w-3.5 h-3.5" /> Edit
+                                  </>
+                                )}
+                              </button>
+                              {renderDragHandle('experience', idx, exp.role || 'role')}
+                              <button
+                                type="button"
+                                aria-label="Move role up"
+                                onClick={() =>
+                                  setDraft({
+                                    ...draft,
+                                    experience: moveItem(draft.experience, idx, -1),
+                                  })
+                                }
+                                disabled={idx === 0}
+                                className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                              >
+                                <ArrowUp className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label="Move role down"
+                                onClick={() =>
+                                  setDraft({
+                                    ...draft,
+                                    experience: moveItem(draft.experience, idx, 1),
+                                  })
+                                }
+                                disabled={idx === draft.experience.length - 1}
+                                className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                              >
+                                <ArrowDown className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label="Delete role"
+                                onClick={() =>
+                                  setDraft({
+                                    ...draft,
+                                    experience: draft.experience.filter((e) => e.id !== exp.id),
+                                  })
+                                }
+                                className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+                          {isOpen && (
+                            <div className="pt-4 border-t border-[#1D222C] space-y-4">
+                              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <FieldInput
+                                  label="Role"
+                                  value={exp.role}
+                                  onChange={(val) => {
+                                    const next = [...draft.experience];
+                                    next[idx] = { ...exp, role: val };
+                                    setDraft({ ...draft, experience: next });
+                                  }}
+                                />
+                                <FieldInput
+                                  label="Organization"
+                                  value={exp.organization}
+                                  onChange={(val) => {
+                                    const next = [...draft.experience];
+                                    next[idx] = { ...exp, organization: val };
+                                    setDraft({ ...draft, experience: next });
+                                  }}
+                                />
+                                <FieldInput
+                                  label="Period"
+                                  value={exp.period}
+                                  onChange={(val) => {
+                                    const next = [...draft.experience];
+                                    next[idx] = { ...exp, period: val };
+                                    setDraft({ ...draft, experience: next });
+                                  }}
+                                />
+                              </div>
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <FieldInput
+                                  label="Location"
+                                  value={exp.location}
+                                  onChange={(val) => {
+                                    const next = [...draft.experience];
+                                    next[idx] = { ...exp, location: val };
+                                    setDraft({ ...draft, experience: next });
+                                  }}
+                                />
+                                <FieldInput
+                                  label="Discipline"
+                                  value={exp.discipline}
+                                  onChange={(val) => {
+                                    const next = [...draft.experience];
+                                    next[idx] = { ...exp, discipline: val };
+                                    setDraft({ ...draft, experience: next });
+                                  }}
+                                />
+                              </div>
+                              <FieldTextarea
+                                label="Summary"
+                                rows={2}
+                                value={exp.summary}
+                                onChange={(val) => {
+                                  const next = [...draft.experience];
+                                  next[idx] = { ...exp, summary: val };
+                                  setDraft({ ...draft, experience: next });
+                                }}
+                              />
+                              <FieldTextarea
+                                label="Impact Highlights (one bullet per line)"
+                                rows={3}
+                                value={exp.highlights.join('\n')}
+                                onChange={(val) => {
+                                  const next = [...draft.experience];
+                                  next[idx] = {
+                                    ...exp,
+                                    highlights: val
+                                      .split('\n')
+                                      .map((s) => s.trim())
+                                      .filter(Boolean),
+                                  };
+                                  setDraft({ ...draft, experience: next });
+                                }}
+                              />
+                              <div className="pt-1 flex justify-end">
+                                <button
+                                  type="button"
+                                  onClick={() => toggleEditItem('experience', exp.id)}
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#8EB2DC] bg-[#8EB2DC]/12 text-xs font-medium text-[#8EB2DC] hover:bg-[#8EB2DC]/20 transition-colors cursor-pointer whitespace-nowrap"
+                                >
+                                  <Check className="w-3.5 h-3.5" /> Done
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={() => handleAddRole('end')}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:bg-[#B4CCE9] cursor-pointer whitespace-nowrap"
+                    >
+                      <Plus className="w-4 h-4" /> Add Role
+                    </button>
+                  </div>
+                </EditorSection>
+              );
+            })()}
+
+            {(() => {
+              const handleAddEducation = () => {
+                const newId = `edu-${Date.now()}`;
+                setDraft({
+                  ...draft,
+                  profile: {
+                    ...draft.profile,
+                    education: [
+                      ...draft.profile.education,
+                      {
+                        id: newId,
+                        period: '2020 – 2024',
+                        degree: 'Degree',
+                        institution: 'Institution',
+                        location: '',
+                        note: '',
+                      },
+                    ],
+                  },
+                });
+                openEditItem('education', newId);
+              };
+
+              return (
+                <EditorSection
+                  title="Education"
+                  action={
+                    <button
+                      type="button"
+                      onClick={handleAddEducation}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4" /> Add Education
+                    </button>
+                  }
+                >
+                  <div className="space-y-3">
+                    {draft.profile.education.map((edu, idx) => {
+                      const isOpen = isEditingItem('education', edu.id);
+                      return (
+                        <div
+                          key={edu.id}
+                          {...getDragTargetProps('education', idx, draft.profile.education, (next) =>
+                            setDraft({ ...draft, profile: { ...draft.profile, education: next } })
+                          )}
+                          className={`p-3.5 sm:p-4 border bg-[#151921] space-y-4 transition-colors ${
+                            isDragHighlighted('education', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="min-w-0 flex-1">
+                              <p className="text-sm text-[#F2F4F7] font-medium truncate">
+                                {edu.degree || 'Education Entry'}
+                              </p>
+                              {!isOpen && (edu.institution || edu.period) && (
+                                <p className="mt-0.5 text-xs text-[#8890A0] truncate">
+                                  {[edu.institution, edu.period].filter(Boolean).join(' · ')}
+                                </p>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-1 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => toggleEditItem('education', edu.id)}
+                                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap mr-1 ${
+                                  isOpen
+                                    ? 'border-[#8EB2DC] bg-[#8EB2DC]/12 text-[#8EB2DC]'
+                                    : 'border-[#222833] text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7]'
+                                }`}
+                              >
+                                {isOpen ? <><Check className="w-3.5 h-3.5" /> Done</> : <><Pencil className="w-3.5 h-3.5" /> Edit</>}
+                              </button>
+                              {renderDragHandle('education', idx, edu.degree || 'education')}
+                              <button
+                                type="button"
+                                aria-label="Move education up"
+                                onClick={() =>
+                                  setDraft({
+                                    ...draft,
+                                    profile: {
+                                      ...draft.profile,
+                                      education: moveItem(draft.profile.education, idx, -1),
+                                    },
+                                  })
+                                }
+                                disabled={idx === 0}
+                                className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                              >
+                                <ArrowUp className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label="Move education down"
+                                onClick={() =>
+                                  setDraft({
+                                    ...draft,
+                                    profile: {
+                                      ...draft.profile,
+                                      education: moveItem(draft.profile.education, idx, 1),
+                                    },
+                                  })
+                                }
+                                disabled={idx === draft.profile.education.length - 1}
+                                className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                              >
+                                <ArrowDown className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label="Remove education"
+                                onClick={() =>
+                                  setDraft({
+                                    ...draft,
+                                    profile: {
+                                      ...draft.profile,
+                                      education: draft.profile.education.filter((e) => e.id !== edu.id),
+                                    },
+                                  })
+                                }
+                                className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+                          {isOpen && (
+                            <div className="pt-3 border-t border-[#1D222C] space-y-4">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <FieldInput
+                                  label="Period"
+                                  value={edu.period}
+                                  onChange={(val) => {
+                                    const next = [...draft.profile.education];
+                                    next[idx] = { ...edu, period: val };
+                                    setDraft({ ...draft, profile: { ...draft.profile, education: next } });
+                                  }}
+                                />
+                                <FieldInput
+                                  label="Degree"
+                                  value={edu.degree}
+                                  onChange={(val) => {
+                                    const next = [...draft.profile.education];
+                                    next[idx] = { ...edu, degree: val };
+                                    setDraft({ ...draft, profile: { ...draft.profile, education: next } });
+                                  }}
+                                />
+                                <FieldInput
+                                  label="Institution"
+                                  value={edu.institution}
+                                  onChange={(val) => {
+                                    const next = [...draft.profile.education];
+                                    next[idx] = { ...edu, institution: val };
+                                    setDraft({ ...draft, profile: { ...draft.profile, education: next } });
+                                  }}
+                                />
+                                <FieldInput
+                                  label="Location"
+                                  value={edu.location}
+                                  onChange={(val) => {
+                                    const next = [...draft.profile.education];
+                                    next[idx] = { ...edu, location: val };
+                                    setDraft({ ...draft, profile: { ...draft.profile, education: next } });
+                                  }}
+                                />
+                              </div>
+                              <FieldInput
+                                label="Note"
+                                value={edu.note}
+                                onChange={(val) => {
+                                  const next = [...draft.profile.education];
+                                  next[idx] = { ...edu, note: val };
+                                  setDraft({ ...draft, profile: { ...draft.profile, education: next } });
+                                }}
+                              />
+                              <div className="pt-1 flex justify-end">
+                                <button
+                                  type="button"
+                                  onClick={() => toggleEditItem('education', edu.id)}
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#8EB2DC] bg-[#8EB2DC]/12 text-xs font-medium text-[#8EB2DC] hover:bg-[#8EB2DC]/20 transition-colors cursor-pointer whitespace-nowrap"
+                                >
+                                  <Check className="w-3.5 h-3.5" /> Done
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={handleAddEducation}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4" /> Add Education
+                    </button>
+                  </div>
+                </EditorSection>
+              );
+            })()}
+
+            <EditorSection
+              title="Beyond Code (Extracurriculars)"
+              description="Displayed on /background."
+              action={
+                <button
+                  type="button"
+                  onClick={() => {
+                    const newId = `ext-${Date.now()}`;
+                    setDraft({
+                      ...draft,
+                      extracurriculars: [
+                        ...draft.extracurriculars,
+                        {
+                          id: newId,
+                          category: 'Community',
+                          title: 'New Initiative',
+                          period: '2026',
+                          organization: '',
+                          description: '',
+                          linkLabel: '',
+                          linkUrl: '',
+                        },
+                      ],
+                    });
+                    openEditItem('extracurriculars', newId);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" /> Add Activity
+                </button>
+              }
+            >
+              <div className="space-y-4">
+                {draft.extracurriculars.map((ext, idx) => {
+                  const isOpen = isEditingItem('extracurriculars', ext.id);
+                  return (
+                    <div
+                      key={ext.id}
+                      {...getDragTargetProps('extracurriculars', idx, draft.extracurriculars, (next) =>
+                        setDraft({ ...draft, extracurriculars: next })
+                      )}
+                      className={`p-4 sm:p-5 border bg-[#151921] space-y-4 transition-colors ${
+                        isDragHighlighted('extracurriculars', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="min-w-0 flex-1">
+                          <p className="font-editorial text-lg sm:text-xl font-medium text-[#F2F4F7] truncate">
+                            {ext.title || 'Untitled'}
+                          </p>
+                          {!isOpen && (ext.category || ext.organization || ext.period) && (
+                            <p className="mt-0.5 text-xs text-[#8890A0] truncate">
+                              {[ext.category, ext.organization, ext.period].filter(Boolean).join(' · ')}
+                            </p>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => toggleEditItem('extracurriculars', ext.id)}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap mr-1 ${
+                              isOpen
+                                ? 'border-[#8EB2DC] bg-[#8EB2DC]/12 text-[#8EB2DC]'
+                                : 'border-[#222833] text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7]'
+                            }`}
+                          >
+                            {isOpen ? (
+                              <>
+                                <Check className="w-3.5 h-3.5" /> Done
+                              </>
+                            ) : (
+                              <>
+                                <Pencil className="w-3.5 h-3.5" /> Edit
+                              </>
+                            )}
+                          </button>
+                          {renderDragHandle('extracurriculars', idx, ext.title || 'activity')}
+                          <button
+                            type="button"
+                            aria-label="Move activity up"
+                            onClick={() =>
+                              setDraft({
+                                ...draft,
+                                extracurriculars: moveItem(draft.extracurriculars, idx, -1),
+                              })
+                            }
+                            disabled={idx === 0}
+                            className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                          >
+                            <ArrowUp className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Move activity down"
+                            onClick={() =>
+                              setDraft({
+                                ...draft,
+                                extracurriculars: moveItem(draft.extracurriculars, idx, 1),
+                              })
+                            }
+                            disabled={idx === draft.extracurriculars.length - 1}
+                            className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                          >
+                            <ArrowDown className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Delete activity"
+                            onClick={() =>
+                              setDraft({
+                                ...draft,
+                                extracurriculars: draft.extracurriculars.filter((x) => x.id !== ext.id),
+                              })
+                            }
+                            className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                      {isOpen && (
+                        <div className="pt-4 border-t border-[#1D222C] space-y-4">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <FieldInput
+                              label="Title"
+                              value={ext.title}
+                              onChange={(val) => {
+                                const next = [...draft.extracurriculars];
+                                next[idx] = { ...ext, title: val };
+                                setDraft({ ...draft, extracurriculars: next });
+                              }}
+                            />
+                            <FieldInput
+                              label="Category"
+                              value={ext.category}
+                              onChange={(val) => {
+                                const next = [...draft.extracurriculars];
+                                next[idx] = { ...ext, category: val };
+                                setDraft({ ...draft, extracurriculars: next });
+                              }}
+                            />
+                            <FieldInput
+                              label="Period"
+                              value={ext.period}
+                              onChange={(val) => {
+                                const next = [...draft.extracurriculars];
+                                next[idx] = { ...ext, period: val };
+                                setDraft({ ...draft, extracurriculars: next });
+                              }}
+                            />
+                            <FieldInput
+                              label="Organization"
+                              value={ext.organization}
+                              onChange={(val) => {
+                                const next = [...draft.extracurriculars];
+                                next[idx] = { ...ext, organization: val };
+                                setDraft({ ...draft, extracurriculars: next });
+                              }}
+                            />
+                          </div>
+                          <FieldTextarea
+                            label="Description"
+                            rows={2}
+                            value={ext.description}
+                            onChange={(val) => {
+                              const next = [...draft.extracurriculars];
+                              next[idx] = { ...ext, description: val };
+                              setDraft({ ...draft, extracurriculars: next });
+                            }}
+                          />
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <FieldInput
+                              label="Link Label"
+                              value={ext.linkLabel}
+                              onChange={(val) => {
+                                const next = [...draft.extracurriculars];
+                                next[idx] = { ...ext, linkLabel: val };
+                                setDraft({ ...draft, extracurriculars: next });
+                              }}
+                            />
+                            <FieldInput
+                              label="Link URL"
+                              value={ext.linkUrl}
+                              onChange={(val) => {
+                                const next = [...draft.extracurriculars];
+                                next[idx] = { ...ext, linkUrl: val };
+                                setDraft({ ...draft, extracurriculars: next });
+                              }}
+                            />
+                          </div>
+                          <div className="pt-1 flex justify-end">
+                            <button
+                              type="button"
+                              onClick={() => toggleEditItem('extracurriculars', ext.id)}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#8EB2DC] bg-[#8EB2DC]/12 text-xs font-medium text-[#8EB2DC] hover:bg-[#8EB2DC]/20 transition-colors cursor-pointer whitespace-nowrap"
+                            >
+                              <Check className="w-3.5 h-3.5" /> Done
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const newId = `ext-${Date.now()}`;
+                    setDraft({
+                      ...draft,
+                      extracurriculars: [
+                        ...draft.extracurriculars,
+                        {
+                          id: newId,
+                          category: 'Community',
+                          title: 'New Initiative',
+                          period: '2026',
+                          organization: '',
+                          description: '',
+                          linkLabel: '',
+                          linkUrl: '',
+                        },
+                      ],
+                    });
+                    openEditItem('extracurriculars', newId);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" /> Add Activity
+                </button>
               </div>
             </EditorSection>
           </div>
-        )}
-
-        {/* EXPERIENCE */}
-        {activeTab === 'experience' && (
-          <EditorSection
-            title="Experience Ledger"
-            description="Edit career roles displayed on /background and summarized on /. Drag the grip handle or use the arrows to reorder."
-            action={
-              <button
-                type="button"
-                onClick={() =>
-                  setDraft({
-                    ...draft,
-                    experience: [
-                      {
-                        id: `exp-${Date.now()}`,
-                        period: '2026 – Present',
-                        role: 'New Role',
-                        organization: 'Organization',
-                        location: '',
-                        discipline: '',
-                        summary: '',
-                        highlights: [],
-                      },
-                      ...draft.experience,
-                    ],
-                  })
-                }
-                className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:bg-[#B4CCE9] cursor-pointer whitespace-nowrap"
-              >
-                <Plus className="w-4 h-4" /> Add Role
-              </button>
-            }
-          >
-            <div className="space-y-6">
-              {draft.experience.map((exp, idx) => (
-                <div
-                  key={exp.id}
-                  {...getDragTargetProps('experience', idx, draft.experience, (next) =>
-                    setDraft({ ...draft, experience: next })
-                  )}
-                  className={`p-4 sm:p-5 border bg-[#151921] space-y-4 transition-colors ${
-                    isDragHighlighted('experience', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-4">
-                    <p className="font-editorial text-2xl text-[#F2F4F7] truncate">
-                      {exp.role || 'Untitled Role'}
-                    </p>
-                    <div className="flex items-center gap-1 shrink-0">
-                      {renderDragHandle('experience', idx, exp.role || 'role')}
-                      <button
-                        type="button"
-                        aria-label="Move role up"
-                        onClick={() =>
-                          setDraft({ ...draft, experience: moveItem(draft.experience, idx, -1) })
-                        }
-                        disabled={idx === 0}
-                        className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
-                      >
-                        <ArrowUp className="w-4 h-4" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Move role down"
-                        onClick={() =>
-                          setDraft({ ...draft, experience: moveItem(draft.experience, idx, 1) })
-                        }
-                        disabled={idx === draft.experience.length - 1}
-                        className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
-                      >
-                        <ArrowDown className="w-4 h-4" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Delete role"
-                        onClick={() =>
-                          setDraft({
-                            ...draft,
-                            experience: draft.experience.filter((e) => e.id !== exp.id),
-                          })
-                        }
-                        className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <FieldInput
-                      label="Role"
-                      value={exp.role}
-                      onChange={(val) => {
-                        const next = [...draft.experience];
-                        next[idx] = { ...exp, role: val };
-                        setDraft({ ...draft, experience: next });
-                      }}
-                    />
-                    <FieldInput
-                      label="Organization"
-                      value={exp.organization}
-                      onChange={(val) => {
-                        const next = [...draft.experience];
-                        next[idx] = { ...exp, organization: val };
-                        setDraft({ ...draft, experience: next });
-                      }}
-                    />
-                    <FieldInput
-                      label="Period"
-                      value={exp.period}
-                      onChange={(val) => {
-                        const next = [...draft.experience];
-                        next[idx] = { ...exp, period: val };
-                        setDraft({ ...draft, experience: next });
-                      }}
-                    />
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <FieldInput
-                      label="Location"
-                      value={exp.location}
-                      onChange={(val) => {
-                        const next = [...draft.experience];
-                        next[idx] = { ...exp, location: val };
-                        setDraft({ ...draft, experience: next });
-                      }}
-                    />
-                    <FieldInput
-                      label="Discipline"
-                      value={exp.discipline}
-                      onChange={(val) => {
-                        const next = [...draft.experience];
-                        next[idx] = { ...exp, discipline: val };
-                        setDraft({ ...draft, experience: next });
-                      }}
-                    />
-                  </div>
-                  <FieldTextarea
-                    label="Summary"
-                    rows={2}
-                    value={exp.summary}
-                    onChange={(val) => {
-                      const next = [...draft.experience];
-                      next[idx] = { ...exp, summary: val };
-                      setDraft({ ...draft, experience: next });
-                    }}
-                  />
-                  <FieldTextarea
-                    label="Impact Highlights (one bullet per line)"
-                    rows={3}
-                    value={exp.highlights.join('\n')}
-                    onChange={(val) => {
-                      const next = [...draft.experience];
-                      next[idx] = {
-                        ...exp,
-                        highlights: val
-                          .split('\n')
-                          .map((s) => s.trim())
-                          .filter(Boolean),
-                      };
-                      setDraft({ ...draft, experience: next });
-                    }}
-                  />
-                </div>
-              ))}
-            </div>
-          </EditorSection>
-        )}
+          );
+        })()}
 
         {/* WORKS */}
         {activeTab === 'works' && (() => {
@@ -1675,13 +2192,14 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
             action={
               <button
                 type="button"
-                onClick={() =>
+                onClick={() => {
+                  const newId = `proj-${Date.now()}`;
                   setDraft({
                     ...draft,
                     projects: [
                       ...draft.projects,
                       {
-                        id: `proj-${Date.now()}`,
+                        id: newId,
                         slug: `project-${draft.projects.length + 1}`,
                         index: String(draft.projects.length + 1).padStart(2, '0'),
                         title: 'New Project',
@@ -1706,16 +2224,19 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                         publicationUrl: '',
                       },
                     ],
-                  })
-                }
+                  });
+                  openEditItem('projects', newId);
+                }}
                 className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:bg-[#B4CCE9] cursor-pointer"
               >
                 <Plus className="w-4 h-4" /> Add Project
               </button>
             }
           >
-            <div className="space-y-6">
-              {draft.projects.map((proj, idx) => (
+            <div className="space-y-3">
+              {draft.projects.map((proj, idx) => {
+                const isOpen = isEditingItem('projects', proj.id);
+                return (
                 <div
                   key={proj.id}
                   {...getDragTargetProps('projects', idx, draft.projects, (next) =>
@@ -1725,12 +2246,30 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     isDragHighlighted('projects', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-4">
-                    <p className="font-editorial text-2xl font-medium text-[#F2F4F7] truncate">
-                      <span className="font-tabular text-sm font-medium text-[#8EB2DC] mr-3">{proj.index}</span>
-                      {proj.title || 'Untitled Project'}
-                    </p>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      <p className="font-editorial text-lg sm:text-xl font-medium text-[#F2F4F7] truncate">
+                        <span className="font-tabular text-xs font-medium text-[#8EB2DC] mr-2.5">{proj.index}</span>
+                        {proj.title || 'Untitled Project'}
+                      </p>
+                      {!isOpen && (proj.category || proj.year || proj.subtitle) && (
+                        <p className="mt-0.5 text-xs text-[#8890A0] truncate">
+                          {[proj.category, proj.year, proj.subtitle].filter(Boolean).join(' · ')}
+                        </p>
+                      )}
+                    </div>
                     <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => toggleEditItem('projects', proj.id)}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap mr-1 ${
+                          isOpen
+                            ? 'border-[#8EB2DC] bg-[#8EB2DC]/12 text-[#8EB2DC]'
+                            : 'border-[#222833] text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7]'
+                        }`}
+                      >
+                        {isOpen ? <><Check className="w-3.5 h-3.5" /> Done</> : <><Pencil className="w-3.5 h-3.5" /> Edit</>}
+                      </button>
                       {renderDragHandle('projects', idx, proj.title || 'project')}
                       <button
                         type="button"
@@ -1769,6 +2308,9 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                       </button>
                     </div>
                   </div>
+
+                  {isOpen && (
+                  <div className="pt-4 border-t border-[#1D222C] space-y-4">
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <FieldInput
@@ -1980,8 +2522,63 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                       }}
                     />
                   </div>
+                  <div className="pt-1 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => toggleEditItem('projects', proj.id)}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#8EB2DC] bg-[#8EB2DC]/12 text-xs font-medium text-[#8EB2DC] hover:bg-[#8EB2DC]/20 transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <Check className="w-3.5 h-3.5" /> Done
+                    </button>
+                  </div>
+                  </div>
+                  )}
                 </div>
-              ))}
+                );
+              })}
+            </div>
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const newId = `proj-${Date.now()}`;
+                  setDraft({
+                    ...draft,
+                    projects: [
+                      ...draft.projects,
+                      {
+                        id: newId,
+                        slug: `project-${draft.projects.length + 1}`,
+                        index: String(draft.projects.length + 1).padStart(2, '0'),
+                        title: 'New Project',
+                        subtitle: 'Concise subtitle',
+                        year: String(new Date().getFullYear()),
+                        category: categoryList[0] || 'General',
+                        role: 'Engineer',
+                        location: '',
+                        stack: '',
+                        coAuthors: '',
+                        supervisor: '',
+                        image: '',
+                        imageAlt: '',
+                        summary: '',
+                        problem: '',
+                        approach: '',
+                        architecture: '',
+                        outcome: '',
+                        metrics: [],
+                        liveUrl: '',
+                        repoUrl: '',
+                        publicationUrl: '',
+                      },
+                    ],
+                  });
+                  openEditItem('projects', newId);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:bg-[#B4CCE9] cursor-pointer"
+              >
+                <Plus className="w-4 h-4" /> Add Project
+              </button>
             </div>
           </EditorSection>
           </div>
@@ -2285,12 +2882,13 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
             const trimmedName = newAlbumName.trim().slice(0, 80);
             const trimmedDesc = newAlbumDescription.trim().slice(0, 600);
             if (!trimmedName) return;
+            const newId = `gal-${Date.now()}`;
             setDraft({
               ...draft,
               gallery: [
                 ...draft.gallery,
                 {
-                  id: `gal-${Date.now()}`,
+                  id: newId,
                   title: '',
                   album: trimmedName,
                   albumDescription: trimmedDesc,
@@ -2308,6 +2906,8 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
             setNewAlbumName('');
             setNewAlbumDescription('');
             setShowNewAlbum(false);
+            openEditItem('albums', newId);
+            openEditItem('gallery', newId);
           };
 
           const updateAlbumMeta = (
@@ -2336,6 +2936,45 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
             setDraft({ ...draft, gallery: nextGallery });
           };
 
+          const newAlbumForm = (
+            <div className="p-4 sm:p-5 border border-[#8EB2DC]/40 bg-[#0C0F14] space-y-4">
+              <FieldInput
+                label="New Album Name"
+                value={newAlbumName}
+                onChange={setNewAlbumName}
+                placeholder="e.g. Coastal & Twilight"
+              />
+              <FieldTextarea
+                label="Album Description"
+                rows={2}
+                value={newAlbumDescription}
+                onChange={setNewAlbumDescription}
+                placeholder="Brief description shown under the album thumbnail and header."
+              />
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={createAlbumEntry}
+                  disabled={!newAlbumName.trim()}
+                  className="px-4 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-semibold hover:bg-[#B4CCE9] disabled:opacity-40 cursor-pointer"
+                >
+                  Create Album
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowNewAlbum(false);
+                    setNewAlbumName('');
+                    setNewAlbumDescription('');
+                  }}
+                  className="px-3.5 py-2 border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:text-[#F2F4F7] cursor-pointer"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          );
+
           return (
           <div className="space-y-8">
             <EditorSection
@@ -2344,128 +2983,143 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
               action={
                 <button
                   type="button"
-                  onClick={() => setShowNewAlbum((prev) => !prev)}
+                  onClick={() => {
+                    if (showNewAlbum && newAlbumAnchor === 'top') {
+                      setShowNewAlbum(false);
+                    } else {
+                      setNewAlbumAnchor('top');
+                      setShowNewAlbum(true);
+                    }
+                  }}
                   className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:bg-[#B4CCE9] cursor-pointer"
                 >
                   <Plus className="w-4 h-4" /> Add Album
                 </button>
               }
             >
-              {showNewAlbum && (
-                <div className="p-4 sm:p-5 border border-[#8EB2DC]/40 bg-[#0C0F14] space-y-4">
-                  <FieldInput
-                    label="New Album Name"
-                    value={newAlbumName}
-                    onChange={setNewAlbumName}
-                    placeholder="e.g. Coastal & Twilight"
-                  />
-                  <FieldTextarea
-                    label="Album Description"
-                    rows={2}
-                    value={newAlbumDescription}
-                    onChange={setNewAlbumDescription}
-                    placeholder="Brief description shown under the album thumbnail and header."
-                  />
-                  <div className="flex items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={createAlbumEntry}
-                      disabled={!newAlbumName.trim()}
-                      className="px-4 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-semibold hover:bg-[#B4CCE9] disabled:opacity-40 cursor-pointer"
-                    >
-                      Create Album
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowNewAlbum(false);
-                        setNewAlbumName('');
-                        setNewAlbumDescription('');
-                      }}
-                      className="px-3.5 py-2 border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:text-[#F2F4F7] cursor-pointer"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </div>
-              )}
+              {showNewAlbum && newAlbumAnchor === 'top' && newAlbumForm}
 
               {albumGroups.length === 0 ? (
                 <p className="text-sm text-[#8890A0] py-2">No albums yet. Click Add Album to create one.</p>
               ) : (
-                <div className="space-y-6">
-                  {albumGroups.map((group, groupIdx) => (
+                <div className="space-y-4">
+                  {albumGroups.map((group, groupIdx) => {
+                    const isAlbumOpen = isEditingItem('albums', group.anchorId);
+                    const coverImage =
+                      group.itemIndices.map((i) => draft.gallery[i].image).find(Boolean) || '';
+                    const handleAddImage = () => {
+                      const newId = `gal-${Date.now()}`;
+                      setDraft({
+                        ...draft,
+                        gallery: [
+                          ...draft.gallery,
+                          {
+                            id: newId,
+                            title: '',
+                            album: group.name,
+                            albumDescription: group.description,
+                            location: '',
+                            year: String(new Date().getFullYear()),
+                            medium: '',
+                            camera: '',
+                            caption: '',
+                            image: '',
+                            imageAlt: '',
+                            aspect: 'landscape',
+                          },
+                        ],
+                      });
+                      openEditItem('albums', group.anchorId);
+                      openEditItem('gallery', newId);
+                    };
+
+                    return (
                     <div
                       key={group.anchorId}
                       {...getDragTargetProps('albums', groupIdx, albumGroups, reorderAlbums)}
-                      className={`p-4 sm:p-5 border bg-[#151921] space-y-5 transition-colors ${
+                      className={`p-4 sm:p-5 border bg-[#151921] space-y-4 transition-colors ${
                         isDragHighlighted('albums', groupIdx)
                           ? 'border-[#8EB2DC]'
                           : 'border-[#222833]'
                       }`}
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#1D222C]">
-                        <div className="flex items-baseline gap-3 min-w-0">
-                          <h3 className="font-editorial text-2xl text-[#F2F4F7] truncate">
-                            {group.name || 'General'}
-                          </h3>
-                          <span className="font-tabular text-sm font-medium text-[#8EB2DC] shrink-0">
-                            {group.itemIndices.length}{' '}
-                            {group.itemIndices.length === 1 ? 'photo' : 'photos'}
-                          </span>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-2 shrink-0">
-                          <div className="flex items-center gap-1">
-                            {renderDragHandle('albums', groupIdx, group.name || 'album')}
-                            <button
-                              type="button"
-                              aria-label="Move album up"
-                              onClick={() => reorderAlbums(moveItem(albumGroups, groupIdx, -1))}
-                              disabled={groupIdx === 0}
-                              className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
-                            >
-                              <ArrowUp className="w-4 h-4" />
-                            </button>
-                            <button
-                              type="button"
-                              aria-label="Move album down"
-                              onClick={() => reorderAlbums(moveItem(albumGroups, groupIdx, 1))}
-                              disabled={groupIdx === albumGroups.length - 1}
-                              className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
-                            >
-                              <ArrowDown className="w-4 h-4" />
-                            </button>
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0 flex-1">
+                          {!isAlbumOpen && coverImage && (
+                            <img
+                              src={coverImage}
+                              alt=""
+                              className="w-12 h-9 object-cover border border-[#222833] bg-[#0C0F14] shrink-0"
+                            />
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-baseline gap-2.5 min-w-0">
+                              <h3 className="font-editorial text-lg sm:text-xl font-medium text-[#F2F4F7] truncate">
+                                {group.name || 'General'}
+                              </h3>
+                              <span className="font-tabular text-xs font-medium text-[#8EB2DC] shrink-0">
+                                {group.itemIndices.length}{' '}
+                                {group.itemIndices.length === 1 ? 'photo' : 'photos'}
+                              </span>
+                            </div>
+                            {!isAlbumOpen && group.description && (
+                              <p className="mt-0.5 text-xs text-[#8890A0] truncate">
+                                {group.description}
+                              </p>
+                            )}
                           </div>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1 shrink-0">
                           <button
                             type="button"
-                            onClick={() =>
-                              setDraft({
-                                ...draft,
-                                gallery: [
-                                  ...draft.gallery,
-                                  {
-                                    id: `gal-${Date.now()}`,
-                                    title: '',
-                                    album: group.name,
-                                    albumDescription: group.description,
-                                    location: '',
-                                    year: String(new Date().getFullYear()),
-                                    medium: '',
-                                    camera: '',
-                                    caption: '',
-                                    image: '',
-                                    imageAlt: '',
-                                    aspect: 'landscape',
-                                  },
-                                ],
-                              })
-                            }
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#8EB2DC]/60 text-[#8EB2DC] text-sm font-medium hover:bg-[#8EB2DC]/10 hover:border-[#8EB2DC] cursor-pointer"
+                            onClick={() => toggleEditItem('albums', group.anchorId)}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap mr-1 ${
+                              isAlbumOpen
+                                ? 'border-[#8EB2DC] bg-[#8EB2DC]/12 text-[#8EB2DC]'
+                                : 'border-[#222833] text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7]'
+                            }`}
                           >
-                            <Plus className="w-4 h-4" /> Add Image
+                            {isAlbumOpen ? (
+                              <>
+                                <Check className="w-3.5 h-3.5" /> Done
+                              </>
+                            ) : (
+                              <>
+                                <Pencil className="w-3.5 h-3.5" /> Edit
+                              </>
+                            )}
+                          </button>
+                          {renderDragHandle('albums', groupIdx, group.name || 'album')}
+                          <button
+                            type="button"
+                            aria-label="Move album up"
+                            onClick={() => reorderAlbums(moveItem(albumGroups, groupIdx, -1))}
+                            disabled={groupIdx === 0}
+                            className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                          >
+                            <ArrowUp className="w-4 h-4" />
                           </button>
                           <button
                             type="button"
+                            aria-label="Move album down"
+                            onClick={() => reorderAlbums(moveItem(albumGroups, groupIdx, 1))}
+                            disabled={groupIdx === albumGroups.length - 1}
+                            className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                          >
+                            <ArrowDown className="w-4 h-4" />
+                          </button>
+                          {isAlbumOpen && (
+                            <button
+                              type="button"
+                              onClick={handleAddImage}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 ml-1 border border-[#8EB2DC]/60 text-[#8EB2DC] text-xs sm:text-sm font-medium hover:bg-[#8EB2DC]/10 hover:border-[#8EB2DC] cursor-pointer"
+                            >
+                              <Plus className="w-4 h-4" /> Add Image
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            aria-label="Delete album"
                             onClick={() => {
                               const idsToRemove = new Set(
                                 group.itemIndices.map((i) => draft.gallery[i].id)
@@ -2475,152 +3129,252 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                                 gallery: draft.gallery.filter((g) => !idsToRemove.has(g.id)),
                               });
                             }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#4D2339] text-sm font-medium text-[#D97878] hover:bg-[#2B1221] cursor-pointer"
+                            className={
+                              isAlbumOpen
+                                ? 'inline-flex items-center gap-1.5 px-3 py-1.5 ml-1 border border-[#4D2339] text-xs sm:text-sm font-medium text-[#D97878] hover:bg-[#2B1221] cursor-pointer'
+                                : 'p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer'
+                            }
                           >
-                            <Trash2 className="w-4 h-4" /> Delete Album
+                            <Trash2 className="w-4 h-4" />
+                            {isAlbumOpen && 'Delete Album'}
                           </button>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 gap-4">
-                        <FieldInput
-                          label="Album Name"
-                          value={group.name}
-                          placeholder="e.g. Coastal & Twilight"
-                          onChange={(val) => updateAlbumMeta(group.itemIndices, { album: val })}
-                        />
-                        <FieldTextarea
-                          label="Album Description"
-                          rows={2}
-                          value={group.description}
-                          placeholder="Shown beneath the album thumbnail and inside the album header."
-                          onChange={(val) =>
-                            updateAlbumMeta(group.itemIndices, { albumDescription: val })
-                          }
-                        />
-                      </div>
+                      {isAlbumOpen && (
+                        <div className="pt-4 border-t border-[#1D222C] space-y-5">
+                          <div className="grid grid-cols-1 gap-4">
+                            <FieldInput
+                              label="Album Name"
+                              value={group.name}
+                              placeholder="e.g. Coastal & Twilight"
+                              onChange={(val) => updateAlbumMeta(group.itemIndices, { album: val })}
+                            />
+                            <FieldTextarea
+                              label="Album Description"
+                              rows={2}
+                              value={group.description}
+                              placeholder="Shown beneath the album thumbnail and inside the album header."
+                              onChange={(val) =>
+                                updateAlbumMeta(group.itemIndices, { albumDescription: val })
+                              }
+                            />
+                          </div>
 
-                      <div className="space-y-4 pt-1">
-                        {group.itemIndices.map((flatIdx, idxInAlbum) => {
-                          const item = draft.gallery[flatIdx];
-                          return (
-                            <div
-                              key={item.id}
-                              {...getDragTargetProps('gallery', flatIdx, draft.gallery, (next) =>
-                                setDraft({ ...draft, gallery: next })
-                              )}
-                              className={`p-4 border bg-[#0C0F14] space-y-4 transition-colors ${
-                                isDragHighlighted('gallery', flatIdx)
-                                  ? 'border-[#8EB2DC]'
-                                  : 'border-[#222833]'
-                              }`}
-                            >
-                              <div className="flex items-center justify-between gap-4">
-                                <span className="font-tabular text-sm font-medium text-[#A8B0BE]">
-                                  Image {String(idxInAlbum + 1).padStart(2, '0')}
-                                </span>
-                                <div className="flex items-center gap-1 shrink-0">
-                                  {renderDragHandle(
-                                    'gallery',
-                                    flatIdx,
-                                    `${group.name || 'album'} image ${idxInAlbum + 1}`
+                          <div className="space-y-3 pt-1">
+                            {group.itemIndices.map((flatIdx, idxInAlbum) => {
+                              const item = draft.gallery[flatIdx];
+                              const isPhotoOpen = isEditingItem('gallery', item.id);
+                              return (
+                                <div
+                                  key={item.id}
+                                  {...getDragTargetProps('gallery', flatIdx, draft.gallery, (next) =>
+                                    setDraft({ ...draft, gallery: next })
                                   )}
-                                  <button
-                                    type="button"
-                                    aria-label="Move image up"
-                                    onClick={() =>
-                                      swapGalleryIndices(
+                                  className={`p-4 border bg-[#0C0F14] space-y-4 transition-colors ${
+                                    isDragHighlighted('gallery', flatIdx)
+                                      ? 'border-[#8EB2DC]'
+                                      : 'border-[#222833]'
+                                  }`}
+                                >
+                                  <div className="flex flex-wrap items-center justify-between gap-3">
+                                    <div className="flex items-center gap-3 min-w-0 flex-1">
+                                      {!isPhotoOpen && item.image && (
+                                        <img
+                                          src={item.image}
+                                          alt=""
+                                          className="w-10 h-10 object-cover border border-[#222833] bg-[#151921] shrink-0"
+                                        />
+                                      )}
+                                      <div className="min-w-0 flex-1">
+                                        <span className="font-tabular text-sm font-medium text-[#A8B0BE]">
+                                          Image {String(idxInAlbum + 1).padStart(2, '0')}
+                                        </span>
+                                        {!isPhotoOpen && (
+                                          <p className="mt-0.5 text-xs text-[#8890A0] truncate">
+                                            {item.caption ||
+                                              (item.image
+                                                ? item.aspect === 'portrait'
+                                                  ? 'Portrait (4:5)'
+                                                  : 'Landscape (4:3)'
+                                                : 'No photo uploaded yet')}
+                                          </p>
+                                        )}
+                                      </div>
+                                    </div>
+                                    <div className="flex items-center gap-1 shrink-0">
+                                      <button
+                                        type="button"
+                                        onClick={() => toggleEditItem('gallery', item.id)}
+                                        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap mr-1 ${
+                                          isPhotoOpen
+                                            ? 'border-[#8EB2DC] bg-[#8EB2DC]/12 text-[#8EB2DC]'
+                                            : 'border-[#222833] text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7]'
+                                        }`}
+                                      >
+                                        {isPhotoOpen ? (
+                                          <>
+                                            <Check className="w-3.5 h-3.5" /> Done
+                                          </>
+                                        ) : (
+                                          <>
+                                            <Pencil className="w-3.5 h-3.5" /> Edit
+                                          </>
+                                        )}
+                                      </button>
+                                      {renderDragHandle(
+                                        'gallery',
                                         flatIdx,
-                                        group.itemIndices[idxInAlbum - 1]
-                                      )
-                                    }
-                                    disabled={idxInAlbum === 0}
-                                    className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
-                                  >
-                                    <ArrowUp className="w-4 h-4" />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    aria-label="Move image down"
-                                    onClick={() =>
-                                      swapGalleryIndices(
-                                        flatIdx,
-                                        group.itemIndices[idxInAlbum + 1]
-                                      )
-                                    }
-                                    disabled={idxInAlbum === group.itemIndices.length - 1}
-                                    className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
-                                  >
-                                    <ArrowDown className="w-4 h-4" />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    aria-label="Delete image"
-                                    onClick={() =>
-                                      setDraft({
-                                        ...draft,
-                                        gallery: draft.gallery.filter((g) => g.id !== item.id),
-                                      })
-                                    }
-                                    className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
-                                  >
-                                    <Trash2 className="w-4 h-4" />
-                                  </button>
-                                </div>
-                              </div>
+                                        `${group.name || 'album'} image ${idxInAlbum + 1}`
+                                      )}
+                                      <button
+                                        type="button"
+                                        aria-label="Move image up"
+                                        onClick={() =>
+                                          swapGalleryIndices(
+                                            flatIdx,
+                                            group.itemIndices[idxInAlbum - 1]
+                                          )
+                                        }
+                                        disabled={idxInAlbum === 0}
+                                        className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                                      >
+                                        <ArrowUp className="w-4 h-4" />
+                                      </button>
+                                      <button
+                                        type="button"
+                                        aria-label="Move image down"
+                                        onClick={() =>
+                                          swapGalleryIndices(
+                                            flatIdx,
+                                            group.itemIndices[idxInAlbum + 1]
+                                          )
+                                        }
+                                        disabled={idxInAlbum === group.itemIndices.length - 1}
+                                        className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                                      >
+                                        <ArrowDown className="w-4 h-4" />
+                                      </button>
+                                      <button
+                                        type="button"
+                                        aria-label="Delete image"
+                                        onClick={() =>
+                                          setDraft({
+                                            ...draft,
+                                            gallery: draft.gallery.filter((g) => g.id !== item.id),
+                                          })
+                                        }
+                                        className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
+                                      >
+                                        <Trash2 className="w-4 h-4" />
+                                      </button>
+                                    </div>
+                                  </div>
 
-                              <ImageUploadField
-                                label="Photo"
-                                value={item.image}
-                                previewClassName={
-                                  item.aspect === 'portrait' ? 'w-20 h-28' : 'w-32 h-24'
-                                }
-                                onChange={(val) => {
-                                  const next = [...draft.gallery];
-                                  next[flatIdx] = { ...item, image: val };
-                                  setDraft({ ...draft, gallery: next });
-                                }}
-                              />
+                                  {isPhotoOpen && (
+                                    <div className="pt-4 border-t border-[#1D222C] space-y-4">
+                                      <ImageUploadField
+                                        label="Photo"
+                                        value={item.image}
+                                        previewClassName={
+                                          item.aspect === 'portrait' ? 'w-20 h-28' : 'w-32 h-24'
+                                        }
+                                        onChange={(val) => {
+                                          const next = [...draft.gallery];
+                                          next[flatIdx] = { ...item, image: val };
+                                          setDraft({ ...draft, gallery: next });
+                                        }}
+                                      />
 
-                              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
-                                <FieldSelect
-                                  label="Aspect"
-                                  value={item.aspect}
-                                  onChange={(val) => {
-                                    const next = [...draft.gallery];
-                                    next[flatIdx] = {
-                                      ...item,
-                                      aspect: val as 'landscape' | 'portrait',
-                                    };
-                                    setDraft({ ...draft, gallery: next });
-                                  }}
-                                  options={[
-                                    { label: 'Landscape (4:3)', value: 'landscape' },
-                                    { label: 'Portrait (4:5)', value: 'portrait' },
-                                  ]}
-                                />
-                                <div className="md:col-span-3">
-                                  <FieldTextarea
-                                    label="Caption"
-                                    rows={2}
-                                    value={item.caption}
-                                    placeholder="Optional note shown beneath the image and in the fullscreen viewer."
-                                    onChange={(val) => {
-                                      const next = [...draft.gallery];
-                                      next[flatIdx] = { ...item, caption: val };
-                                      setDraft({ ...draft, gallery: next });
-                                    }}
-                                  />
+                                      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
+                                        <FieldSelect
+                                          label="Aspect"
+                                          value={item.aspect}
+                                          onChange={(val) => {
+                                            const next = [...draft.gallery];
+                                            next[flatIdx] = {
+                                              ...item,
+                                              aspect: val as 'landscape' | 'portrait',
+                                            };
+                                            setDraft({ ...draft, gallery: next });
+                                          }}
+                                          options={[
+                                            { label: 'Landscape (4:3)', value: 'landscape' },
+                                            { label: 'Portrait (4:5)', value: 'portrait' },
+                                          ]}
+                                        />
+                                        <div className="md:col-span-3">
+                                          <FieldTextarea
+                                            label="Caption"
+                                            rows={2}
+                                            value={item.caption}
+                                            placeholder="Optional note shown beneath the image and in the fullscreen viewer."
+                                            onChange={(val) => {
+                                              const next = [...draft.gallery];
+                                              next[flatIdx] = { ...item, caption: val };
+                                              setDraft({ ...draft, gallery: next });
+                                            }}
+                                          />
+                                        </div>
+                                      </div>
+                                      <div className="pt-1 flex justify-end">
+                                        <button
+                                          type="button"
+                                          onClick={() => toggleEditItem('gallery', item.id)}
+                                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#8EB2DC] bg-[#8EB2DC]/12 text-xs font-medium text-[#8EB2DC] hover:bg-[#8EB2DC]/20 transition-colors cursor-pointer whitespace-nowrap"
+                                        >
+                                          <Check className="w-3.5 h-3.5" /> Done
+                                        </button>
+                                      </div>
+                                    </div>
+                                  )}
                                 </div>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
+                              );
+                            })}
+                          </div>
+
+                          <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
+                            <button
+                              type="button"
+                              onClick={handleAddImage}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#8EB2DC]/60 text-[#8EB2DC] text-sm font-medium hover:bg-[#8EB2DC]/10 hover:border-[#8EB2DC] cursor-pointer"
+                            >
+                              <Plus className="w-4 h-4" /> Add Image
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => toggleEditItem('albums', group.anchorId)}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#8EB2DC] bg-[#8EB2DC]/12 text-xs font-medium text-[#8EB2DC] hover:bg-[#8EB2DC]/20 transition-colors cursor-pointer whitespace-nowrap"
+                            >
+                              <Check className="w-3.5 h-3.5" /> Done
+                            </button>
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
+
+              {showNewAlbum && newAlbumAnchor === 'bottom' && newAlbumForm}
+
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (showNewAlbum && newAlbumAnchor === 'bottom') {
+                      setShowNewAlbum(false);
+                    } else {
+                      setNewAlbumAnchor('bottom');
+                      setShowNewAlbum(true);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#8EB2DC] text-[#0C0F14] text-sm font-medium hover:bg-[#B4CCE9] cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" /> Add Album
+                </button>
+              </div>
             </EditorSection>
 
             {(() => {
@@ -2634,6 +3388,19 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                   },
                 });
 
+              const handleAddTrack = () => {
+                const newId = `mus-${Date.now()}`;
+                updateMusicList([
+                  ...musicList,
+                  {
+                    id: newId,
+                    spotifyUrl: '',
+                    note: '',
+                  },
+                ]);
+                openEditItem('music', newId);
+              };
+
               return (
                 <EditorSection
                   title="Recently Playing (Music)"
@@ -2642,16 +3409,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     <button
                       type="button"
                       disabled={musicList.length >= 6}
-                      onClick={() =>
-                        updateMusicList([
-                          ...musicList,
-                          {
-                            id: `mus-${Date.now()}`,
-                            spotifyUrl: '',
-                            note: '',
-                          },
-                        ])
-                      }
+                      onClick={handleAddTrack}
                       className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] disabled:opacity-40 cursor-pointer"
                     >
                       <Plus className="w-4 h-4" /> Add Track ({musicList.length}/6)
@@ -2666,6 +3424,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     <div className="space-y-4">
                       {musicList.map((track, idx) => {
                         const parsed = parseSpotifyLink(track.spotifyUrl);
+                        const isOpen = isEditingItem('music', track.id);
                         return (
                           <div
                             key={track.id}
@@ -2674,20 +3433,39 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               isDragHighlighted('music', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
                             }`}
                           >
-                            <div className="flex items-center justify-between gap-4">
-                              <div className="flex items-center gap-3 min-w-0">
-                                <span className="font-tabular text-sm font-medium text-[#8EB2DC]">
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                              <div className="flex items-center gap-3 min-w-0 flex-1">
+                                <span className="font-tabular text-sm font-medium text-[#8EB2DC] shrink-0">
                                   Track {String(idx + 1).padStart(2, '0')}
                                 </span>
                                 <span className="text-xs font-medium text-[#8890A0] truncate">
                                   {parsed
-                                    ? `Spotify ${parsed.type} ready for preview`
+                                    ? `Spotify ${parsed.type} ready for preview${!isOpen && track.note ? ` · ${track.note}` : ''}`
                                     : track.spotifyUrl.trim()
                                       ? 'Invalid Spotify URL — use open.spotify.com/track/...'
                                       : 'Paste a Spotify share link'}
                                 </span>
                               </div>
                               <div className="flex items-center gap-1 shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={() => toggleEditItem('music', track.id)}
+                                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap mr-1 ${
+                                    isOpen
+                                      ? 'border-[#8EB2DC] bg-[#8EB2DC]/12 text-[#8EB2DC]'
+                                      : 'border-[#222833] text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7]'
+                                  }`}
+                                >
+                                  {isOpen ? (
+                                    <>
+                                      <Check className="w-3.5 h-3.5" /> Done
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Pencil className="w-3.5 h-3.5" /> Edit
+                                    </>
+                                  )}
+                                </button>
                                 {renderDragHandle('music', idx, `track ${idx + 1}`)}
                                 <button
                                   type="button"
@@ -2718,197 +3496,50 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                               </div>
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                              <FieldInput
-                                label="Spotify Share Link"
-                                type="url"
-                                value={track.spotifyUrl}
-                                placeholder="https://open.spotify.com/track/..."
-                                onChange={(val) => {
-                                  const next = [...musicList];
-                                  next[idx] = { ...track, spotifyUrl: val };
-                                  updateMusicList(next);
-                                }}
-                              />
-                              <FieldInput
-                                label="Note (Optional)"
-                                value={track.note || ''}
-                                placeholder="e.g. On repeat while building"
-                                onChange={(val) => {
-                                  const next = [...musicList];
-                                  next[idx] = { ...track, note: val };
-                                  updateMusicList(next);
-                                }}
-                              />
-                            </div>
+                            {isOpen && (
+                              <div className="pt-4 border-t border-[#1D222C] grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <FieldInput
+                                  label="Spotify Share Link"
+                                  type="url"
+                                  value={track.spotifyUrl}
+                                  placeholder="https://open.spotify.com/track/..."
+                                  onChange={(val) => {
+                                    const next = [...musicList];
+                                    next[idx] = { ...track, spotifyUrl: val };
+                                    updateMusicList(next);
+                                  }}
+                                />
+                                <FieldInput
+                                  label="Note (Optional)"
+                                  value={track.note || ''}
+                                  placeholder="e.g. On repeat while building"
+                                  onChange={(val) => {
+                                    const next = [...musicList];
+                                    next[idx] = { ...track, note: val };
+                                    updateMusicList(next);
+                                  }}
+                                />
+                              </div>
+                            )}
                           </div>
                         );
                       })}
                     </div>
                   )}
+
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      disabled={musicList.length >= 6}
+                      onClick={handleAddTrack}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] disabled:opacity-40 cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4" /> Add Track ({musicList.length}/6)
+                    </button>
+                  </div>
                 </EditorSection>
               );
             })()}
-
-            <EditorSection
-              title="Beyond Code (Extracurriculars)"
-              action={
-                <button
-                  type="button"
-                  onClick={() =>
-                    setDraft({
-                      ...draft,
-                      extracurriculars: [
-                        ...draft.extracurriculars,
-                        {
-                          id: `ext-${Date.now()}`,
-                          category: 'Community',
-                          title: 'New Initiative',
-                          period: '2026',
-                          organization: '',
-                          description: '',
-                          linkLabel: '',
-                          linkUrl: '',
-                        },
-                      ],
-                    })
-                  }
-                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#302854] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] cursor-pointer"
-                >
-                  <Plus className="w-4 h-4" /> Add Activity
-                </button>
-              }
-            >
-              <div className="space-y-5">
-                {draft.extracurriculars.map((ext, idx) => (
-                  <div
-                    key={ext.id}
-                    {...getDragTargetProps('extracurriculars', idx, draft.extracurriculars, (next) =>
-                      setDraft({ ...draft, extracurriculars: next })
-                    )}
-                    className={`p-4 sm:p-5 border bg-[#151921] space-y-4 transition-colors ${
-                      isDragHighlighted('extracurriculars', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-4">
-                      <p className="font-editorial text-xl text-[#F2F4F7] truncate">{ext.title || 'Untitled'}</p>
-                      <div className="flex items-center gap-1 shrink-0">
-                        {renderDragHandle('extracurriculars', idx, ext.title || 'activity')}
-                        <button
-                          type="button"
-                          aria-label="Move activity up"
-                          onClick={() =>
-                            setDraft({
-                              ...draft,
-                              extracurriculars: moveItem(draft.extracurriculars, idx, -1),
-                            })
-                          }
-                          disabled={idx === 0}
-                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
-                        >
-                          <ArrowUp className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Move activity down"
-                          onClick={() =>
-                            setDraft({
-                              ...draft,
-                              extracurriculars: moveItem(draft.extracurriculars, idx, 1),
-                            })
-                          }
-                          disabled={idx === draft.extracurriculars.length - 1}
-                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
-                        >
-                          <ArrowDown className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Delete activity"
-                          onClick={() =>
-                            setDraft({
-                              ...draft,
-                              extracurriculars: draft.extracurriculars.filter((x) => x.id !== ext.id),
-                            })
-                          }
-                          className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                      <FieldInput
-                        label="Title"
-                        value={ext.title}
-                        onChange={(val) => {
-                          const next = [...draft.extracurriculars];
-                          next[idx] = { ...ext, title: val };
-                          setDraft({ ...draft, extracurriculars: next });
-                        }}
-                      />
-                      <FieldInput
-                        label="Category"
-                        value={ext.category}
-                        onChange={(val) => {
-                          const next = [...draft.extracurriculars];
-                          next[idx] = { ...ext, category: val };
-                          setDraft({ ...draft, extracurriculars: next });
-                        }}
-                      />
-                      <FieldInput
-                        label="Period"
-                        value={ext.period}
-                        onChange={(val) => {
-                          const next = [...draft.extracurriculars];
-                          next[idx] = { ...ext, period: val };
-                          setDraft({ ...draft, extracurriculars: next });
-                        }}
-                      />
-                      <FieldInput
-                        label="Organization"
-                        value={ext.organization}
-                        onChange={(val) => {
-                          const next = [...draft.extracurriculars];
-                          next[idx] = { ...ext, organization: val };
-                          setDraft({ ...draft, extracurriculars: next });
-                        }}
-                      />
-                    </div>
-                    <FieldTextarea
-                      label="Description"
-                      rows={2}
-                      value={ext.description}
-                      onChange={(val) => {
-                        const next = [...draft.extracurriculars];
-                        next[idx] = { ...ext, description: val };
-                        setDraft({ ...draft, extracurriculars: next });
-                      }}
-                    />
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <FieldInput
-                        label="Link Label"
-                        value={ext.linkLabel}
-                        onChange={(val) => {
-                          const next = [...draft.extracurriculars];
-                          next[idx] = { ...ext, linkLabel: val };
-                          setDraft({ ...draft, extracurriculars: next });
-                        }}
-                      />
-                      <FieldInput
-                        label="Link URL"
-                        value={ext.linkUrl}
-                        onChange={(val) => {
-                          const next = [...draft.extracurriculars];
-                          next[idx] = { ...ext, linkUrl: val };
-                          setDraft({ ...draft, extracurriculars: next });
-                        }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </EditorSection>
           </div>
           );
         })()}
@@ -2998,110 +3629,166 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                   <p className="text-sm font-medium text-[#A8B0BE]">Social Links</p>
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
+                      const newId = `soc-${Date.now()}`;
                       setDraft({
                         ...draft,
                         contact: {
                           ...draft.contact,
                           socials: [
                             ...draft.contact.socials,
-                            { id: `soc-${Date.now()}`, label: 'Link', href: 'https://' },
+                            { id: newId, label: 'Link', href: 'https://' },
                           ],
                         },
-                      })
-                    }
+                      });
+                      openEditItem('socials', newId);
+                    }}
                     className="text-sm font-medium text-[#8EB2DC] hover:text-[#F2F4F7] cursor-pointer"
                   >
                     + Add Link
                   </button>
                 </div>
-                {draft.contact.socials.map((soc, idx) => (
+                {draft.contact.socials.map((soc, idx) => {
+                  const isOpen = isEditingItem('socials', soc.id);
+                  return (
                   <div
                     key={soc.id}
                     {...getDragTargetProps('socials', idx, draft.contact.socials, (next) =>
                       setDraft({ ...draft, contact: { ...draft.contact, socials: next } })
                     )}
-                    className={`p-3 border bg-[#151921] grid grid-cols-1 sm:grid-cols-12 gap-3 sm:items-end transition-colors ${
+                    className={`p-3 border bg-[#151921] space-y-3 transition-colors ${
                       isDragHighlighted('socials', idx) ? 'border-[#8EB2DC]' : 'border-[#222833]'
                     }`}
                   >
-                    <div className="sm:col-span-3">
-                      <FieldInput
-                        label="Label"
-                        value={soc.label}
-                        onChange={(val) => {
-                          const next = [...draft.contact.socials];
-                          next[idx] = { ...soc, label: val };
-                          setDraft({ ...draft, contact: { ...draft.contact, socials: next } });
-                        }}
-                      />
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-medium text-[#F2F4F7] truncate">
+                          {soc.label || 'Untitled Link'}
+                        </p>
+                        {!isOpen && soc.href && (
+                          <p className="mt-0.5 text-xs text-[#8890A0] truncate">{soc.href}</p>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => toggleEditItem('socials', soc.id)}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap mr-1 ${
+                            isOpen
+                              ? 'border-[#8EB2DC] bg-[#8EB2DC]/12 text-[#8EB2DC]'
+                              : 'border-[#222833] text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7]'
+                          }`}
+                        >
+                          {isOpen ? (
+                            <>
+                              <Check className="w-3.5 h-3.5" /> Done
+                            </>
+                          ) : (
+                            <>
+                              <Pencil className="w-3.5 h-3.5" /> Edit
+                            </>
+                          )}
+                        </button>
+                        {renderDragHandle('socials', idx, soc.label || 'social link')}
+                        <button
+                          type="button"
+                          aria-label="Move link up"
+                          onClick={() =>
+                            setDraft({
+                              ...draft,
+                              contact: {
+                                ...draft.contact,
+                                socials: moveItem(draft.contact.socials, idx, -1),
+                              },
+                            })
+                          }
+                          disabled={idx === 0}
+                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                        >
+                          <ArrowUp className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Move link down"
+                          onClick={() =>
+                            setDraft({
+                              ...draft,
+                              contact: {
+                                ...draft.contact,
+                                socials: moveItem(draft.contact.socials, idx, 1),
+                              },
+                            })
+                          }
+                          disabled={idx === draft.contact.socials.length - 1}
+                          className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                        >
+                          <ArrowDown className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Delete link"
+                          onClick={() =>
+                            setDraft({
+                              ...draft,
+                              contact: {
+                                ...draft.contact,
+                                socials: draft.contact.socials.filter((s) => s.id !== soc.id),
+                              },
+                            })
+                          }
+                          className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
-                    <div className="sm:col-span-6">
-                      <FieldInput
-                        label="URL"
-                        value={soc.href}
-                        onChange={(val) => {
-                          const next = [...draft.contact.socials];
-                          next[idx] = { ...soc, href: val };
-                          setDraft({ ...draft, contact: { ...draft.contact, socials: next } });
-                        }}
-                      />
-                    </div>
-                    <div className="sm:col-span-3 flex items-center justify-end gap-1 pb-1">
-                      {renderDragHandle('socials', idx, soc.label || 'social link')}
-                      <button
-                        type="button"
-                        aria-label="Move link up"
-                        onClick={() =>
-                          setDraft({
-                            ...draft,
-                            contact: {
-                              ...draft.contact,
-                              socials: moveItem(draft.contact.socials, idx, -1),
-                            },
-                          })
-                        }
-                        disabled={idx === 0}
-                        className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
-                      >
-                        <ArrowUp className="w-4 h-4" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Move link down"
-                        onClick={() =>
-                          setDraft({
-                            ...draft,
-                            contact: {
-                              ...draft.contact,
-                              socials: moveItem(draft.contact.socials, idx, 1),
-                            },
-                          })
-                        }
-                        disabled={idx === draft.contact.socials.length - 1}
-                        className="p-1.5 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
-                      >
-                        <ArrowDown className="w-4 h-4" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Delete link"
-                        onClick={() =>
-                          setDraft({
-                            ...draft,
-                            contact: {
-                              ...draft.contact,
-                              socials: draft.contact.socials.filter((s) => s.id !== soc.id),
-                            },
-                          })
-                        }
-                        className="p-1.5 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
+                    {isOpen && (
+                      <div className="pt-3 border-t border-[#1D222C] grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <FieldInput
+                          label="Label"
+                          value={soc.label}
+                          onChange={(val) => {
+                            const next = [...draft.contact.socials];
+                            next[idx] = { ...soc, label: val };
+                            setDraft({ ...draft, contact: { ...draft.contact, socials: next } });
+                          }}
+                        />
+                        <FieldInput
+                          label="URL"
+                          value={soc.href}
+                          onChange={(val) => {
+                            const next = [...draft.contact.socials];
+                            next[idx] = { ...soc, href: val };
+                            setDraft({ ...draft, contact: { ...draft.contact, socials: next } });
+                          }}
+                        />
+                      </div>
+                    )}
                   </div>
-                ))}
+                  );
+                })}
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const newId = `soc-${Date.now()}`;
+                      setDraft({
+                        ...draft,
+                        contact: {
+                          ...draft.contact,
+                          socials: [
+                            ...draft.contact.socials,
+                            { id: newId, label: 'Link', href: 'https://' },
+                          ],
+                        },
+                      });
+                      openEditItem('socials', newId);
+                    }}
+                    className="text-sm font-medium text-[#8EB2DC] hover:text-[#F2F4F7] cursor-pointer"
+                  >
+                    + Add Link
+                  </button>
+                </div>
               </div>
             </EditorSection>
           </div>

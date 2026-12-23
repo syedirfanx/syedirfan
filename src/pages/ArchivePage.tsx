@@ -1,8 +1,7 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MediaPlate } from '../components/MediaPlate.tsx';
-import { isSafeHref } from '../lib/router.ts';
 import { parseSpotifyLink, type ParsedSpotifyLink } from '../lib/spotify.ts';
 import type { GalleryItem, MusicTrack, SiteContent } from '../types/site.ts';
 
@@ -21,7 +20,7 @@ interface AlbumGroup {
 const UNTAGGED_ALBUM_ID = '__general__';
 
 export function ArchivePage({ content }: ArchivePageProps) {
-  const { gallery, extracurriculars } = content;
+  const { gallery } = content;
   const [openAlbumId, setOpenAlbumId] = useState<string | null>(null);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
@@ -211,51 +210,6 @@ export function ArchivePage({ content }: ArchivePageProps) {
           </section>
         );
       })()}
-
-      {/* Extracurricular Works */}
-      <section className="mt-16 sm:mt-24 pt-10 sm:pt-14 border-t border-[#222833]">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-8 sm:mb-10">
-          <h2 className="font-editorial text-2xl md:text-[28px] font-semibold text-[#F2F4F7]">
-            Extracurriculars &amp; Community
-          </h2>
-        </div>
-
-        <div className="divide-y divide-[#222833] border-y border-[#222833]">
-          {extracurriculars.map((item) => (
-            <div
-              key={item.id}
-              className="py-6 md:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8"
-            >
-              <div className="md:col-span-3 pt-0.5">
-                <p className="font-tabular text-[13px] font-medium text-[#8EB2DC]">{item.period}</p>
-                <p className="mt-1 text-[13px] font-medium text-[#8EB2DC]">{item.category}</p>
-              </div>
-              <div className="md:col-span-7">
-                <h3 className="font-editorial text-lg md:text-xl font-semibold text-[#F2F4F7]">
-                  {item.title}
-                </h3>
-                <p className="mt-1 text-[13px] font-medium text-[#A8B0BE]">{item.organization}</p>
-                <p className="mt-2.5 text-sm leading-[1.68] text-[#A8B0BE] max-w-[60ch]">
-                  {item.description}
-                </p>
-              </div>
-              <div className="md:col-span-2 flex md:justify-end items-start pt-1 md:pt-2">
-                {item.linkLabel && isSafeHref(item.linkUrl) && (
-                  <a
-                    href={item.linkUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 min-h-[36px] text-sm font-medium text-[#F2F4F7] hover:text-[#8EB2DC] transition-colors whitespace-nowrap"
-                  >
-                    <span>{item.linkLabel}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* Album Popup Modal (portaled to document.body) */}
       {activeAlbum &&

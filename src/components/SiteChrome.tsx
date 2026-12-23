@@ -1,4 +1,4 @@
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { ParsedRoute } from '../lib/router.ts';
 
@@ -6,6 +6,7 @@ interface SiteHeaderProps {
   brandName: string;
   route: ParsedRoute;
   onNavigate: (path: string) => void;
+  onOpenSearch: () => void;
 }
 
 const NAV_ITEMS = [
@@ -15,7 +16,7 @@ const NAV_ITEMS = [
   { label: 'Archive', path: '/archive', match: ['archive'] },
 ] as const;
 
-export function SiteHeader({ brandName, route, onNavigate }: SiteHeaderProps) {
+export function SiteHeader({ brandName, route, onNavigate, onOpenSearch }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -71,8 +72,17 @@ export function SiteHeader({ brandName, route, onNavigate }: SiteHeaderProps) {
             })}
           </nav>
 
-          {/* Zone 3: Single primary action link */}
-          <div className="hidden lg:flex items-center shrink-0">
+          {/* Zone 3: Subtle search trigger + primary Contact action */}
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              aria-label="Search site"
+              title="Search (Ctrl+K)"
+              className="w-9 h-9 rounded-md flex items-center justify-center text-[#A8B0BE] hover:text-[#8EB2DC] hover:bg-[#151A22]/80 border border-transparent hover:border-[#2E3646] transition-all duration-200 cursor-pointer shrink-0"
+            >
+              <Search className="w-4 h-4" />
+            </button>
             <a
               href="/contact"
               onClick={(e) => handleLinkClick(e, '/contact')}
@@ -86,16 +96,29 @@ export function SiteHeader({ brandName, route, onNavigate }: SiteHeaderProps) {
             </a>
           </div>
 
-          {/* Mobile & tablet menu button */}
-          <button
-            type="button"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="lg:hidden w-11 h-11 flex items-center justify-center text-[#F2F4F7] hover:text-[#8EB2DC] transition-colors shrink-0"
-          >
-            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          {/* Mobile & tablet search + menu buttons */}
+          <div className="lg:hidden flex items-center gap-0.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenSearch();
+              }}
+              aria-label="Search site"
+              className="w-10 h-10 flex items-center justify-center text-[#A8B0BE] hover:text-[#8EB2DC] transition-colors shrink-0 cursor-pointer"
+            >
+              <Search className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="w-11 h-11 flex items-center justify-center text-[#F2F4F7] hover:text-[#8EB2DC] transition-colors shrink-0"
+            >
+              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile & tablet overlay navigation panel */}
