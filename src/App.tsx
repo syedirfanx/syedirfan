@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AmbientBackground } from './components/AmbientBackground.tsx';
 import { SearchModal } from './components/SearchModal.tsx';
 import { CurtainOverlay, SiteFooter, SiteHeader } from './components/SiteChrome.tsx';
 import { DEFAULT_SITE_CONTENT } from './data/defaultContent.ts';
@@ -190,7 +191,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen synthwave-ambient text-[#F2F4F7] flex flex-col">
-      <div className="ambient-layer" aria-hidden="true" />
+      <AmbientBackground />
       <CurtainOverlay phase={curtainPhase} />
 
       <div className="relative z-10 flex flex-col flex-1">

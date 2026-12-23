@@ -68,28 +68,63 @@
     linear-gradient(180deg, #10141c 0%, #0c0f14 42%, #0E1118 100%);
 }
 
-/* Subtle breathing sheen overlay for gentle ambient depth */
+/* Subtle drifting atmospheric sheen overlays for ambient depth */
 @keyframes ambientFloat {
   0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.65;
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.72;
   }
   50% {
-    transform: translate3d(2%, 1.5%, 0) scale(1.04);
-    opacity: 0.95;
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes ambientFloatReverse {
+  0%, 100% {
+    transform: translate3d(3%, 2%, 0) scale(1.02);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-3%, -2.5%, 0) scale(1.09);
+    opacity: 0.9;
   }
 }
 
 .ambient-layer {
   position: fixed;
-  inset: -15%;
+  inset: -18%;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 46% 36% at 24% 18%, rgba(124, 156, 206, 0.065) 0%, transparent 70%),
-    radial-gradient(ellipse 42% 32% at 78% 72%, rgba(104, 158, 178, 0.045) 0%, transparent 70%);
-  animation: ambientFloat 18s ease-in-out infinite;
+    radial-gradient(ellipse 46% 36% at 22% 18%, rgba(124, 156, 206, 0.13) 0%, transparent 68%),
+    radial-gradient(ellipse 42% 32% at 78% 72%, rgba(92, 154, 184, 0.095) 0%, transparent 68%);
+  animation: ambientFloat 16s ease-in-out infinite;
   will-change: transform, opacity;
+}
+
+.ambient-layer-secondary {
+  position: fixed;
+  inset: -18%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 30% at 74% 22%, rgba(142, 178, 220, 0.09) 0%, transparent 68%),
+    radial-gradient(ellipse 44% 34% at 28% 82%, rgba(100, 140, 196, 0.08) 0%, transparent 70%);
+  animation: ambientFloatReverse 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(142, 178, 220, 0.11) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 0%, transparent 78%);
+  opacity: 0.45;
 }
 
 /* Soft dimensional surface card shading */
@@ -314,7 +349,8 @@
 @media (prefers-reduced-motion: reduce) {
   .page-reveal,
   .stagger-in,
-  .ambient-layer {
+  .ambient-layer,
+  .ambient-layer-secondary {
     animation: none;
   }
   .curtain-overlay,

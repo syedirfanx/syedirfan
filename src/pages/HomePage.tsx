@@ -19,7 +19,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
       <section className="relative border-b border-[#222833] neon-rule-bottom">
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-10 sm:py-12 md:py-14 lg:py-16 flex flex-col lg:flex-row items-start lg:items-center gap-8 sm:gap-10 lg:gap-14 xl:gap-16">
           {/* Clean Portrait Frame */}
-          <figure className="shrink-0 w-[184px] sm:w-[216px] lg:w-[252px] stagger-in stagger-1">
+          <figure className="shrink-0 w-[144px] sm:w-[172px] lg:w-[200px] stagger-in stagger-1">
             <div className="relative group">
               <div
                 aria-hidden="true"
