@@ -76,6 +76,8 @@ export interface ProjectItem {
   role: string;
   location: string;
   stack: string;
+  coAuthors?: string;
+  supervisor?: string;
   image: string;
   imageAlt: string;
   summary: string;
@@ -86,6 +88,7 @@ export interface ProjectItem {
   metrics: ProjectMetric[];
   liveUrl: string;
   repoUrl: string;
+  publicationUrl?: string;
 }
 
 export type BlogBlockType = 'paragraph' | 'heading' | 'quote' | 'code' | 'image';

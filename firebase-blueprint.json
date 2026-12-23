@@ -80,6 +80,8 @@
         "role": { "type": "string", "maxLength": 100 },
         "location": { "type": "string", "maxLength": 100 },
         "stack": { "type": "string", "maxLength": 240 },
+        "coAuthors": { "type": "string", "maxLength": 240 },
+        "supervisor": { "type": "string", "maxLength": 160 },
         "image": { "type": "string", "maxLength": 600 },
         "imageAlt": { "type": "string", "maxLength": 220 },
         "summary": { "type": "string", "maxLength": 600 },
@@ -90,6 +92,7 @@
         "metrics": { "type": "array", "description": "Bounded list (max 6) of metric objects." },
         "liveUrl": { "type": "string", "maxLength": 600 },
         "repoUrl": { "type": "string", "maxLength": 600 },
+        "publicationUrl": { "type": "string", "maxLength": 600 },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": [

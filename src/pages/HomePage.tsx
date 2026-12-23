@@ -21,7 +21,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-10 sm:py-14 md:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Hero Portrait with Dot-Grid Halo & Rounded Gradient Frame */}
           <div className="lg:col-span-4 lg:pt-1 flex flex-col items-center lg:items-start">
-            <div className="relative isolate w-full max-w-[236px] sm:max-w-[268px] lg:max-w-[304px]">
+            <div className="relative isolate w-full max-w-[184px] sm:max-w-[212px] lg:max-w-[240px]">
               {/* Softly masked dot-grid texture behind the portrait */}
               <div
                 aria-hidden="true"
@@ -64,7 +64,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
                 <span>{profile.location}</span>
               </p>
 
-              <h1 className="font-editorial text-[clamp(2.15rem,5.2vw,4.5rem)] leading-[1.04] font-semibold text-[#F4F2FF] text-balance">
+              <h1 className="font-editorial text-[clamp(1.75rem,3.8vw,3.25rem)] leading-[1.08] font-semibold text-[#F4F2FF] text-balance">
                 {profile.heroHeadline}
               </h1>
 
@@ -75,10 +75,10 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
               <div className="mt-8 sm:mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <button
                   type="button"
-                  onClick={() => onNavigate('/works')}
+                  onClick={() => onNavigate('/portfolio')}
                   className="neon-cta w-full sm:w-auto px-6 py-3 text-[15px] font-medium text-center cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  View Research &amp; Projects
+                  View Portfolio
                 </button>
                 <button
                   type="button"
@@ -97,7 +97,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => onNavigate('/experience')}
+                    onClick={() => onNavigate('/background#experience')}
                     className="w-full py-3.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8 text-left group cursor-pointer"
                   >
                     <span className="font-tabular text-sm font-medium text-[#00E5FF] sm:w-40 shrink-0">
@@ -119,14 +119,14 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
         <section className="py-12 sm:py-16 md:py-22">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-4 mb-8 sm:mb-10">
             <h2 className="font-editorial text-3xl md:text-4xl font-semibold text-[#F4F2FF]">
-              Research &amp; Projects
+              Portfolio
             </h2>
             <button
               type="button"
-              onClick={() => onNavigate('/works')}
+              onClick={() => onNavigate('/portfolio')}
               className="editorial-link text-sm font-medium text-[#B4ADD1] hover:text-[#00E5FF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              All Research &amp; Projects ({projects.length})
+              Full Portfolio ({projects.length})
             </button>
           </div>
 
@@ -135,7 +135,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
               <button
                 key={project.id}
                 type="button"
-                onClick={() => onNavigate(`/works/${project.slug}`)}
+                onClick={() => onNavigate(`/portfolio/${project.slug}`)}
                 className="w-full py-6 md:py-7 flex flex-col md:flex-row md:items-center justify-between gap-4 text-left group cursor-pointer"
               >
                 <div className="flex items-baseline gap-4 sm:gap-5 md:gap-8 min-w-0">
@@ -143,7 +143,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
                     {project.index || String(idx + 1).padStart(2, '0')}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="font-editorial text-2xl md:text-[32px] font-semibold text-[#F4F2FF] group-hover:text-[#00E5FF] transition-colors">
+                    <h3 className="font-editorial text-xl md:text-[24px] font-semibold text-[#F4F2FF] group-hover:text-[#00E5FF] transition-colors">
                       {project.title}
                     </h3>
                     <p className="mt-1.5 text-[15px] text-[#B4ADD1]">{project.subtitle}</p>

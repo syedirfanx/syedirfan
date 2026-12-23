@@ -62,7 +62,7 @@ const TABS: Array<{ id: AdminTab; label: string }> = [
   { id: 'overview', label: 'Overview' },
   { id: 'profile', label: 'Home & Background' },
   { id: 'experience', label: 'Experience' },
-  { id: 'works', label: 'Research & Projects' },
+  { id: 'works', label: 'Portfolio' },
   { id: 'blog', label: 'Blog' },
   { id: 'archive', label: 'Archive' },
   { id: 'contact', label: 'Contact & Inbox' },
@@ -835,7 +835,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
           <div className="space-y-8">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {[
-                { label: 'Research & Projects', value: draft.projects.length, tab: 'works' as AdminTab },
+                { label: 'Portfolio', value: draft.projects.length, tab: 'works' as AdminTab },
                 {
                   label: 'Published Articles',
                   value: draft.posts.filter((p) => p.status === 'published').length,
@@ -864,7 +864,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                 {[
                   { label: 'Edit Home & Background', tab: 'profile' as AdminTab },
                   { label: 'Edit Career Experience', tab: 'experience' as AdminTab },
-                  { label: 'Edit Research & Projects', tab: 'works' as AdminTab },
+                  { label: 'Edit Portfolio', tab: 'works' as AdminTab },
                   { label: 'Write & Manage Blog', tab: 'blog' as AdminTab },
                   { label: 'Edit Archive & Extracurriculars', tab: 'archive' as AdminTab },
                   { label: 'Read Contact Messages', tab: 'contact' as AdminTab },
@@ -1292,7 +1292,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
         {activeTab === 'experience' && (
           <EditorSection
             title="Experience Ledger"
-            description="Edit career roles displayed on /experience and summarized on /. Drag the grip handle or use the arrows to reorder."
+            description="Edit career roles displayed on /background and summarized on /. Drag the grip handle or use the arrows to reorder."
             action={
               <button
                 type="button"
@@ -1547,7 +1547,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
           <div className="space-y-8">
             <EditorSection
               title="Project Categories"
-              description="Add, rename, reorder, or remove the filter tabs shown on /works (e.g. Systems, Product, Open Source)."
+              description="Add, rename, reorder, or remove the filter tabs shown on /portfolio (e.g. Systems, Product, Open Source)."
             >
               <div className="flex flex-col sm:flex-row sm:items-end gap-3 pb-4 border-b border-[#1E1936]">
                 <div className="flex-1">
@@ -1670,8 +1670,8 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
             </EditorSection>
 
           <EditorSection
-            title="Research & Projects"
-            description="Edit research and projects shown on /works and their full pages at /works/:slug."
+            title="Portfolio"
+            description="Edit portfolio items shown on /portfolio and their full pages at /portfolio/:slug."
             action={
               <button
                 type="button"
@@ -1691,6 +1691,8 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                         role: 'Engineer',
                         location: '',
                         stack: '',
+                        coAuthors: '',
+                        supervisor: '',
                         image: '',
                         imageAlt: '',
                         summary: '',
@@ -1701,6 +1703,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                         metrics: [],
                         liveUrl: '',
                         repoUrl: '',
+                        publicationUrl: '',
                       },
                     ],
                   })
@@ -1849,6 +1852,29 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     />
                   </div>
 
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <FieldInput
+                      label="Co-authors (Optional)"
+                      value={proj.coAuthors || ''}
+                      placeholder="e.g. A. Rahman, M. Karim"
+                      onChange={(val) => {
+                        const next = [...draft.projects];
+                        next[idx] = { ...proj, coAuthors: val };
+                        setDraft({ ...draft, projects: next });
+                      }}
+                    />
+                    <FieldInput
+                      label="Supervisor (Optional)"
+                      value={proj.supervisor || ''}
+                      placeholder="e.g. Dr. Jane Doe"
+                      onChange={(val) => {
+                        const next = [...draft.projects];
+                        next[idx] = { ...proj, supervisor: val };
+                        setDraft({ ...draft, projects: next });
+                      }}
+                    />
+                  </div>
+
                   <FieldInput
                     label="Subtitle"
                     value={proj.subtitle}
@@ -1924,7 +1950,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <FieldInput
                       label="Live URL"
                       value={proj.liveUrl}
@@ -1940,6 +1966,16 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                       onChange={(val) => {
                         const next = [...draft.projects];
                         next[idx] = { ...proj, repoUrl: val };
+                        setDraft({ ...draft, projects: next });
+                      }}
+                    />
+                    <FieldInput
+                      label="Publication URL (Optional)"
+                      value={proj.publicationUrl || ''}
+                      placeholder="https://doi.org/..."
+                      onChange={(val) => {
+                        const next = [...draft.projects];
+                        next[idx] = { ...proj, publicationUrl: val };
                         setDraft({ ...draft, projects: next });
                       }}
                     />

@@ -1,7 +1,6 @@
 export type ParsedRoute =
   | { page: 'home' }
   | { page: 'background' }
-  | { page: 'experience' }
   | { page: 'works' }
   | { page: 'work-detail'; slug: string }
   | { page: 'blog' }
@@ -13,9 +12,12 @@ export type ParsedRoute =
 export function parseRoute(pathname: string): ParsedRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/') return { page: 'home' };
-  if (clean === '/background') return { page: 'background' };
-  if (clean === '/experience') return { page: 'experience' };
-  if (clean === '/works') return { page: 'works' };
+  if (clean === '/background' || clean === '/experience') return { page: 'background' };
+  if (clean === '/portfolio' || clean === '/works') return { page: 'works' };
+  if (clean.startsWith('/portfolio/')) {
+    const slug = decodeURIComponent(clean.slice('/portfolio/'.length));
+    return slug ? { page: 'work-detail', slug } : { page: 'works' };
+  }
   if (clean.startsWith('/works/')) {
     const slug = decodeURIComponent(clean.slice('/works/'.length));
     return slug ? { page: 'work-detail', slug } : { page: 'works' };

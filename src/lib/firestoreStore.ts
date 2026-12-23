@@ -229,6 +229,8 @@ function serializeProject(item: ProjectItem, order: number) {
     role: sanitizeText(item.role, 100),
     location: sanitizeText(item.location, 100),
     stack: sanitizeText(item.stack, 240),
+    coAuthors: sanitizeText(item.coAuthors, 240),
+    supervisor: sanitizeText(item.supervisor, 160),
     image: sanitizeUrl(item.image),
     imageAlt: sanitizeText(item.imageAlt, 220),
     summary: sanitizeText(item.summary, 600),
@@ -239,6 +241,7 @@ function serializeProject(item: ProjectItem, order: number) {
     metrics,
     liveUrl: sanitizeUrl(item.liveUrl),
     repoUrl: sanitizeUrl(item.repoUrl),
+    publicationUrl: sanitizeUrl(item.publicationUrl),
     updatedAt: serverTimestamp(),
   };
 }
@@ -516,6 +519,9 @@ export async function saveAdminContentToFirestore(
       id: sanitizeId(item.id, 'proj', idx),
       slug: sanitizeSlug(item.slug || item.title, `project-${idx + 1}`),
       title: sanitizeText(item.title, 120) || 'Untitled Project',
+      coAuthors: sanitizeText(item.coAuthors, 240),
+      supervisor: sanitizeText(item.supervisor, 160),
+      publicationUrl: sanitizeUrl(item.publicationUrl),
     })),
     posts: next.posts.slice(0, 100).map((item, idx) => ({
       ...item,

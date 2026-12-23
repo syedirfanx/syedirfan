@@ -52,7 +52,7 @@ export function WorksPage({ content, onNavigate }: WorksPageProps) {
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-8 sm:py-10 md:py-16">
-      <h1 className="sr-only">Research &amp; Projects</h1>
+      <h1 className="sr-only">Portfolio</h1>
 
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-[#262040] neon-rule-bottom pb-4 mb-8 sm:mb-10">
         {/* Interactive Filter Tabs */}
@@ -107,7 +107,7 @@ export function WorksPage({ content, onNavigate }: WorksPageProps) {
                   type="button"
                   onMouseEnter={() => setHoveredId(project.id)}
                   onFocus={() => setHoveredId(project.id)}
-                  onClick={() => onNavigate(`/works/${project.slug}`)}
+                  onClick={() => onNavigate(`/portfolio/${project.slug}`)}
                   className="w-full py-6 sm:py-7 flex items-start justify-between gap-4 sm:gap-6 text-left group cursor-pointer"
                 >
                   <div className="flex items-baseline gap-4 sm:gap-5 md:gap-7 flex-1 min-w-0">
@@ -116,7 +116,7 @@ export function WorksPage({ content, onNavigate }: WorksPageProps) {
                     </span>
                     <div className="flex-1 min-w-0">
                       <h2
-                        className={`font-editorial text-2xl sm:text-3xl font-semibold transition-colors ${
+                        className={`font-editorial text-xl sm:text-2xl font-semibold transition-colors ${
                           isHighlighted
                             ? 'text-[#00E5FF]'
                             : 'text-[#F4F2FF] group-hover:text-[#00E5FF]'
@@ -193,10 +193,10 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
         </h1>
         <button
           type="button"
-          onClick={() => onNavigate('/works')}
+          onClick={() => onNavigate('/portfolio')}
           className="editorial-link text-[15px] font-medium text-[#F4F2FF] hover:text-[#00E5FF] cursor-pointer"
         >
-          Return to Research &amp; Projects
+          Return to Portfolio
         </button>
       </div>
     );
@@ -209,11 +209,11 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
     <article className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-8 sm:py-12 md:py-20">
       <button
         type="button"
-        onClick={() => onNavigate('/works')}
+        onClick={() => onNavigate('/portfolio')}
         className="inline-flex items-center gap-2 text-sm font-medium text-[#B4ADD1] hover:text-[#00E5FF] transition-colors mb-8 sm:mb-12 cursor-pointer"
       >
         <ArrowLeft className="w-4 h-4" />
-        <span>All Research &amp; Projects</span>
+        <span>Back to Portfolio</span>
       </button>
 
       <header className="max-w-4xl">
@@ -224,28 +224,46 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
           <span className="mx-2 text-[#4D4378]" aria-hidden="true">·</span>
           <span className="text-[#B4ADD1]">{project.year}</span>
         </p>
-        <h1 className="font-editorial text-[clamp(2rem,5vw,4.5rem)] leading-[1.04] font-semibold text-[#F4F2FF] text-balance">
+        <h1 className="font-editorial text-[clamp(1.75rem,3.8vw,3.1rem)] leading-[1.12] font-semibold text-[#F4F2FF] text-balance">
           {project.title}
         </h1>
-        <p className="mt-5 font-editorial text-xl sm:text-2xl md:text-3xl text-[#B4ADD1] font-medium max-w-[44ch]">
+        <p className="mt-4 font-editorial text-lg sm:text-xl md:text-2xl text-[#B4ADD1] font-medium max-w-[44ch]">
           {project.subtitle}
         </p>
       </header>
 
       {/* Monograph Metadata Row */}
-      <div className="mt-8 sm:mt-10 py-6 border-y border-[#262040] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6 text-[15px]">
-        <div>
-          <p className="text-sm font-medium text-[#B4ADD1] mb-1">Role</p>
-          <p className="text-[#F4F2FF] font-medium">{project.role}</p>
+      <div className="mt-8 sm:mt-10 border-y border-[#262040] text-[15px]">
+        <div className="py-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6">
+          <div>
+            <p className="text-sm font-medium text-[#B4ADD1] mb-1">Role</p>
+            <p className="text-[#F4F2FF] font-medium">{project.role}</p>
+          </div>
+          <div>
+            <p className="text-sm font-medium text-[#B4ADD1] mb-1">Location</p>
+            <p className="text-[#F4F2FF] font-medium">{project.location}</p>
+          </div>
+          <div className="sm:col-span-2">
+            <p className="text-sm font-medium text-[#B4ADD1] mb-1">Stack</p>
+            <p className="text-[#00E5FF] font-medium">{project.stack}</p>
+          </div>
         </div>
-        <div>
-          <p className="text-sm font-medium text-[#B4ADD1] mb-1">Location</p>
-          <p className="text-[#F4F2FF] font-medium">{project.location}</p>
-        </div>
-        <div className="sm:col-span-2">
-          <p className="text-sm font-medium text-[#B4ADD1] mb-1">Stack</p>
-          <p className="text-[#00E5FF] font-medium">{project.stack}</p>
-        </div>
+        {(project.coAuthors?.trim() || project.supervisor?.trim()) && (
+          <div className="py-5 border-t border-[#1D1833] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6">
+            {project.coAuthors?.trim() && (
+              <div className="sm:col-span-2">
+                <p className="text-sm font-medium text-[#B4ADD1] mb-1">Co-authors</p>
+                <p className="text-[#F4F2FF] font-medium">{project.coAuthors.trim()}</p>
+              </div>
+            )}
+            {project.supervisor?.trim() && (
+              <div className="sm:col-span-2">
+                <p className="text-sm font-medium text-[#B4ADD1] mb-1">Supervisor</p>
+                <p className="text-[#F4F2FF] font-medium">{project.supervisor.trim()}</p>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Hero Visual Plate */}
@@ -292,8 +310,21 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
           <p className="text-base md:text-[17px] leading-[1.8] text-[#F4F2FF]">{project.outcome}</p>
         </section>
 
-        {(isSafeHref(project.liveUrl) || isSafeHref(project.repoUrl)) && (
+        {(isSafeHref(project.liveUrl) ||
+          isSafeHref(project.repoUrl) ||
+          isSafeHref(project.publicationUrl)) && (
           <div className="pt-6 border-t border-[#262040] flex flex-wrap items-center gap-8 text-[15px] font-medium">
+            {isSafeHref(project.publicationUrl) && (
+              <a
+                href={project.publicationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-[#00E5FF] hover:text-[#F4F2FF] transition-colors"
+              >
+                <span>Publication</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
             {isSafeHref(project.liveUrl) && (
               <a
                 href={project.liveUrl}
@@ -328,7 +359,7 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
         >
           <button
             type="button"
-            onClick={() => onNavigate(`/works/${prevProject.slug}`)}
+            onClick={() => onNavigate(`/portfolio/${prevProject.slug}`)}
             className="text-left group cursor-pointer"
           >
             <span className="inline-flex items-center gap-2 text-sm font-medium text-[#B4ADD1]">
@@ -342,7 +373,7 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
 
           <button
             type="button"
-            onClick={() => onNavigate(`/works/${nextProject.slug}`)}
+            onClick={() => onNavigate(`/portfolio/${nextProject.slug}`)}
             className="sm:text-right group cursor-pointer"
           >
             <span className="inline-flex items-center gap-2 text-sm font-medium text-[#B4ADD1]">

@@ -7,7 +7,6 @@ import { ArchivePage } from './pages/ArchivePage.tsx';
 import { BackgroundPage } from './pages/BackgroundPage.tsx';
 import { BlogDetailPage, BlogPage } from './pages/BlogPage.tsx';
 import { ContactPage } from './pages/ContactPage.tsx';
-import { ExperiencePage } from './pages/ExperiencePage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { WorkDetailPage, WorksPage } from './pages/WorksPage.tsx';
 import { AdminPage } from './pages/admin/AdminPage.tsx';
@@ -165,9 +164,6 @@ export default function App() {
           {route.page === 'background' && (
             <BackgroundPage content={content} onNavigate={navigate} />
           )}
-          {route.page === 'experience' && (
-            <ExperiencePage content={content} onNavigate={navigate} />
-          )}
           {route.page === 'works' && <WorksPage content={content} onNavigate={navigate} />}
           {route.page === 'work-detail' && (
             <WorkDetailPage content={content} slug={route.slug} onNavigate={navigate} />
@@ -184,7 +180,6 @@ export default function App() {
       <SiteFooter
         brandName={content.profile.name}
         location={content.profile.location}
-        onNavigate={navigate}
       />
     </div>
   );

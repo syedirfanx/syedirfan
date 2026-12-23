@@ -10,8 +10,7 @@ interface SiteHeaderProps {
 
 const NAV_ITEMS = [
   { label: 'Background', path: '/background', match: ['background'] },
-  { label: 'Experience', path: '/experience', match: ['experience'] },
-  { label: 'Research & Projects', path: '/works', match: ['works', 'work-detail'] },
+  { label: 'Portfolio', path: '/portfolio', match: ['works', 'work-detail'] },
   { label: 'Blog', path: '/blog', match: ['blog', 'blog-detail'] },
   { label: 'Archive', path: '/archive', match: ['archive'] },
 ] as const;
@@ -52,7 +51,7 @@ export function SiteHeader({ brandName, route, onNavigate }: SiteHeaderProps) {
             {brandName}
           </a>
 
-          {/* Zone 2: Five concise single-line text links (desktop lg+ to prevent tablet crowding) */}
+          {/* Zone 2: Four concise single-line text links (desktop lg+ to prevent tablet crowding) */}
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-5 xl:gap-8">
             {NAV_ITEMS.map((item) => {
               const active = (item.match as readonly string[]).includes(route.page);
@@ -146,48 +145,19 @@ export function SiteHeader({ brandName, route, onNavigate }: SiteHeaderProps) {
 interface SiteFooterProps {
   brandName: string;
   location: string;
-  onNavigate: (path: string) => void;
 }
 
-export function SiteFooter({ brandName, location, onNavigate }: SiteFooterProps) {
+export function SiteFooter({ brandName, location }: SiteFooterProps) {
   const year = new Date().getFullYear();
-  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    onNavigate(path);
-  };
 
   return (
     <footer className="border-t border-[#262040] neon-rule-top bg-[#07060F]">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-10 sm:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-sm font-medium text-[#B4ADD1]">
-          <span className="font-editorial text-base synthwave-gradient-text font-semibold">{brandName}</span>
-          <span className="hidden sm:inline text-[#4D4378]" aria-hidden="true">·</span>
-          <span className="font-tabular">© {year}</span>
-          <span className="hidden sm:inline text-[#4D4378]" aria-hidden="true">·</span>
-          <span>{location}</span>
-        </div>
-
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-[#B4ADD1]">
-          <a href="/background" onClick={(e) => handleLink(e, '/background')} className="hover:text-[#00E5FF] transition-colors whitespace-nowrap">
-            Background
-          </a>
-          <a href="/experience" onClick={(e) => handleLink(e, '/experience')} className="hover:text-[#00E5FF] transition-colors whitespace-nowrap">
-            Experience
-          </a>
-          <a href="/works" onClick={(e) => handleLink(e, '/works')} className="hover:text-[#00E5FF] transition-colors whitespace-nowrap">
-            Research &amp; Projects
-          </a>
-          <a href="/blog" onClick={(e) => handleLink(e, '/blog')} className="hover:text-[#00E5FF] transition-colors whitespace-nowrap">
-            Blog
-          </a>
-          <a href="/archive" onClick={(e) => handleLink(e, '/archive')} className="hover:text-[#00E5FF] transition-colors whitespace-nowrap">
-            Archive
-          </a>
-          <a href="/contact" onClick={(e) => handleLink(e, '/contact')} className="hover:text-[#FF2E88] transition-colors whitespace-nowrap">
-            Contact
-          </a>
-        </nav>
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-10 sm:py-12 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-sm font-medium text-[#B4ADD1]">
+        <span className="font-editorial text-base synthwave-gradient-text font-semibold">{brandName}</span>
+        <span className="hidden sm:inline text-[#4D4378]" aria-hidden="true">·</span>
+        <span className="font-tabular">© {year}</span>
+        <span className="hidden sm:inline text-[#4D4378]" aria-hidden="true">·</span>
+        <span>{location}</span>
       </div>
     </footer>
   );
