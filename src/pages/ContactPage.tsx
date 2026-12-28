@@ -72,7 +72,9 @@ export function ContactPage({ content }: ContactPageProps) {
         {/* Left Details Column */}
         <div className="lg:col-span-5 flex flex-col justify-between gap-12">
           <div>
-            <p className="text-[13px] font-medium text-[#A8B0BE] mb-2.5">Direct Email</p>
+            <p className="text-[13px] font-medium text-[#A8B0BE] mb-2.5">
+              <span>Direct Email</span>
+            </p>
             <h1 className="font-editorial text-[clamp(1.15rem,1.8vw,1.45rem)] leading-[1.3] font-semibold break-words">
               <a
                 href={`mailto:${contact.email}`}

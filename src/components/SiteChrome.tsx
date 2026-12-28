@@ -1,6 +1,7 @@
 import { Menu, Search, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { ParsedRoute } from '../lib/router.ts';
+import { BrandMark } from './BrandMark.tsx';
 
 interface SiteHeaderProps {
   brandName: string;
@@ -41,7 +42,7 @@ export function SiteHeader({ brandName, route, onNavigate, onOpenSearch }: SiteH
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#0E1118]/82 backdrop-blur-xl border-b border-[#222833]/85 shadow-[0_6px_28px_rgba(4,6,12,0.28)]">
+      <header className="sticky top-0 z-40 bg-[#090C11]/76 backdrop-blur-2xl border-b border-[#262E3C]/65 neon-rule-bottom shadow-[0_12px_40px_rgba(0,0,0,0.46)]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 h-16 md:h-20 flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Single text element wordmark */}
           <a
@@ -86,10 +87,10 @@ export function SiteHeader({ brandName, route, onNavigate, onOpenSearch }: SiteH
             <a
               href="/contact"
               onClick={(e) => handleLinkClick(e, '/contact')}
-              className={`rounded-md px-4 py-2 text-sm font-medium tracking-[0.01em] border transition-all duration-200 whitespace-nowrap shrink-0 ${
+              className={`rounded-md px-4 py-2 text-sm font-medium tracking-[0.015em] border transition-all duration-200 whitespace-nowrap shrink-0 ${
                 route.page === 'contact'
-                  ? 'border-[#8EB2DC] bg-[#8EB2DC] text-[#0C0F14]'
-                  : 'border-[#2E3646] bg-[#151A22]/70 text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC]'
+                  ? 'border-[#8EB2DC] bg-[#8EB2DC] text-[#0C0F14] shadow-[0_6px_20px_rgba(142,178,220,0.2)]'
+                  : 'border-[#2E3646]/90 bg-[#151A22]/75 text-[#F2F4F7] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-[#8EB2DC]/80 hover:text-[#8EB2DC]'
               }`}
             >
               Contact
@@ -174,13 +175,19 @@ export function SiteFooter({ brandName, location }: SiteFooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#222833]/85 bg-[#0D1016]/80 backdrop-blur-sm">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-10 sm:py-12 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-[13px] font-normal text-[#A8B0BE]">
-        <span className="font-editorial text-sm text-[#F2F4F7] font-semibold">{brandName}</span>
-        <span className="hidden sm:inline text-[#4B5466]" aria-hidden="true">·</span>
-        <span className="font-tabular">© {year}</span>
-        <span className="hidden sm:inline text-[#4B5466]" aria-hidden="true">·</span>
-        <span>{location}</span>
+    <footer className="border-t border-[#222833]/70 neon-rule-top bg-[#0B0E14]/82 backdrop-blur-md">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-12 sm:py-14 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-6 text-[13px] font-normal text-[#A8B0BE]">
+        <span className="inline-flex items-center gap-2.5">
+          <BrandMark className="w-7 h-7 shrink-0" decorative />
+          <span className="font-brand text-sm text-[#F2F4F7] font-semibold tracking-[0.02em]">
+            {brandName}
+          </span>
+        </span>
+        <span className="inline-flex items-center gap-3">
+          <span className="font-tabular">© {year}</span>
+          <span className="text-[#4B5466]" aria-hidden="true">·</span>
+          <span>{location}</span>
+        </span>
       </div>
     </footer>
   );
@@ -188,8 +195,13 @@ export function SiteFooter({ brandName, location }: SiteFooterProps) {
 
 export function CurtainOverlay({ phase }: { phase: 'idle' | 'covering' | 'revealing' }) {
   return (
-    <div className="curtain-overlay" data-phase={phase} aria-hidden="true">
+    <div
+      className="curtain-overlay flex items-center justify-center"
+      data-phase={phase}
+      aria-hidden="true"
+    >
       <div className="curtain-hairline" />
+      <BrandMark className="w-14 h-14 opacity-85" decorative />
     </div>
   );
 }

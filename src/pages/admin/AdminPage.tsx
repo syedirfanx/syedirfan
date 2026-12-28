@@ -2651,14 +2651,11 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                       hint={(() => {
                         const raw = (proj.linkedinPostUrl || '').trim();
                         if (!raw) {
-                          return 'Paste a LinkedIn post URL or its embed snippet to display on the project page.';
+                          return 'Paste a LinkedIn post URL or embed snippet to show a LinkedIn post card on the project page.';
                         }
                         const parsed = parseLinkedInPost(raw);
-                        if (parsed?.embedUrl) {
-                          return 'LinkedIn post recognized — will embed directly and link to LinkedIn.';
-                        }
                         if (parsed) {
-                          return 'Valid LinkedIn link — will display as a link on the project page.';
+                          return 'Valid LinkedIn post — displays as a styled card opening directly on LinkedIn.';
                         }
                         return 'Enter a valid LinkedIn post URL or paste the LinkedIn embed <iframe> code.';
                       })()}

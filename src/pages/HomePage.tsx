@@ -17,7 +17,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
     <div>
       {/* Balanced Split Hero */}
       <section className="relative border-b border-[#222833] neon-rule-bottom">
-        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-10 sm:py-12 md:py-14 lg:py-16 flex flex-col lg:flex-row items-start lg:items-center gap-8 sm:gap-10 lg:gap-14 xl:gap-16">
+        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-12 sm:py-14 md:py-16 lg:py-20 flex flex-col lg:flex-row items-center lg:justify-center gap-8 sm:gap-10 lg:gap-14 xl:gap-16 text-center lg:text-left">
           {/* Clean Portrait Frame */}
           <figure className="shrink-0 w-[144px] sm:w-[172px] lg:w-[200px] stagger-in stagger-1">
             <div className="relative group">
@@ -25,41 +25,47 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-4 -z-10 rounded-2xl blur-2xl opacity-45 bg-[radial-gradient(ellipse_at_top_left,rgba(124,156,206,0.22),transparent_65%),radial-gradient(ellipse_at_bottom_right,rgba(104,158,178,0.16),transparent_65%)]"
               />
-              <MediaPlate
-                src={profile.heroImage}
-                alt={profile.heroImageAlt}
-                fallbackTitle={profile.name}
-                className="w-full aspect-[3/4] rounded-xl border-[#2C3442]/80 shadow-[0_22px_50px_rgba(2,4,8,0.58)]"
-                imgClassName="object-top group-hover:scale-[1.02]"
-                priority
-              />
-              {profile.heroCaption && (
-                <figcaption className="pointer-events-none absolute inset-[1px] rounded-[11px] overflow-hidden flex items-end bg-gradient-to-t from-[#080B10]/88 via-[#080B10]/32 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
-                  <span className="w-full px-3.5 pb-3 pt-10 text-[11.5px] leading-[1.35] tracking-[0.02em] font-medium text-[#E8ECF2]/92 font-tabular translate-y-1.5 group-hover:translate-y-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
-                    {profile.heroCaption}
-                  </span>
-                </figcaption>
-              )}
+              <div className="rounded-2xl p-1.5 bg-gradient-to-b from-[#2A3343]/65 via-[#181E28]/55 to-[#10141C]/80 border border-[#2B3444]/75 shadow-[0_28px_70px_rgba(2,4,10,0.72),inset_0_1px_0_rgba(255,255,255,0.09)]">
+                <div className="relative rounded-[11px] overflow-hidden">
+                  <MediaPlate
+                    src={profile.heroImage}
+                    alt={profile.heroImageAlt}
+                    fallbackTitle={profile.name}
+                    className="w-full aspect-[3/4] rounded-[11px] border-0 shadow-none"
+                    imgClassName="object-top group-hover:scale-[1.03]"
+                    priority
+                  />
+                  {profile.heroCaption && (
+                    <figcaption className="pointer-events-none absolute inset-0 overflow-hidden flex items-end bg-gradient-to-t from-[#06090E]/90 via-[#06090E]/32 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                      <span className="w-full px-3.5 pb-3 pt-10 text-[11.5px] leading-[1.35] tracking-[0.02em] font-medium text-[#E8ECF2]/95 font-tabular translate-y-1.5 group-hover:translate-y-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                        {profile.heroCaption}
+                      </span>
+                    </figcaption>
+                  )}
+                </div>
+              </div>
             </div>
           </figure>
 
           {/* Editorial Copy */}
-          <div className="flex-1 min-w-0 max-w-[64ch]">
+          <div className="lg:flex-initial min-w-0 max-w-[62ch]">
             <p className="text-[13px] font-medium tracking-[0.02em] text-[#A8B0BE] mb-4 stagger-in stagger-1">
-              <span className="text-[#8EB2DC]">{profile.role}</span>
-              <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
-              <span>{profile.location}</span>
+              <span>
+                <span className="text-[#8EB2DC]">{profile.role}</span>
+                <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
+                <span>{profile.location}</span>
+              </span>
             </p>
 
-            <h1 className="font-editorial text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.13] tracking-[-0.028em] font-semibold text-[#F2F4F7] text-balance stagger-in stagger-2">
+            <h1 className="font-editorial text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.12] tracking-[-0.032em] font-semibold text-display-sheen text-balance stagger-in stagger-2">
               {profile.heroHeadline}
             </h1>
 
-            <p className="mt-5 text-[15px] leading-[1.72] text-[#A8B0BE] max-w-[54ch] stagger-in stagger-3">
+            <p className="mt-5 text-[15px] leading-[1.72] text-[#A8B0BE] max-w-[54ch] mx-auto lg:mx-0 stagger-in stagger-3">
               {profile.heroSubheadline}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 stagger-in stagger-4">
+            <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-4 stagger-in stagger-4">
               <button
                 type="button"
                 onClick={() => onNavigate('/portfolio')}
@@ -82,9 +88,9 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
 
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10">
         {/* Numbered Portfolio Index Preview */}
-        <section className="py-12 sm:py-16 md:py-22">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-4 mb-7 sm:mb-9">
-            <h2 className="font-editorial text-2xl md:text-[28px] font-semibold text-[#F2F4F7]">
+        <section className="py-14 sm:py-18 md:py-24">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-4 mb-8 sm:mb-10">
+            <h2 className="font-editorial text-2xl md:text-[28px] tracking-[-0.025em] font-semibold text-[#F2F4F7]">
               Portfolio
             </h2>
             <button
@@ -124,9 +130,9 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
 
         {/* Recent Writing Preview */}
         {recentPosts.length > 0 && (
-          <section className="py-12 sm:py-16 md:py-20 border-t border-[#222833]">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-4 mb-7 sm:mb-9">
-              <h2 className="font-editorial text-2xl md:text-[28px] font-semibold text-[#F2F4F7]">
+          <section className="py-14 sm:py-18 md:py-24 border-t border-[#222833]/80 neon-rule-top">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-4 mb-8 sm:mb-10">
+              <h2 className="font-editorial text-2xl md:text-[28px] tracking-[-0.025em] font-semibold text-[#F2F4F7]">
                 Recent Notes
               </h2>
               <button
@@ -142,7 +148,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
               {recentPosts.map((post) => (
                 <article
                   key={post.id}
-                  className="luxury-surface rounded-xl p-5 sm:p-6 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#8EB2DC]/40"
+                  className="luxury-surface rounded-xl p-5 sm:p-6 flex flex-col hover:-translate-y-0.5 hover:border-[#8EB2DC]/45 hover:shadow-[0_28px_65px_rgba(2,4,10,0.72),inset_0_1px_0_rgba(255,255,255,0.09)]"
                 >
                   <p className="text-[13px] font-normal text-[#A8B0BE] font-tabular mb-2.5">
                     <span>{formatReadableDate(post.date)}</span>

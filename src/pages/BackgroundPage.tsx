@@ -63,11 +63,15 @@ export function BackgroundPage({ content, onNavigate }: BackgroundPageProps) {
             />
           </div>
           <div className="mt-5 pt-4 border-t border-[#222833]">
-            <p className="font-editorial text-lg font-semibold text-[#F2F4F7]">{profile.name}</p>
-            <p className="mt-1 text-[13px] font-medium text-[#A8B0BE]">
-              <span className="text-[#8EB2DC]">{profile.role}</span>
-              <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
-              <span>{profile.location}</span>
+            <p className="font-brand text-lg font-semibold tracking-[0.015em] text-[#F2F4F7]">
+              {profile.name}
+            </p>
+            <p className="mt-1.5 text-[13px] font-medium text-[#A8B0BE]">
+              <span>
+                <span className="text-[#8EB2DC]">{profile.role}</span>
+                <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
+                <span>{profile.location}</span>
+              </span>
             </p>
             {profile.availability && (
               <p className="mt-2.5 text-[13px] leading-[1.6] text-[#A8B0BE]">

@@ -204,7 +204,7 @@ export function WorksPage({ content, onNavigate }: WorksPageProps) {
                   src={previewProject.image}
                   alt={previewProject.imageAlt}
                   fallbackTitle={previewProject.title}
-                  className="aspect-[16/10] rounded-xl shadow-[0_20px_50px_rgba(4,6,12,0.48)]"
+                  className="aspect-[16/10] rounded-xl border-[#262E3C] shadow-[0_20px_50px_rgba(4,6,12,0.48)]"
                 />
                 <div className="mt-4 flex items-baseline justify-between gap-4">
                   <p className="text-sm font-semibold text-[#F2F4F7]">{previewProject.title}</p>
@@ -307,14 +307,16 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
 
       <header className="max-w-4xl">
         <p className="text-[13px] font-medium text-[#8EB2DC] font-tabular mb-3.5">
-          <span className="text-[#8EB2DC]">{project.category}</span>
-          <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
-          <span className="text-[#A8B0BE]">{project.year}</span>
+          <span>
+            <span className="text-[#8EB2DC]">{project.category}</span>
+            <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
+            <span className="text-[#A8B0BE]">{project.year}</span>
+          </span>
         </p>
         <h1 className="font-editorial text-[clamp(1.6rem,3vw,2.45rem)] leading-[1.15] font-semibold text-[#F2F4F7] text-balance">
           {project.title}
         </h1>
-        <p className="mt-3.5 font-editorial text-base sm:text-lg md:text-xl text-[#A8B0BE] font-medium max-w-[44ch]">
+        <p className="mt-3.5 font-editorial text-base sm:text-lg md:text-xl text-[#A8B0BE] font-medium max-w-[68ch]">
           {project.subtitle}
         </p>
       </header>
@@ -359,7 +361,7 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
           src={project.image}
           alt={project.imageAlt}
           fallbackTitle={project.title}
-          className="aspect-[16/9] shadow-[0_24px_60px_rgba(0,0,0,0.5)]"
+          className="aspect-[16/9] rounded-xl border-[#262E3C] shadow-[0_24px_60px_rgba(0,0,0,0.5)]"
           priority
         />
       </div>
@@ -379,7 +381,7 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
       )}
 
       {/* Narrative Monograph Sections */}
-      <div className="mt-12 max-w-[68ch] space-y-10">
+      <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-10 sm:gap-y-12">
         <section>
           <h2 className="font-editorial text-xl md:text-[22px] font-semibold text-[#F2F4F7] mb-3">Problem</h2>
           <FormattedText text={project.problem} className="text-[15px] leading-[1.75] text-[#A8B0BE]" />
@@ -411,7 +413,7 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
           </div>
           <div
             className={`grid grid-cols-1 gap-6 sm:gap-8 ${
-              findings.length > 1 ? 'md:grid-cols-2' : 'max-w-4xl'
+              findings.length > 1 ? 'md:grid-cols-2' : 'max-w-4xl mx-auto'
             }`}
           >
             {findings.map((finding, fIdx) => (
@@ -458,9 +460,8 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
       {/* Project Links */}
       {(isSafeHref(project.liveUrl) ||
         isSafeHref(project.repoUrl) ||
-        isSafeHref(project.publicationUrl) ||
-        Boolean(linkedInHref)) && (
-        <div className="mt-12 max-w-[68ch] pt-6 border-t border-[#222833] flex flex-wrap items-center gap-x-8 gap-y-4 text-[15px] font-medium">
+        isSafeHref(project.publicationUrl)) && (
+        <div className="mt-12 pt-6 border-t border-[#222833] flex flex-wrap items-center gap-x-8 gap-y-4 text-[15px] font-medium">
           {isSafeHref(project.publicationUrl) && (
             <a
               href={project.publicationUrl}
@@ -494,46 +495,42 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
               <ArrowUpRight className="w-4 h-4" />
             </a>
           )}
-          {linkedInHref && (
-            <a
-              href={linkedInHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-[#8EB2DC] hover:text-[#F2F4F7] transition-colors"
-            >
-              <span>LinkedIn Post</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          )}
         </div>
       )}
 
-      {/* Embedded LinkedIn Post */}
-      {linkedInPost?.embedUrl && (
-        <section className="mt-12 pt-10 border-t border-[#222833] max-w-[600px]">
-          <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
-            <h2 className="font-editorial text-xl md:text-[22px] font-semibold text-[#F2F4F7]">
-              LinkedIn Post
-            </h2>
-            <a
-              href={linkedInPost.canonicalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="editorial-link inline-flex items-center gap-1.5 text-[13px] font-medium text-[#A8B0BE] hover:text-[#8EB2DC] transition-colors"
-            >
-              <span>Open on LinkedIn</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-          <div className="rounded-xl overflow-hidden border border-[#222833] bg-[#F3F2EF] shadow-[0_18px_45px_rgba(0,0,0,0.42)]">
-            <iframe
-              src={linkedInPost.embedUrl}
-              title={`LinkedIn post for ${project.title}`}
-              loading="lazy"
-              allowFullScreen
-              className="w-full h-[540px] border-0 block"
-            />
-          </div>
+      {/* LinkedIn Post Card (avoids browser/Edge iframe blocking) */}
+      {linkedInHref && (
+        <section className="mt-12 pt-10 border-t border-[#222833]">
+          <a
+            href={linkedInHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="luxury-surface rounded-xl p-5 sm:p-6 flex items-center justify-between gap-5 group transition-all duration-300 hover:-translate-y-0.5 hover:border-[#8EB2DC]/50"
+          >
+            <div className="flex items-start gap-4 min-w-0">
+              <span
+                aria-hidden="true"
+                className="shrink-0 w-10 h-10 rounded-lg border border-[#8EB2DC]/35 bg-[#8EB2DC]/10 flex items-center justify-center text-[#8EB2DC] font-semibold text-sm tracking-tight"
+              >
+                in
+              </span>
+              <div className="min-w-0">
+                <p className="text-[12.5px] font-medium text-[#8EB2DC] tracking-[0.02em]">
+                  LinkedIn Post
+                </p>
+                <p className="mt-1 font-editorial text-lg font-semibold text-[#F2F4F7] group-hover:text-[#8EB2DC] transition-colors truncate">
+                  {project.title}
+                </p>
+                <p className="mt-1 text-sm text-[#A8B0BE]">
+                  View the write-up and discussion for this project on LinkedIn.
+                </p>
+              </div>
+            </div>
+            <span className="shrink-0 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#A8B0BE] group-hover:text-[#8EB2DC] transition-colors whitespace-nowrap">
+              <span className="hidden sm:inline">Open</span>
+              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </span>
+          </a>
         </section>
       )}
 

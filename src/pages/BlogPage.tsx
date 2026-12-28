@@ -297,41 +297,42 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
 
   return (
     <article className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-8 sm:py-12 md:py-20">
-      <button
-        type="button"
-        onClick={() => onNavigate('/blog')}
-        className="inline-flex items-center gap-2 text-sm font-medium text-[#A8B0BE] hover:text-[#8EB2DC] transition-colors mb-8 sm:mb-12 cursor-pointer"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        <span>All Articles</span>
-      </button>
+      <div className="max-w-[72ch] mx-auto">
+        <button
+          type="button"
+          onClick={() => onNavigate('/blog')}
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#A8B0BE] hover:text-[#8EB2DC] transition-colors mb-8 sm:mb-12 cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>All Articles</span>
+        </button>
 
-      <header className="max-w-[70ch]">
-        <p className="text-[13px] font-medium text-[#A8B0BE] font-tabular mb-4">
-          <span className="text-[#8EB2DC]">{post.category}</span>
-          <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
-          <span>{formatReadableDate(post.date)}</span>
-          <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
-          <span className="text-[#8EB2DC]">{post.readTime}</span>
-        </p>
+        <header>
+          <p className="text-[13px] font-medium text-[#A8B0BE] font-tabular mb-4">
+            <span className="text-[#8EB2DC]">{post.category}</span>
+            <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
+            <span>{formatReadableDate(post.date)}</span>
+            <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
+            <span className="text-[#8EB2DC]">{post.readTime}</span>
+          </p>
 
-        <h1 className="font-editorial text-[clamp(1.7rem,3.2vw,2.65rem)] leading-[1.14] font-semibold text-[#F2F4F7] text-balance">
-          {post.title}
-        </h1>
+          <h1 className="font-editorial text-[clamp(1.7rem,3.2vw,2.65rem)] leading-[1.14] font-semibold text-[#F2F4F7] text-balance">
+            {post.title}
+          </h1>
 
-        <p className="mt-4 sm:mt-5 text-[15px] sm:text-base leading-[1.68] text-[#A8B0BE]">{post.excerpt}</p>
-      </header>
+          <p className="mt-4 sm:mt-5 text-[15px] sm:text-base leading-[1.68] text-[#A8B0BE]">{post.excerpt}</p>
+        </header>
 
-      <div className="my-12 border-t border-[#222833] neon-rule-top" />
+        <div className="my-12 border-t border-[#222833] neon-rule-top" />
 
-      <div className="max-w-[68ch] space-y-6">
-        {post.blocks.map((block) => (
-          <ArticleBlockRenderer key={block.id} block={block} />
-        ))}
-      </div>
+        <div className="space-y-6">
+          {post.blocks.map((block) => (
+            <ArticleBlockRenderer key={block.id} block={block} />
+          ))}
+        </div>
 
-      {/* Share Options */}
-      <div className="max-w-[68ch] mt-16 pt-8 border-t border-[#222833] flex flex-wrap items-center justify-between gap-4">
+        {/* Share Options */}
+        <div className="mt-16 pt-8 border-t border-[#222833] flex flex-wrap items-center justify-between gap-4">
         <span className="inline-flex items-center gap-2 text-sm font-medium text-[#A8B0BE]">
           <Share2 className="w-4 h-4 text-[#8EB2DC]" />
           Share this article
@@ -385,7 +386,7 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
       </div>
 
       {/* Comments Section */}
-      <section aria-labelledby="comments-heading" className="max-w-[68ch] mt-16 pt-12 border-t border-[#222833]">
+      <section aria-labelledby="comments-heading" className="mt-16 pt-12 border-t border-[#222833]">
         <div className="flex items-baseline justify-between gap-4 mb-7">
           <h2 id="comments-heading" className="font-editorial text-2xl font-semibold text-[#F2F4F7] inline-flex items-center gap-2.5">
             <MessageSquare className="w-5 h-5 text-[#8EB2DC]" />
@@ -477,6 +478,7 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
           </div>
         )}
       </section>
+      </div>
 
       {(prevPost || nextPost) && (
         <nav

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { isSafeHref } from '../lib/router.ts';
+import { BrandMark } from './BrandMark.tsx';
 
 interface MediaPlateProps {
   src: string;
@@ -27,26 +28,32 @@ export function MediaPlate({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#13171E] border border-[#222833] shadow-[0_14px_34px_rgba(5,7,12,0.34)] transition-all duration-300 hover:border-[#8EB2DC]/50 ${className}`}
+      className={`relative overflow-hidden bg-[#0E1219] border border-[#2A3242]/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_18px_46px_rgba(2,4,10,0.52)] transition-all duration-300 hover:border-[#8EB2DC]/55 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.09),0_26px_60px_rgba(2,4,10,0.66)] group/plate ${className}`}
     >
       {validSrc && !failed ? (
-        <img
-          src={src}
-          alt={alt}
-          referrerPolicy="no-referrer"
-          loading={priority ? 'eager' : 'lazy'}
-          onError={() => setFailed(true)}
-          className={`w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${imgClassName}`}
-        />
+        <>
+          <img
+            src={src}
+            alt={alt}
+            referrerPolicy="no-referrer"
+            loading={priority ? 'eager' : 'lazy'}
+            onError={() => setFailed(true)}
+            className={`w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${imgClassName}`}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,rgba(255,255,255,0.08)_0%,transparent_28%,transparent_100%)] opacity-55 group-hover/plate:opacity-85 transition-opacity duration-500"
+          />
+        </>
       ) : (
         <div
           className="w-full h-full flex flex-col items-center justify-center p-8 text-center"
           style={{
             background:
-              'radial-gradient(circle at 25% 20%, rgba(124,152,200,0.12), transparent 55%), radial-gradient(circle at 80% 85%, rgba(142,178,220,0.09), transparent 55%), linear-gradient(160deg, #161B23 0%, #0E1118 100%)',
+              'radial-gradient(circle at 25% 20%, rgba(124,152,200,0.12), transparent 55%), radial-gradient(circle at 80% 85%, rgba(142,178,220,0.09), transparent 55%), linear-gradient(160deg, #151A22 0%, #0C0F14 100%)',
           }}
         >
-          <div className="w-10 h-px bg-[#8EB2DC]/70 mb-4" />
+          <BrandMark className="w-12 h-12 mb-4 opacity-80" decorative />
           <p className="font-editorial text-xl text-[#F2F4F7]/90 tracking-tight max-w-xs text-balance">
             {fallbackTitle}
           </p>

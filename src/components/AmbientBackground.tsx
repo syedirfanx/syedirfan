@@ -190,6 +190,7 @@ export function AmbientBackground() {
         aria-hidden="true"
         className="fixed inset-0 z-0 pointer-events-none opacity-85"
       />
+      <div className="premium-noise" aria-hidden="true" />
     </>
   );
 }
