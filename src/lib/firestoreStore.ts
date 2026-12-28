@@ -26,12 +26,14 @@ import type {
   GalleryItem,
   PostStatus,
   ProfileData,
+  ProjectFinding,
   ProjectItem,
   ProjectMetric,
   SiteContent,
   SocialLink,
 } from '../types/site.ts';
 import { db, handleFirestoreError, OperationType } from './firebase.ts';
+import { parseLinkedInPost } from './linkedin.ts';
 import { parseSpotifyLink } from './spotify.ts';
 
 function sanitizeText(value: unknown, maxLen: number): string {
@@ -218,6 +220,21 @@ function serializeProject(item: ProjectItem, order: number) {
     }))
     .filter((m) => m.label && m.value);
 
+  const findings: ProjectFinding[] = (item.findings || [])
+    .slice(0, 12)
+    .map((f, idx) => ({
+      id: sanitizeId(f.id, 'fnd', idx),
+      title: sanitizeText(f.title, 120),
+      image: sanitizeUrl(f.image),
+      caption: sanitizeText(f.caption, 400),
+    }))
+    .filter((f) => Boolean(f.image));
+
+  const parsedLinkedIn = parseLinkedInPost(item.linkedinPostUrl);
+  const linkedinPostUrl = parsedLinkedIn
+    ? parsedLinkedIn.canonicalUrl
+    : sanitizeUrl(item.linkedinPostUrl);
+
   return {
     order,
     slug: sanitizeSlug(item.slug || title, `project-${order + 1}`),
@@ -239,9 +256,11 @@ function serializeProject(item: ProjectItem, order: number) {
     architecture: sanitizeText(item.architecture, 2000),
     outcome: sanitizeText(item.outcome, 2000),
     metrics,
+    findings,
     liveUrl: sanitizeUrl(item.liveUrl),
     repoUrl: sanitizeUrl(item.repoUrl),
     publicationUrl: sanitizeUrl(item.publicationUrl),
+    linkedinPostUrl,
     updatedAt: serverTimestamp(),
   };
 }
@@ -514,15 +533,31 @@ export async function saveAdminContentToFirestore(
       ...item,
       id: sanitizeId(item.id, 'exp', idx),
     })),
-    projects: next.projects.slice(0, 30).map((item, idx) => ({
-      ...item,
-      id: sanitizeId(item.id, 'proj', idx),
-      slug: sanitizeSlug(item.slug || item.title, `project-${idx + 1}`),
-      title: sanitizeText(item.title, 120) || 'Untitled Project',
-      coAuthors: sanitizeText(item.coAuthors, 240),
-      supervisor: sanitizeText(item.supervisor, 160),
-      publicationUrl: sanitizeUrl(item.publicationUrl),
-    })),
+    projects: next.projects.slice(0, 30).map((item, idx) => {
+      const parsedLinkedIn = parseLinkedInPost(item.linkedinPostUrl);
+      const findings: ProjectFinding[] = (item.findings || [])
+        .slice(0, 12)
+        .map((f, fIdx) => ({
+          id: sanitizeId(f.id, 'fnd', fIdx),
+          title: sanitizeText(f.title, 120),
+          image: sanitizeUrl(f.image),
+          caption: sanitizeText(f.caption, 400),
+        }))
+        .filter((f) => Boolean(f.image));
+      return {
+        ...item,
+        id: sanitizeId(item.id, 'proj', idx),
+        slug: sanitizeSlug(item.slug || item.title, `project-${idx + 1}`),
+        title: sanitizeText(item.title, 120) || 'Untitled Project',
+        coAuthors: sanitizeText(item.coAuthors, 240),
+        supervisor: sanitizeText(item.supervisor, 160),
+        findings,
+        publicationUrl: sanitizeUrl(item.publicationUrl),
+        linkedinPostUrl: parsedLinkedIn
+          ? parsedLinkedIn.canonicalUrl
+          : sanitizeUrl(item.linkedinPostUrl),
+      };
+    }),
     posts: next.posts.slice(0, 100).map((item, idx) => ({
       ...item,
       id: sanitizeId(item.id, 'post', idx),

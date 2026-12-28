@@ -41,6 +41,7 @@ import {
   type AdminPasswordLock,
 } from '../../lib/firestoreStore.ts';
 import { slugify } from '../../lib/router.ts';
+import { parseLinkedInPost } from '../../lib/linkedin.ts';
 import { parseSpotifyLink } from '../../lib/spotify.ts';
 import type {
   BlogComment,
@@ -2219,9 +2220,11 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                         architecture: '',
                         outcome: '',
                         metrics: [],
+                        findings: [],
                         liveUrl: '',
                         repoUrl: '',
                         publicationUrl: '',
+                        linkedinPostUrl: '',
                       },
                     ],
                   });
@@ -2249,7 +2252,6 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <p className="font-editorial text-lg sm:text-xl font-medium text-[#F2F4F7] truncate">
-                        <span className="font-tabular text-xs font-medium text-[#8EB2DC] mr-2.5">{proj.index}</span>
                         {proj.title || 'Untitled Project'}
                       </p>
                       {!isOpen && (proj.category || proj.year || proj.subtitle) && (
@@ -2312,16 +2314,7 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                   {isOpen && (
                   <div className="pt-4 border-t border-[#1D222C] space-y-4">
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <FieldInput
-                      label="Index"
-                      value={proj.index}
-                      onChange={(val) => {
-                        const next = [...draft.projects];
-                        next[idx] = { ...proj, index: val };
-                        setDraft({ ...draft, projects: next });
-                      }}
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <FieldInput
                       label="Title"
                       value={proj.title}
@@ -2491,8 +2484,138 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                       }}
                     />
                   </div>
+                  <p className="-mt-2 text-[13px] text-[#8890A0]">
+                    Formatting: start a line with <code className="text-[#8EB2DC]">- </code>, <code className="text-[#8EB2DC]">* </code>, or <code className="text-[#8EB2DC]">• </code> to create bullet points. Press Enter for a new paragraph.
+                  </p>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="pt-2 border-t border-[#1D222C] space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <p className="text-sm font-medium text-[#A8B0BE]">
+                          Findings &amp; Charts (Optional)
+                        </p>
+                        <p className="mt-0.5 text-[13px] text-[#8890A0]">
+                          Add result figures, benchmark plots, or diagrams shown on the project page. Up to 12 images.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={(proj.findings || []).length >= 12}
+                        onClick={() => {
+                          const current = proj.findings || [];
+                          if (current.length >= 12) return;
+                          const next = [...draft.projects];
+                          next[idx] = {
+                            ...proj,
+                            findings: [
+                              ...current,
+                              {
+                                id: `fnd-${Date.now()}-${current.length + 1}`,
+                                title: '',
+                                image: '',
+                                caption: '',
+                              },
+                            ],
+                          };
+                          setDraft({ ...draft, projects: next });
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#8EB2DC]/55 text-xs font-medium text-[#8EB2DC] hover:bg-[#8EB2DC]/10 hover:border-[#8EB2DC] disabled:opacity-40 transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        <Plus className="w-3.5 h-3.5" /> Add Finding / Chart
+                      </button>
+                    </div>
+
+                    {(proj.findings || []).length > 0 && (
+                      <div className="space-y-3">
+                        {(proj.findings || []).map((finding, fIdx) => {
+                          const list = proj.findings || [];
+                          const updateFindings = (nextFindings: typeof list) => {
+                            const next = [...draft.projects];
+                            next[idx] = { ...proj, findings: nextFindings };
+                            setDraft({ ...draft, projects: next });
+                          };
+                          return (
+                            <div
+                              key={finding.id}
+                              className="p-3.5 sm:p-4 border border-[#222833] bg-[#0C0F14] space-y-3"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-tabular text-xs font-medium text-[#8EB2DC]">
+                                  Figure {String(fIdx + 1).padStart(2, '0')}
+                                </span>
+                                <div className="flex items-center gap-1 shrink-0">
+                                  <button
+                                    type="button"
+                                    aria-label="Move figure up"
+                                    disabled={fIdx === 0}
+                                    onClick={() => updateFindings(moveItem(list, fIdx, -1))}
+                                    className="p-1 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                                  >
+                                    <ArrowUp className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    aria-label="Move figure down"
+                                    disabled={fIdx === list.length - 1}
+                                    onClick={() => updateFindings(moveItem(list, fIdx, 1))}
+                                    className="p-1 text-[#8890A0] hover:text-[#F2F4F7] disabled:opacity-30 cursor-pointer"
+                                  >
+                                    <ArrowDown className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    aria-label="Delete figure"
+                                    onClick={() =>
+                                      updateFindings(list.filter((_, itemIdx) => itemIdx !== fIdx))
+                                    }
+                                    className="p-1 text-[#8890A0] hover:text-[#D97878] cursor-pointer"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+                              </div>
+
+                              <ImageUploadField
+                                label="Chart / Finding Image"
+                                value={finding.image}
+                                previewClassName="w-32 h-20"
+                                onChange={(val) => {
+                                  const nextFindings = [...list];
+                                  nextFindings[fIdx] = { ...finding, image: val };
+                                  updateFindings(nextFindings);
+                                }}
+                              />
+
+                              <FieldInput
+                                label="Title / Label"
+                                value={finding.title}
+                                placeholder="e.g. Validation Accuracy Curve"
+                                onChange={(val) => {
+                                  const nextFindings = [...list];
+                                  nextFindings[fIdx] = { ...finding, title: val };
+                                  updateFindings(nextFindings);
+                                }}
+                              />
+
+                              <FieldTextarea
+                                label="Caption (Optional)"
+                                rows={2}
+                                value={finding.caption || ''}
+                                placeholder="Key takeaway or methodology note for this figure"
+                                onChange={(val) => {
+                                  const nextFindings = [...list];
+                                  nextFindings[fIdx] = { ...finding, caption: val };
+                                  updateFindings(nextFindings);
+                                }}
+                              />
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <FieldInput
                       label="Live URL"
                       value={proj.liveUrl}
@@ -2518,6 +2641,34 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                       onChange={(val) => {
                         const next = [...draft.projects];
                         next[idx] = { ...proj, publicationUrl: val };
+                        setDraft({ ...draft, projects: next });
+                      }}
+                    />
+                    <FieldInput
+                      label="LinkedIn Post (Optional)"
+                      value={proj.linkedinPostUrl || ''}
+                      placeholder="https://www.linkedin.com/posts/... or embed <iframe>"
+                      hint={(() => {
+                        const raw = (proj.linkedinPostUrl || '').trim();
+                        if (!raw) {
+                          return 'Paste a LinkedIn post URL or its embed snippet to display on the project page.';
+                        }
+                        const parsed = parseLinkedInPost(raw);
+                        if (parsed?.embedUrl) {
+                          return 'LinkedIn post recognized — will embed directly and link to LinkedIn.';
+                        }
+                        if (parsed) {
+                          return 'Valid LinkedIn link — will display as a link on the project page.';
+                        }
+                        return 'Enter a valid LinkedIn post URL or paste the LinkedIn embed <iframe> code.';
+                      })()}
+                      onChange={(val) => {
+                        const parsed = parseLinkedInPost(val);
+                        const next = [...draft.projects];
+                        next[idx] = {
+                          ...proj,
+                          linkedinPostUrl: parsed?.canonicalUrl || val,
+                        };
                         setDraft({ ...draft, projects: next });
                       }}
                     />
@@ -2567,9 +2718,11 @@ export function AdminPage({ onContentSaved, onNavigate }: AdminPageProps) {
                         architecture: '',
                         outcome: '',
                         metrics: [],
+                        findings: [],
                         liveUrl: '',
                         repoUrl: '',
                         publicationUrl: '',
+                        linkedinPostUrl: '',
                       },
                     ],
                   });

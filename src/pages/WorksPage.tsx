@@ -1,10 +1,63 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { MediaPlate } from '../components/MediaPlate.tsx';
+import { parseLinkedInPost } from '../lib/linkedin.ts';
 import { isSafeHref } from '../lib/router.ts';
 import type { SiteContent } from '../types/site.ts';
 
 const DEFAULT_CATEGORIES = ['Systems', 'Product', 'Open Source'];
+const BULLET_LINE_RE = /^\s*(?:[-*•])\s+(.*)$/;
+
+function FormattedText({ text, className }: { text: string; className: string }) {
+  const lines = (text || '').split(/\r?\n/);
+  const blocks: Array<{ type: 'p'; content: string } | { type: 'ul'; items: string[] }> = [];
+
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) continue;
+
+    const bulletMatch = BULLET_LINE_RE.exec(rawLine);
+    if (bulletMatch) {
+      const itemText = bulletMatch[1].trim();
+      if (!itemText) continue;
+      const last = blocks[blocks.length - 1];
+      if (last && last.type === 'ul') {
+        last.items.push(itemText);
+      } else {
+        blocks.push({ type: 'ul', items: [itemText] });
+      }
+    } else {
+      blocks.push({ type: 'p', content: trimmed });
+    }
+  }
+
+  if (blocks.length === 0) return null;
+
+  return (
+    <div className="space-y-3.5">
+      {blocks.map((block, idx) =>
+        block.type === 'ul' ? (
+          <ul key={idx} className={`space-y-2 ${className}`}>
+            {block.items.map((item, itemIdx) => (
+              <li key={itemIdx} className="flex items-start gap-3">
+                <span
+                  aria-hidden="true"
+                  className="mt-[0.68em] w-1.5 h-1.5 rounded-full bg-[#8EB2DC] shrink-0"
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p key={idx} className={className}>
+            {block.content}
+          </p>
+        )
+      )}
+    </div>
+  );
+}
 
 interface WorksPageProps {
   content: SiteContent;
@@ -99,7 +152,7 @@ export function WorksPage({ content, onNavigate }: WorksPageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Numbered Works Index */}
           <div className="lg:col-span-7 divide-y divide-[#222833] border-y border-[#222833]">
-            {filtered.map((project, idx) => {
+            {filtered.map((project) => {
               const isHighlighted = previewProject?.id === project.id;
               return (
                 <button
@@ -110,36 +163,31 @@ export function WorksPage({ content, onNavigate }: WorksPageProps) {
                   onClick={() => onNavigate(`/portfolio/${project.slug}`)}
                   className="row-shade w-full py-6 sm:py-7 px-3 -mx-3 flex items-start justify-between gap-4 sm:gap-6 text-left group cursor-pointer"
                 >
-                  <div className="flex items-baseline gap-4 sm:gap-5 md:gap-7 flex-1 min-w-0">
-                    <span className="font-tabular text-[13px] font-medium text-[#8EB2DC] shrink-0">
-                      {project.index || String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <h2
-                        className={`font-editorial text-lg sm:text-xl font-semibold transition-colors ${
-                          isHighlighted
-                            ? 'text-[#8EB2DC]'
-                            : 'text-[#F2F4F7] group-hover:text-[#8EB2DC]'
-                        }`}
-                      >
-                        {project.title}
-                      </h2>
-                      <p className="mt-1 text-sm text-[#A8B0BE]">{project.subtitle}</p>
-                      <p className="mt-2.5 text-[13px] font-medium text-[#A8B0BE]">
-                        <span>{project.category}</span>
-                        <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
-                        <span className="font-tabular">{project.year}</span>
-                        <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
-                        <span>{project.role}</span>
-                      </p>
-                      <div className="lg:hidden mt-4 w-full max-w-[440px]">
-                        <MediaPlate
-                          src={project.image}
-                          alt={project.imageAlt}
-                          fallbackTitle={project.title}
-                          className="aspect-[16/10]"
-                        />
-                      </div>
+                  <div className="flex-1 min-w-0">
+                    <h2
+                      className={`font-editorial text-lg sm:text-xl font-semibold transition-colors ${
+                        isHighlighted
+                          ? 'text-[#8EB2DC]'
+                          : 'text-[#F2F4F7] group-hover:text-[#8EB2DC]'
+                      }`}
+                    >
+                      {project.title}
+                    </h2>
+                    <p className="mt-1 text-sm text-[#A8B0BE]">{project.subtitle}</p>
+                    <p className="mt-2.5 text-[13px] font-medium text-[#A8B0BE]">
+                      <span>{project.category}</span>
+                      <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
+                      <span className="font-tabular">{project.year}</span>
+                      <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
+                      <span>{project.role}</span>
+                    </p>
+                    <div className="lg:hidden mt-4 w-full max-w-[440px]">
+                      <MediaPlate
+                        src={project.image}
+                        alt={project.imageAlt}
+                        fallbackTitle={project.title}
+                        className="aspect-[16/10]"
+                      />
                     </div>
                   </div>
                   <ArrowUpRight className="w-4 h-4 mt-1.5 sm:mt-2 shrink-0 text-[#A8B0BE] group-hover:text-[#8EB2DC] transition-colors" />
@@ -183,6 +231,46 @@ interface WorkDetailPageProps {
 export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProps) {
   const index = content.projects.findIndex((p) => p.slug === slug);
   const project = index >= 0 ? content.projects[index] : null;
+  const [findingIdx, setFindingIdx] = useState<number | null>(null);
+
+  const findings = useMemo(
+    () => (project?.findings || []).filter((f) => f.image && isSafeHref(f.image)),
+    [project]
+  );
+
+  const linkedInPost = useMemo(
+    () => parseLinkedInPost(project?.linkedinPostUrl),
+    [project]
+  );
+  const linkedInHref = linkedInPost?.canonicalUrl || (isSafeHref(project?.linkedinPostUrl) ? project?.linkedinPostUrl : '');
+
+  useEffect(() => {
+    setFindingIdx(null);
+  }, [slug]);
+
+  useEffect(() => {
+    if (findingIdx === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setFindingIdx(null);
+      } else if (e.key === 'ArrowRight' && findings.length > 1) {
+        setFindingIdx((cur) => (cur === null ? null : (cur + 1) % findings.length));
+      } else if (e.key === 'ArrowLeft' && findings.length > 1) {
+        setFindingIdx((cur) =>
+          cur === null ? null : (cur - 1 + findings.length) % findings.length
+        );
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [findingIdx, findings.length]);
 
   if (!project) {
     return (
@@ -204,6 +292,7 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
 
   const prevProject = index > 0 ? content.projects[index - 1] : content.projects[content.projects.length - 1];
   const nextProject = index < content.projects.length - 1 ? content.projects[index + 1] : content.projects[0];
+  const activeFinding = findingIdx !== null ? findings[findingIdx] ?? null : null;
 
   return (
     <article className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-8 sm:py-12 md:py-20">
@@ -218,8 +307,6 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
 
       <header className="max-w-4xl">
         <p className="text-[13px] font-medium text-[#8EB2DC] font-tabular mb-3.5">
-          <span>Project {project.index}</span>
-          <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
           <span className="text-[#8EB2DC]">{project.category}</span>
           <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
           <span className="text-[#A8B0BE]">{project.year}</span>
@@ -295,61 +382,160 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
       <div className="mt-12 max-w-[68ch] space-y-10">
         <section>
           <h2 className="font-editorial text-xl md:text-[22px] font-semibold text-[#F2F4F7] mb-3">Problem</h2>
-          <p className="text-[15px] leading-[1.75] text-[#A8B0BE]">{project.problem}</p>
+          <FormattedText text={project.problem} className="text-[15px] leading-[1.75] text-[#A8B0BE]" />
         </section>
         <section>
           <h2 className="font-editorial text-xl md:text-[22px] font-semibold text-[#F2F4F7] mb-3">Approach</h2>
-          <p className="text-[15px] leading-[1.75] text-[#A8B0BE]">{project.approach}</p>
+          <FormattedText text={project.approach} className="text-[15px] leading-[1.75] text-[#A8B0BE]" />
         </section>
         <section>
           <h2 className="font-editorial text-xl md:text-[22px] font-semibold text-[#F2F4F7] mb-3">Architecture</h2>
-          <p className="text-[15px] leading-[1.75] text-[#A8B0BE]">{project.architecture}</p>
+          <FormattedText text={project.architecture} className="text-[15px] leading-[1.75] text-[#A8B0BE]" />
         </section>
         <section>
           <h2 className="font-editorial text-xl md:text-[22px] font-semibold text-[#F2F4F7] mb-3">Outcome</h2>
-          <p className="text-[15px] leading-[1.75] text-[#F2F4F7]">{project.outcome}</p>
+          <FormattedText text={project.outcome} className="text-[15px] leading-[1.75] text-[#F2F4F7]" />
         </section>
-
-        {(isSafeHref(project.liveUrl) ||
-          isSafeHref(project.repoUrl) ||
-          isSafeHref(project.publicationUrl)) && (
-          <div className="pt-6 border-t border-[#222833] flex flex-wrap items-center gap-8 text-[15px] font-medium">
-            {isSafeHref(project.publicationUrl) && (
-              <a
-                href={project.publicationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[#8EB2DC] hover:text-[#F2F4F7] transition-colors"
-              >
-                <span>Publication</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            )}
-            {isSafeHref(project.liveUrl) && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[#8EB2DC] hover:text-[#F2F4F7] transition-colors"
-              >
-                <span>Live Reference</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            )}
-            {isSafeHref(project.repoUrl) && (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[#A8B0BE] hover:text-[#8EB2DC] transition-colors"
-              >
-                <span>Source Repository</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            )}
-          </div>
-        )}
       </div>
+
+      {/* Findings & Charts */}
+      {findings.length > 0 && (
+        <section className="mt-14 pt-10 border-t border-[#222833]">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 mb-7">
+            <h2 className="font-editorial text-xl md:text-[22px] font-semibold text-[#F2F4F7]">
+              Findings &amp; Charts
+            </h2>
+            <span className="font-tabular text-[13px] font-medium text-[#8EB2DC]">
+              {String(findings.length).padStart(2, '0')} {findings.length === 1 ? 'figure' : 'figures'}
+            </span>
+          </div>
+          <div
+            className={`grid grid-cols-1 gap-6 sm:gap-8 ${
+              findings.length > 1 ? 'md:grid-cols-2' : 'max-w-4xl'
+            }`}
+          >
+            {findings.map((finding, fIdx) => (
+              <figure
+                key={finding.id}
+                className="luxury-surface rounded-xl overflow-hidden flex flex-col"
+              >
+                <button
+                  type="button"
+                  onClick={() => setFindingIdx(fIdx)}
+                  aria-label={`Expand ${finding.title || `figure ${fIdx + 1}`}`}
+                  className="relative group w-full bg-[#0F1218] p-3 sm:p-4 flex items-center justify-center cursor-zoom-in border-b border-[#222833]"
+                >
+                  <img
+                    src={finding.image}
+                    alt={finding.title || finding.caption || `${project.title} figure ${fIdx + 1}`}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    className="w-full max-h-[380px] object-contain"
+                  />
+                  <span className="pointer-events-none absolute top-3 right-3 w-8 h-8 rounded-md bg-[#0C0F14]/80 border border-[#222833] flex items-center justify-center text-[#A8B0BE] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </span>
+                </button>
+                {(finding.title || finding.caption) && (
+                  <figcaption className="p-4 sm:p-5 space-y-1.5">
+                    <p className="text-[13px] font-medium text-[#F2F4F7]">
+                      <span className="font-tabular text-[#8EB2DC] mr-2">
+                        Fig. {String(fIdx + 1).padStart(2, '0')}
+                      </span>
+                      {finding.title}
+                    </p>
+                    {finding.caption && (
+                      <p className="text-sm leading-[1.65] text-[#A8B0BE]">{finding.caption}</p>
+                    )}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Project Links */}
+      {(isSafeHref(project.liveUrl) ||
+        isSafeHref(project.repoUrl) ||
+        isSafeHref(project.publicationUrl) ||
+        Boolean(linkedInHref)) && (
+        <div className="mt-12 max-w-[68ch] pt-6 border-t border-[#222833] flex flex-wrap items-center gap-x-8 gap-y-4 text-[15px] font-medium">
+          {isSafeHref(project.publicationUrl) && (
+            <a
+              href={project.publicationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-[#8EB2DC] hover:text-[#F2F4F7] transition-colors"
+            >
+              <span>Publication</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          )}
+          {isSafeHref(project.liveUrl) && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-[#8EB2DC] hover:text-[#F2F4F7] transition-colors"
+            >
+              <span>Live Reference</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          )}
+          {isSafeHref(project.repoUrl) && (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-[#A8B0BE] hover:text-[#8EB2DC] transition-colors"
+            >
+              <span>Source Repository</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          )}
+          {linkedInHref && (
+            <a
+              href={linkedInHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-[#8EB2DC] hover:text-[#F2F4F7] transition-colors"
+            >
+              <span>LinkedIn Post</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          )}
+        </div>
+      )}
+
+      {/* Embedded LinkedIn Post */}
+      {linkedInPost?.embedUrl && (
+        <section className="mt-12 pt-10 border-t border-[#222833] max-w-[600px]">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
+            <h2 className="font-editorial text-xl md:text-[22px] font-semibold text-[#F2F4F7]">
+              LinkedIn Post
+            </h2>
+            <a
+              href={linkedInPost.canonicalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-link inline-flex items-center gap-1.5 text-[13px] font-medium text-[#A8B0BE] hover:text-[#8EB2DC] transition-colors"
+            >
+              <span>Open on LinkedIn</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+          <div className="rounded-xl overflow-hidden border border-[#222833] bg-[#F3F2EF] shadow-[0_18px_45px_rgba(0,0,0,0.42)]">
+            <iframe
+              src={linkedInPost.embedUrl}
+              title={`LinkedIn post for ${project.title}`}
+              loading="lazy"
+              allowFullScreen
+              className="w-full h-[540px] border-0 block"
+            />
+          </div>
+        </section>
+      )}
 
       {/* Previous / Next Navigation */}
       {content.projects.length > 1 && (
@@ -386,6 +572,95 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
           </button>
         </nav>
       )}
+      {/* Findings & Charts Fullscreen Viewer */}
+      {activeFinding &&
+        findingIdx !== null &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeFinding.title || `${project.title} figure ${findingIdx + 1}`}
+            onClick={() => setFindingIdx(null)}
+            className="fixed inset-0 z-[100] bg-[#090B10]/95 backdrop-blur-md p-3 sm:p-5 md:p-8 flex items-center justify-center overflow-hidden"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-[1040px] max-h-full flex flex-col bg-[#171B23] border border-[#222833] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.75)]"
+            >
+              <div className="flex items-center justify-between gap-3 shrink-0 px-3.5 py-2.5 sm:px-5 sm:py-3.5 border-b border-[#222833]">
+                <p className="font-tabular text-xs sm:text-sm font-medium text-[#A8B0BE] truncate min-w-0">
+                  <span className="text-[#8EB2DC]">
+                    Fig. {String(findingIdx + 1).padStart(2, '0')} /{' '}
+                    {String(findings.length).padStart(2, '0')}
+                  </span>
+                  {activeFinding.title && (
+                    <>
+                      <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
+                      <span className="font-editorial text-base sm:text-lg text-[#F2F4F7]">
+                        {activeFinding.title}
+                      </span>
+                    </>
+                  )}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setFindingIdx(null)}
+                  aria-label="Close figure viewer"
+                  className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center border border-[#222833] text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="w-full min-h-0 flex-1 bg-[#0F1218] flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+                <img
+                  src={activeFinding.image}
+                  alt={activeFinding.title || activeFinding.caption || `${project.title} figure ${findingIdx + 1}`}
+                  referrerPolicy="no-referrer"
+                  className="block max-w-full max-h-[64vh] sm:max-h-[72vh] w-auto h-auto object-contain border border-[#222833]"
+                />
+              </div>
+
+              {(activeFinding.caption || findings.length > 1) && (
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0 px-3.5 py-3 sm:px-5 sm:py-3.5 border-t border-[#222833]">
+                  <div className="min-w-0 flex-1">
+                    {activeFinding.caption && (
+                      <p className="text-sm sm:text-[15px] text-[#F2F4F7] leading-[1.55] max-h-20 sm:max-h-24 overflow-y-auto pr-1">
+                        {activeFinding.caption}
+                      </p>
+                    )}
+                  </div>
+
+                  {findings.length > 1 && (
+                    <div className="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto shrink-0">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setFindingIdx((findingIdx - 1 + findings.length) % findings.length)
+                        }
+                        aria-label="Previous figure"
+                        className="min-h-[40px] px-4 py-2 border border-[#222833] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <ArrowLeft className="w-4 h-4" />
+                        Prev
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setFindingIdx((findingIdx + 1) % findings.length)}
+                        aria-label="Next figure"
+                        className="min-h-[40px] px-4 py-2 border border-[#222833] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        Next
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
     </article>
   );
 }

@@ -97,26 +97,21 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
           </div>
 
           <div className="divide-y divide-[#222833] border-y border-[#222833]">
-            {selectedWorks.map((project, idx) => (
+            {selectedWorks.map((project) => (
               <button
                 key={project.id}
                 type="button"
                 onClick={() => onNavigate(`/portfolio/${project.slug}`)}
                 className="row-shade w-full py-5 md:py-6 px-3 -mx-3 flex flex-col md:flex-row md:items-center justify-between gap-4 text-left group cursor-pointer"
               >
-                <div className="flex items-baseline gap-4 sm:gap-5 md:gap-7 min-w-0">
-                  <span className="font-tabular text-[13px] font-medium text-[#8EB2DC] shrink-0">
-                    {project.index || String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="font-editorial text-lg md:text-xl font-semibold text-[#F2F4F7] group-hover:text-[#8EB2DC] transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-[#A8B0BE]">{project.subtitle}</p>
-                  </div>
+                <div className="min-w-0">
+                  <h3 className="font-editorial text-lg md:text-xl font-semibold text-[#F2F4F7] group-hover:text-[#8EB2DC] transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-[#A8B0BE]">{project.subtitle}</p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1 pl-8 sm:pl-9 md:pl-0 shrink-0 text-[13px] font-normal text-[#A8B0BE]">
+                <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1 shrink-0 text-[13px] font-normal text-[#A8B0BE]">
                   <span>{project.category}</span>
                   <span aria-hidden="true" className="text-[#4B5466]">/</span>
                   <span className="font-tabular">{project.year}</span>

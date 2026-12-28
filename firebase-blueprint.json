@@ -90,9 +90,11 @@
         "architecture": { "type": "string", "maxLength": 2000 },
         "outcome": { "type": "string", "maxLength": 2000 },
         "metrics": { "type": "array", "description": "Bounded list (max 6) of metric objects." },
+        "findings": { "type": "array", "description": "Optional bounded list (max 12) of finding/chart images with title and caption." },
         "liveUrl": { "type": "string", "maxLength": 600 },
         "repoUrl": { "type": "string", "maxLength": 600 },
         "publicationUrl": { "type": "string", "maxLength": 600 },
+        "linkedinPostUrl": { "type": "string", "maxLength": 600 },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": [

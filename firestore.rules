@@ -140,7 +140,7 @@ service cloud.firestore {
         data.keys().hasOnly([
           'order', 'slug', 'index', 'title', 'subtitle', 'year', 'category', 'role',
           'location', 'stack', 'coAuthors', 'supervisor', 'image', 'imageAlt', 'summary', 'problem', 'approach',
-          'architecture', 'outcome', 'metrics', 'liveUrl', 'repoUrl', 'publicationUrl', 'updatedAt'
+          'architecture', 'outcome', 'metrics', 'findings', 'liveUrl', 'repoUrl', 'publicationUrl', 'linkedinPostUrl', 'updatedAt'
         ]) &&
         data.order is number &&
         isSlug(data.slug) &&
@@ -162,9 +162,11 @@ service cloud.firestore {
         isShortString(data.architecture, 0, 2000) &&
         isShortString(data.outcome, 0, 2000) &&
         isBoundedMapList(data.metrics, 6) &&
+        (!('findings' in data) || isBoundedMapList(data.findings, 12)) &&
         isShortString(data.liveUrl, 0, 600) &&
         isShortString(data.repoUrl, 0, 600) &&
         (!('publicationUrl' in data) || isShortString(data.publicationUrl, 0, 600)) &&
+        (!('linkedinPostUrl' in data) || isShortString(data.linkedinPostUrl, 0, 600)) &&
         data.updatedAt is timestamp;
     }
 
@@ -325,7 +327,7 @@ service cloud.firestore {
         incoming().diff(existing()).affectedKeys().hasOnly([
           'order', 'slug', 'index', 'title', 'subtitle', 'year', 'category', 'role',
           'location', 'stack', 'coAuthors', 'supervisor', 'image', 'imageAlt', 'summary', 'problem', 'approach',
-          'architecture', 'outcome', 'metrics', 'liveUrl', 'repoUrl', 'publicationUrl', 'updatedAt'
+          'architecture', 'outcome', 'metrics', 'findings', 'liveUrl', 'repoUrl', 'publicationUrl', 'linkedinPostUrl', 'updatedAt'
         ]) && isAdmin();
       allow delete: if isVerifiedUser() && isValidId(projectId) && isAdmin();
     }

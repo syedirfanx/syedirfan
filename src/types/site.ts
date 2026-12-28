@@ -63,6 +63,13 @@ export interface ProjectMetric {
   value: string;
 }
 
+export interface ProjectFinding {
+  id: string;
+  title: string;
+  image: string;
+  caption?: string;
+}
+
 export type ProjectCategory = string;
 
 export interface ProjectItem {
@@ -86,9 +93,11 @@ export interface ProjectItem {
   architecture: string;
   outcome: string;
   metrics: ProjectMetric[];
+  findings?: ProjectFinding[];
   liveUrl: string;
   repoUrl: string;
   publicationUrl?: string;
+  linkedinPostUrl?: string;
 }
 
 export type BlogBlockType = 'paragraph' | 'heading' | 'quote' | 'code' | 'image';
