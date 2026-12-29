@@ -89,7 +89,7 @@ export function ContactPage({ content }: ContactPageProps) {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors cursor-pointer"
               >
                 {copied ? (
                   <>

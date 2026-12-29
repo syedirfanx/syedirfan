@@ -12,7 +12,7 @@ interface HomePageProps {
 export function HomePage({ content, onNavigate }: HomePageProps) {
   const { profile, projects, posts } = content;
   const selectedWorks = projects.slice(0, 4);
-  const recentPosts = posts.slice(0, 2);
+  const recentPosts = posts.filter((p) => p.status === 'published').slice(0, 2);
 
   return (
     <div>
@@ -89,7 +89,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
       </section>
 
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10">
-        {/* Numbered Portfolio Index Preview */}
+        {/* Portfolio Index Preview */}
         <section className="py-14 sm:py-18 md:py-24">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-4 mb-8 sm:mb-10">
             <h2 className="font-editorial text-2xl md:text-[28px] tracking-[-0.025em] font-semibold text-[#F2F4F7]">
@@ -98,7 +98,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
             <button
               type="button"
               onClick={() => onNavigate('/portfolio')}
-              className="editorial-link text-[13px] font-medium text-[#A8B0BE] hover:text-[#F2F4F7] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="editorial-link text-[13px] font-medium text-[#A8B0BE] hover:text-[#F2F4F7] transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
               Full Portfolio
             </button>
@@ -133,7 +133,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
 
                 <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1 shrink-0 text-[13px] font-normal text-[#A8B0BE]">
                   <span>{project.category}</span>
-                  <span aria-hidden="true" className="text-[#4B5466]">/</span>
+                  <span aria-hidden="true" className="text-[#4B5466]">·</span>
                   <span className="font-tabular">{project.year}</span>
                   <ArrowUpRight className="w-4 h-4 text-[#8890A0] group-hover:text-[#8EB2DC] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>

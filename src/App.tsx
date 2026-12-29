@@ -183,7 +183,7 @@ export default function App() {
 
   if (!bootReady) {
     return (
-      <div className="min-h-screen synthwave-ambient bg-[#0C0F14] text-[#A8B0BE] flex items-center justify-center p-6">
+      <div className="min-h-screen synthwave-ambient bg-[#06080B] text-[#A8B0BE] flex items-center justify-center p-6">
         <p className="relative z-10 font-tabular text-sm font-medium tracking-[0.06em]">Loading...</p>
       </div>
     );

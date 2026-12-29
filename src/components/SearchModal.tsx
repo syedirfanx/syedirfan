@@ -211,14 +211,13 @@ export function SearchModal({ open, content, onClose, onNavigate }: SearchModalP
     // Archive albums (grouped by album name)
     const albums = new Map<
       string,
-      { name: string; description: string; captions: string[]; count: number }
+      { name: string; description: string; captions: string[] }
     >();
     for (const item of content.gallery) {
       const name = (item.album || 'General').trim() || 'General';
       const key = name.toLowerCase();
       const existing = albums.get(key);
       if (existing) {
-        existing.count += 1;
         if (!existing.description && item.albumDescription) {
           existing.description = item.albumDescription;
         }
@@ -229,7 +228,6 @@ export function SearchModal({ open, content, onClose, onNavigate }: SearchModalP
           name,
           description: item.albumDescription || '',
           captions: [item.caption, item.title].filter(Boolean),
-          count: 1,
         });
       }
     }
@@ -240,7 +238,7 @@ export function SearchModal({ open, content, onClose, onNavigate }: SearchModalP
           id: `album-${key}`,
           section: 'Archive',
           title: album.name,
-          meta: `${album.count} ${album.count === 1 ? 'photo' : 'photos'}`,
+          meta: '',
           snippet: extractSnippet([album.description, ...album.captions], terms[0]) || album.description || undefined,
           path: '/archive',
         });

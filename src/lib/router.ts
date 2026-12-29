@@ -9,22 +9,30 @@ export type ParsedRoute =
   | { page: 'contact' }
   | { page: 'admin' };
 
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 export function parseRoute(pathname: string): ParsedRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/') return { page: 'home' };
   if (clean === '/background' || clean === '/experience') return { page: 'background' };
   if (clean === '/portfolio' || clean === '/works') return { page: 'works' };
   if (clean.startsWith('/portfolio/')) {
-    const slug = decodeURIComponent(clean.slice('/portfolio/'.length));
+    const slug = safeDecode(clean.slice('/portfolio/'.length));
     return slug ? { page: 'work-detail', slug } : { page: 'works' };
   }
   if (clean.startsWith('/works/')) {
-    const slug = decodeURIComponent(clean.slice('/works/'.length));
+    const slug = safeDecode(clean.slice('/works/'.length));
     return slug ? { page: 'work-detail', slug } : { page: 'works' };
   }
   if (clean === '/blog') return { page: 'blog' };
   if (clean.startsWith('/blog/')) {
-    const slug = decodeURIComponent(clean.slice('/blog/'.length));
+    const slug = safeDecode(clean.slice('/blog/'.length));
     return slug ? { page: 'blog-detail', slug } : { page: 'blog' };
   }
   if (clean === '/archive') return { page: 'archive' };

@@ -167,7 +167,7 @@ function ArticleBlockRenderer({ block }: { block: BlogBlock }) {
       );
     case 'code':
       return (
-        <figure className="my-4 bg-[#13171E] border border-[#222833] overflow-hidden">
+        <figure className="my-4 rounded-xl bg-[#13171E] border border-[#222833] overflow-hidden">
           {block.language && (
             <div className="px-4 sm:px-5 py-2 border-b border-[#222833] text-[13px] font-medium font-tabular text-[#8EB2DC]">
               {block.language}
@@ -185,7 +185,7 @@ function ArticleBlockRenderer({ block }: { block: BlogBlock }) {
             src={block.content}
             alt={block.caption || 'Article visual plate'}
             fallbackTitle={block.caption || 'Editorial Plate'}
-            className="aspect-[16/10]"
+            className="aspect-[16/10] rounded-xl"
           />
           {block.caption && (
             <figcaption className="mt-2.5 text-[13px] text-[#A8B0BE]">{block.caption}</figcaption>
@@ -354,7 +354,7 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
           <button
             type="button"
             onClick={handleCopyLink}
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 border border-[#222833] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-md border border-[#222833] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors cursor-pointer whitespace-nowrap"
           >
             {copied ? (
               <>
@@ -372,7 +372,7 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
             href={xShareHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-md border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7] transition-colors whitespace-nowrap"
           >
             <span>X</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -381,7 +381,7 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
             href={linkedInShareHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-md border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7] transition-colors whitespace-nowrap"
           >
             <span>LinkedIn</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -390,7 +390,7 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
             href={facebookShareHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-md border border-[#222833] text-sm font-medium text-[#A8B0BE] hover:border-[#8EB2DC] hover:text-[#F2F4F7] transition-colors whitespace-nowrap"
           >
             <span>Facebook</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -420,7 +420,7 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
               value={commentName}
               onChange={(e) => setCommentName(e.target.value)}
               placeholder="Your name"
-              className="w-full bg-[#0C0F14] border border-[#222833] focus:border-[#8EB2DC] px-3.5 py-2.5 text-[15px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors"
+              className="w-full rounded-md bg-[#0C0F14] border border-[#222833] focus:border-[#8EB2DC] px-3.5 py-2.5 text-[15px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors"
             />
           </div>
           <div>
@@ -435,7 +435,7 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
               placeholder="Share a thought, question, or observation..."
-              className="w-full bg-[#0C0F14] border border-[#222833] focus:border-[#8EB2DC] px-3.5 py-2.5 text-[15px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors resize-y"
+              className="w-full rounded-md bg-[#0C0F14] border border-[#222833] focus:border-[#8EB2DC] px-3.5 py-2.5 text-[15px] text-[#F2F4F7] placeholder:text-[#757E8F] outline-none transition-colors resize-y"
             />
           </div>
           {submitError && (
@@ -451,7 +451,7 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
           <button
             type="submit"
             disabled={posting}
-            className="neon-cta w-full sm:w-auto px-5 py-2.5 text-sm font-medium disabled:opacity-60 cursor-pointer"
+            className="neon-cta rounded-md w-full sm:w-auto px-5 py-2.5 text-sm font-medium disabled:opacity-60 cursor-pointer"
           >
             {posting ? 'Posting...' : 'Post Comment'}
           </button>

@@ -199,7 +199,7 @@ export function WorksPage({ content, onNavigate }: WorksPageProps) {
                         src={project.image}
                         alt={project.imageAlt}
                         fallbackTitle={project.title}
-                        className="aspect-[16/10]"
+                        className="aspect-[16/10] rounded-lg"
                         themedShade
                       />
                     </div>
@@ -621,7 +621,7 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[1040px] max-h-full flex flex-col bg-[#171B23] border border-[#222833] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.75)]"
+              className="w-full max-w-[1040px] max-h-full rounded-xl flex flex-col bg-[#171B23] border border-[#222833] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.75)]"
             >
               <div className="flex items-center justify-between gap-3 shrink-0 px-3.5 py-2.5 sm:px-5 sm:py-3.5 border-b border-[#222833]">
                 <p className="font-tabular text-xs sm:text-sm font-medium text-[#A8B0BE] truncate min-w-0">
@@ -641,7 +641,7 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
                   type="button"
                   onClick={() => setFindingIdx(null)}
                   aria-label="Close figure viewer"
-                  className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center border border-[#222833] text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors cursor-pointer"
+                  className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-md flex items-center justify-center border border-[#222833] text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -652,7 +652,7 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
                   src={activeFinding.image}
                   alt={activeFinding.title || activeFinding.caption || `${project.title} figure ${findingIdx + 1}`}
                   referrerPolicy="no-referrer"
-                  className="block max-w-full max-h-[64vh] sm:max-h-[72vh] w-auto h-auto object-contain border border-[#222833]"
+                  className="block max-w-full max-h-[64vh] sm:max-h-[72vh] w-auto h-auto object-contain rounded-lg border border-[#222833]"
                 />
               </div>
 
@@ -674,7 +674,7 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
                           setFindingIdx((findingIdx - 1 + findings.length) % findings.length)
                         }
                         aria-label="Previous figure"
-                        className="min-h-[40px] px-4 py-2 border border-[#222833] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                        className="min-h-[40px] px-4 py-2 rounded-md border border-[#222833] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <ArrowLeft className="w-4 h-4" />
                         Prev
@@ -683,7 +683,7 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
                         type="button"
                         onClick={() => setFindingIdx((findingIdx + 1) % findings.length)}
                         aria-label="Next figure"
-                        className="min-h-[40px] px-4 py-2 border border-[#222833] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                        className="min-h-[40px] px-4 py-2 rounded-md border border-[#222833] text-sm font-medium text-[#F2F4F7] hover:border-[#8EB2DC] hover:text-[#8EB2DC] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                       >
                         Next
                         <ArrowRight className="w-4 h-4" />

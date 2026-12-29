@@ -7,7 +7,7 @@ const VERTEX_SHADER = `
   }
 `;
 
-// Domain-warped satin obsidian surface with physically shaded overhead + pointer key light
+// Domain-warped satin obsidian surface with physically shaded overhead key light
 const FRAGMENT_SHADER = `
   #ifdef GL_FRAGMENT_PRECISION_HIGH
     precision highp float;
