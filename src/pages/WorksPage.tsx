@@ -247,6 +247,7 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
   const index = content.projects.findIndex((p) => p.slug === slug);
   const project = index >= 0 ? content.projects[index] : null;
   const [findingIdx, setFindingIdx] = useState<number | null>(null);
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   const findings = useMemo(
     () => (project?.findings || []).filter((f) => f.image && isSafeHref(f.image)),
@@ -261,7 +262,8 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
 
   useEffect(() => {
     setFindingIdx(null);
-  }, [slug]);
+    setHeroImgFailed(false);
+  }, [slug, project?.image]);
 
   useEffect(() => {
     if (findingIdx === null) return;
@@ -320,24 +322,60 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
         <span>Back to Portfolio</span>
       </button>
 
-      <header className="max-w-4xl">
-        <p className="text-[13px] font-medium text-[#8EB2DC] font-tabular mb-3.5">
-          <span>
-            <span className="text-[#8EB2DC]">{project.category}</span>
-            <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
-            <span className="text-[#A8B0BE]">{project.year}</span>
-          </span>
-        </p>
-        <h1 className="font-editorial text-[clamp(1.6rem,3vw,2.45rem)] leading-[1.15] font-semibold text-[#F2F4F7] text-balance">
-          {project.title}
-        </h1>
-        <p className="mt-3.5 font-editorial text-base sm:text-lg md:text-xl text-[#A8B0BE] font-medium max-w-[68ch]">
-          {project.subtitle}
-        </p>
+      {/* Hero Section with Background Visual */}
+      <header className="relative overflow-hidden rounded-xl border border-[#262E3C] bg-[#0B0E14] shadow-[0_24px_60px_rgba(0,0,0,0.52)] min-h-[260px] sm:min-h-[300px] md:min-h-[340px] flex flex-col justify-end">
+        {project.image && isSafeHref(project.image) && !heroImgFailed ? (
+          <>
+            <img
+              src={project.image}
+              alt={project.imageAlt}
+              referrerPolicy="no-referrer"
+              loading="eager"
+              onError={() => setHeroImgFailed(true)}
+              className="absolute inset-0 w-full h-full object-cover object-center brightness-[0.92] contrast-[1.1] saturate-[0.9]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(145deg,rgba(142,178,220,0.24)_0%,rgba(60,96,148,0.12)_45%,rgba(6,8,11,0.34)_100%)] mix-blend-soft-light"
+            />
+          </>
+        ) : (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(circle at 25% 20%, rgba(124,152,200,0.14), transparent 55%), radial-gradient(circle at 80% 85%, rgba(142,178,220,0.1), transparent 55%), linear-gradient(160deg, #151A22 0%, #0C0F14 100%)',
+            }}
+          />
+        )}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06080B]/92 via-[#06080B]/48 to-[#06080B]/16"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#06080B]/68 via-[#06080B]/18 to-transparent"
+        />
+        <div className="relative z-10 p-6 sm:p-8 md:p-10 max-w-4xl">
+          <p className="text-[13px] font-medium text-[#8EB2DC] font-tabular mb-3">
+            <span>
+              <span className="text-[#8EB2DC]">{project.category}</span>
+              <span className="mx-2 text-[#5B667A]" aria-hidden="true">·</span>
+              <span className="text-[#D4DCE8]">{project.year}</span>
+            </span>
+          </p>
+          <h1 className="font-editorial text-[clamp(1.6rem,3vw,2.45rem)] leading-[1.15] font-semibold text-[#F2F4F7] text-balance drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
+            {project.title}
+          </h1>
+          <p className="mt-3 font-editorial text-base sm:text-lg md:text-xl text-[#D4DCE8]/90 font-medium max-w-[68ch] drop-shadow-[0_1px_12px_rgba(0,0,0,0.4)]">
+            {project.subtitle}
+          </p>
+        </div>
       </header>
 
       {/* Monograph Metadata Row */}
-      <div className="mt-8 sm:mt-10 border-y border-[#222833] text-sm">
+      <div className="mt-6 sm:mt-8 border-y border-[#222833] text-sm">
         <div className="py-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6">
           <div>
             <p className="text-[13px] font-medium text-[#A8B0BE] mb-1">Role</p>
@@ -368,17 +406,6 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
             )}
           </div>
         )}
-      </div>
-
-      {/* Hero Visual Plate */}
-      <div className="mt-8 sm:mt-12">
-        <MediaPlate
-          src={project.image}
-          alt={project.imageAlt}
-          fallbackTitle={project.title}
-          className="aspect-[16/9] rounded-xl border-[#262E3C] shadow-[0_24px_60px_rgba(0,0,0,0.5)]"
-          priority
-        />
       </div>
 
       {/* Key Metrics */}
