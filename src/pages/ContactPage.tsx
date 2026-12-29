@@ -1,5 +1,6 @@
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { useState } from 'react';
+import contactVisual from '../assets/images/section_contact_visual_1798531814409.jpg';
 import { submitInquiryToFirestore } from '../lib/firestoreStore.ts';
 import { isSafeHref } from '../lib/router.ts';
 import type { SiteContent } from '../types/site.ts';
@@ -111,6 +112,16 @@ export function ContactPage({ content }: ContactPageProps) {
             {contact.locationNote && (
               <p className="mt-1 text-[13px] text-[#A8B0BE]">{contact.locationNote}</p>
             )}
+
+            <div className="mt-8 overflow-hidden rounded-xl border border-[#1E2633] shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+              <img
+                src={contactVisual}
+                alt="Twilight glass architectural hallway with cool steel-blue reflections"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="w-full aspect-[16/9] object-cover object-center"
+              />
+            </div>
           </div>
 
           {contact.socials.length > 0 && (

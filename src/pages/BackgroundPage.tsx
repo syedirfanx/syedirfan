@@ -1,5 +1,6 @@
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import practiceVisual from '../assets/images/section_practice_visual_1798531813076.jpg';
 import { MediaPlate } from '../components/MediaPlate.tsx';
 import { isSafeHref } from '../lib/router.ts';
 import type { SiteContent } from '../types/site.ts';
@@ -88,6 +89,15 @@ export function BackgroundPage({ content, onNavigate }: BackgroundPageProps) {
           <h2 className="font-editorial text-2xl md:text-[28px] font-semibold text-[#F2F4F7] mb-7 sm:mb-9">
             Practice &amp; Focus
           </h2>
+          <div className="mb-8 sm:mb-10 overflow-hidden rounded-xl border border-[#1E2633] shadow-[0_22px_56px_rgba(0,0,0,0.52)]">
+            <img
+              src={practiceVisual}
+              alt="Brushed titanium plates and precision optical prism on dark slate"
+              referrerPolicy="no-referrer"
+              loading="lazy"
+              className="w-full h-[170px] sm:h-[220px] object-cover object-center"
+            />
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 xl:gap-x-12 gap-y-8 sm:gap-y-10">
             {profile.capabilities.map((cap, idx) => (
               <div key={cap.id} className="pt-5 border-t border-[#1D222C]">

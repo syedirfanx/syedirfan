@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
+import portfolioVisual from '../assets/images/section_portfolio_visual_1798531813794.jpg';
 import { MediaPlate } from '../components/MediaPlate.tsx';
 import { parseLinkedInPost } from '../lib/linkedin.ts';
 import { isSafeHref } from '../lib/router.ts';
@@ -105,7 +106,23 @@ export function WorksPage({ content, onNavigate }: WorksPageProps) {
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-8 sm:py-10 md:py-16">
-      <h1 className="sr-only">Portfolio</h1>
+      <div className="relative mb-8 sm:mb-10 overflow-hidden rounded-xl border border-[#1E2633] shadow-[0_22px_56px_rgba(0,0,0,0.52)]">
+        <img
+          src={portfolioVisual}
+          alt="Dark anodized aluminum blocks and smoked glass slabs"
+          referrerPolicy="no-referrer"
+          className="w-full h-[160px] sm:h-[210px] object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#06080B]/88 via-[#06080B]/28 to-transparent"
+        />
+        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex items-end">
+          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#F2F4F7] tracking-[-0.028em]">
+            Portfolio
+          </h1>
+        </div>
+      </div>
 
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-[#222833] neon-rule-bottom pb-4 mb-8 sm:mb-10">
         {/* Interactive Filter Tabs */}
@@ -136,10 +153,6 @@ export function WorksPage({ content, onNavigate }: WorksPageProps) {
             );
           })}
         </div>
-
-        <span className="font-tabular text-[13px] font-medium text-[#8EB2DC] whitespace-nowrap">
-          {String(filtered.length).padStart(2, '0')} {filtered.length === 1 ? 'entry' : 'entries'}
-        </span>
       </div>
 
       {filtered.length === 0 ? (
@@ -403,13 +416,10 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
       {/* Findings & Charts */}
       {findings.length > 0 && (
         <section className="mt-14 pt-10 border-t border-[#222833]">
-          <div className="flex flex-wrap items-baseline justify-between gap-3 mb-7">
+          <div className="mb-7">
             <h2 className="font-editorial text-xl md:text-[22px] font-semibold text-[#F2F4F7]">
               Findings &amp; Charts
             </h2>
-            <span className="font-tabular text-[13px] font-medium text-[#8EB2DC]">
-              {String(findings.length).padStart(2, '0')} {findings.length === 1 ? 'figure' : 'figures'}
-            </span>
           </div>
           <div
             className={`grid grid-cols-1 gap-6 sm:gap-8 ${
@@ -587,8 +597,7 @@ export function WorkDetailPage({ content, slug, onNavigate }: WorkDetailPageProp
               <div className="flex items-center justify-between gap-3 shrink-0 px-3.5 py-2.5 sm:px-5 sm:py-3.5 border-b border-[#222833]">
                 <p className="font-tabular text-xs sm:text-sm font-medium text-[#A8B0BE] truncate min-w-0">
                   <span className="text-[#8EB2DC]">
-                    Fig. {String(findingIdx + 1).padStart(2, '0')} /{' '}
-                    {String(findings.length).padStart(2, '0')}
+                    Fig. {String(findingIdx + 1).padStart(2, '0')}
                   </span>
                   {activeFinding.title && (
                     <>

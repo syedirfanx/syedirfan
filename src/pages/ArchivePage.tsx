@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
+import audioVisual from '../assets/images/section_audio_visual_1798531814003.jpg';
 import { MediaPlate } from '../components/MediaPlate.tsx';
 import { parseSpotifyLink, type ParsedSpotifyLink } from '../lib/spotify.ts';
 import type { GalleryItem, MusicTrack, SiteContent } from '../types/site.ts';
@@ -104,13 +105,10 @@ export function ArchivePage({ content }: ArchivePageProps) {
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-8 sm:py-10 md:py-16">
       {/* Photography Albums */}
       <section>
-        <div className="flex flex-wrap items-baseline justify-between gap-4 mb-8 sm:mb-10 pb-4 border-b border-[#222833] neon-rule-bottom">
+        <div className="mb-8 sm:mb-10 pb-4 border-b border-[#222833] neon-rule-bottom">
           <h1 className="font-editorial text-2xl md:text-[28px] font-semibold text-[#F2F4F7]">
             Gallery
           </h1>
-          <span className="font-tabular text-[13px] font-medium text-[#8EB2DC]">
-            {albums.length} {albums.length === 1 ? 'album' : 'albums'}
-          </span>
         </div>
 
         {albums.length === 0 ? (
@@ -136,14 +134,9 @@ export function ArchivePage({ content }: ArchivePageProps) {
                   </div>
 
                   <div className="mt-3 flex flex-col gap-1">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <h2 className="font-editorial text-base sm:text-[17px] font-semibold text-[#F2F4F7] group-hover:text-[#8EB2DC] transition-colors leading-snug truncate">
-                        {album.name}
-                      </h2>
-                      <span className="font-tabular text-xs font-medium text-[#8EB2DC] shrink-0">
-                        {album.items.length}
-                      </span>
-                    </div>
+                    <h2 className="font-editorial text-base sm:text-[17px] font-semibold text-[#F2F4F7] group-hover:text-[#8EB2DC] transition-colors leading-snug truncate">
+                      {album.name}
+                    </h2>
                     {album.description && (
                       <p className="text-[13px] leading-[1.5] text-[#A8B0BE] line-clamp-2">
                         {album.description}
@@ -171,13 +164,20 @@ export function ArchivePage({ content }: ArchivePageProps) {
 
         return (
           <section className="mt-16 sm:mt-24 pt-10 sm:pt-14 border-t border-[#222833]">
-            <div className="flex flex-wrap items-baseline justify-between gap-4 mb-8 sm:mb-10 pb-4 border-b border-[#222833] neon-rule-bottom">
+            <div className="mb-8 sm:mb-10 pb-4 border-b border-[#222833] neon-rule-bottom">
               <h2 className="font-editorial text-2xl md:text-[28px] font-semibold text-[#F2F4F7]">
                 Recently Playing
               </h2>
-              <span className="font-tabular text-[13px] font-medium text-[#8EB2DC]">
-                {musicTracks.length} {musicTracks.length === 1 ? 'track' : 'tracks'}
-              </span>
+            </div>
+
+            <div className="mb-8 sm:mb-10 overflow-hidden rounded-xl border border-[#1E2633] shadow-[0_22px_56px_rgba(0,0,0,0.52)]">
+              <img
+                src={audioVisual}
+                alt="Matte black anodized aluminum rotary audio dial"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="w-full h-[155px] sm:h-[195px] object-cover object-center"
+              />
             </div>
 
             {musicTracks.length === 0 ? (
@@ -227,15 +227,9 @@ export function ArchivePage({ content }: ArchivePageProps) {
             >
               <div className="flex items-start justify-between gap-4 shrink-0 px-4 py-3.5 sm:px-6 sm:py-4 border-b border-[#222833]">
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <h2 className="font-editorial text-xl md:text-[22px] font-semibold text-[#F2F4F7] truncate">
-                      {activeAlbum.name}
-                    </h2>
-                    <span className="font-tabular text-[13px] font-medium text-[#8EB2DC] shrink-0">
-                      {activeAlbum.items.length}{' '}
-                      {activeAlbum.items.length === 1 ? 'photo' : 'photos'}
-                    </span>
-                  </div>
+                  <h2 className="font-editorial text-xl md:text-[22px] font-semibold text-[#F2F4F7] truncate">
+                    {activeAlbum.name}
+                  </h2>
                   {activeAlbum.description && (
                     <p className="mt-1.5 text-[13px] leading-[1.55] text-[#A8B0BE] max-w-[68ch]">
                       {activeAlbum.description}
@@ -303,15 +297,8 @@ export function ArchivePage({ content }: ArchivePageProps) {
               className="w-full max-w-[960px] max-h-full flex flex-col bg-[#171B23] border border-[#222833] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.75)]"
             >
               <div className="flex items-center justify-between gap-3 shrink-0 px-3.5 py-2.5 sm:px-5 sm:py-3.5 border-b border-[#222833]">
-                <p className="font-tabular text-xs sm:text-sm font-medium text-[#A8B0BE] truncate min-w-0">
-                  <span className="text-[#8EB2DC]">
-                    {String(lightboxIdx + 1).padStart(2, '0')} /{' '}
-                    {String(activeItems.length).padStart(2, '0')}
-                  </span>
-                  <span className="mx-2 text-[#4B5466]" aria-hidden="true">·</span>
-                  <span className="font-editorial text-base sm:text-lg text-[#F2F4F7]">
-                    {activeAlbum.name}
-                  </span>
+                <p className="font-editorial text-base sm:text-lg text-[#F2F4F7] truncate min-w-0">
+                  {activeAlbum.name}
                 </p>
                 <button
                   type="button"

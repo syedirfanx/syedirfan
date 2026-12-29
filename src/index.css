@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-brand: "Sora", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-brand: "Sora", "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-wordmark: "Montserrat", "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-slate-canvas: #0c0f14;
   --color-surface: #13171e;
@@ -19,7 +20,7 @@
 
 @layer base {
   html {
-    background-color: #090c11;
+    background-color: #06080b;
     color: #f2f4f7;
     font-family: var(--font-sans);
     color-scheme: dark;
@@ -27,13 +28,16 @@
   }
 
   body {
-    background-color: #090c11;
+    background-color: #06080b;
     color: #f2f4f7;
     overflow-x: hidden;
     font-size: 15px;
     line-height: 1.68;
     font-weight: 400;
-    letter-spacing: 0.004em;
+    letter-spacing: -0.008em;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   :focus-visible {
@@ -44,24 +48,28 @@
 
 .font-editorial {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.032em;
 }
 
 .font-brand {
   font-family: var(--font-brand);
 }
 
+.font-wordmark {
+  font-family: var(--font-wordmark);
+}
+
 .font-tabular {
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-weight: 500;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.01em;
 }
 
 /* Layered obsidian-slate backdrop with subtle top gallery spotlight */
 .synthwave-ambient {
   position: relative;
-  background-color: #090c11;
+  background-color: #06080b;
 }
 
 .synthwave-ambient::before {
@@ -70,12 +78,12 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-color: #090c11;
+  background-color: #06080b;
   background-image:
-    radial-gradient(ellipse 70% 42% at 50% -10%, rgba(154, 186, 226, 0.125) 0%, transparent 62%),
-    radial-gradient(ellipse 65% 44% at 16% 0%, rgba(110, 142, 190, 0.1) 0%, transparent 64%),
-    radial-gradient(ellipse 58% 40% at 88% 8%, rgba(92, 148, 174, 0.075) 0%, transparent 62%),
-    linear-gradient(180deg, #0e131b 0%, #090c11 46%, #0b0e14 100%);
+    radial-gradient(ellipse 70% 42% at 50% -10%, rgba(154, 186, 226, 0.085) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 44% at 16% 0%, rgba(110, 142, 190, 0.068) 0%, transparent 64%),
+    radial-gradient(ellipse 58% 40% at 88% 8%, rgba(92, 148, 174, 0.052) 0%, transparent 62%),
+    linear-gradient(180deg, #090c12 0%, #06080b 46%, #07090d 100%);
 }
 
 /* Subtle drifting atmospheric sheen overlays for ambient depth */

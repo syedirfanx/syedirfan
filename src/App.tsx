@@ -224,6 +224,7 @@ export default function App() {
         <SiteFooter
           brandName={content.profile.name}
           location={content.profile.location}
+          onNavigate={navigate}
         />
       </div>
 

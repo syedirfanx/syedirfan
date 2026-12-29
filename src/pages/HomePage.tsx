@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import blogVisual from '../assets/images/section_blog_visual_1798531812585.jpg';
 import { MediaPlate } from '../components/MediaPlate.tsx';
 import { formatReadableDate } from '../lib/router.ts';
 import type { SiteContent } from '../types/site.ts';
@@ -98,7 +99,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
               onClick={() => onNavigate('/portfolio')}
               className="editorial-link text-[13px] font-medium text-[#A8B0BE] hover:text-[#F2F4F7] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              Full Portfolio ({projects.length})
+              Full Portfolio
             </button>
           </div>
 
@@ -108,13 +109,24 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
                 key={project.id}
                 type="button"
                 onClick={() => onNavigate(`/portfolio/${project.slug}`)}
-                className="row-shade w-full py-5 md:py-6 px-3 -mx-3 flex flex-col md:flex-row md:items-center justify-between gap-4 text-left group cursor-pointer"
+                className="row-shade w-full py-5 md:py-6 px-3 -mx-3 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 text-left group cursor-pointer"
               >
-                <div className="min-w-0">
-                  <h3 className="font-editorial text-lg md:text-xl font-semibold text-[#F2F4F7] group-hover:text-[#8EB2DC] transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-[#A8B0BE]">{project.subtitle}</p>
+                <div className="flex items-center gap-4 sm:gap-5 min-w-0">
+                  <div className="hidden sm:block w-24 md:w-28 shrink-0 overflow-hidden rounded-lg">
+                    <MediaPlate
+                      src={project.image}
+                      alt={project.imageAlt}
+                      fallbackTitle={project.title}
+                      className="aspect-[16/10] rounded-lg"
+                      imgClassName="group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-editorial text-lg md:text-xl font-semibold text-[#F2F4F7] group-hover:text-[#8EB2DC] transition-colors">
+                      {project.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-[#A8B0BE]">{project.subtitle}</p>
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1 shrink-0 text-[13px] font-normal text-[#A8B0BE]">
@@ -142,6 +154,16 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
               >
                 Read Blog
               </button>
+            </div>
+
+            <div className="mb-8 sm:mb-10 overflow-hidden rounded-xl border border-[#1E2633] shadow-[0_20px_50px_rgba(0,0,0,0.48)]">
+              <img
+                src={blogVisual}
+                alt="Editorial notebook and fountain pen on dark slate"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="w-full h-[150px] sm:h-[190px] object-cover object-center"
+              />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">

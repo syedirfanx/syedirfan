@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, MessageSquare, Share2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import blogVisual from '../assets/images/section_blog_visual_1798531812585.jpg';
 import { MediaPlate } from '../components/MediaPlate.tsx';
 import {
   fetchPostCommentsFromFirestore,
@@ -53,7 +54,23 @@ export function BlogPage({ content, onNavigate }: BlogPageProps) {
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-8 sm:py-10 md:py-16">
-      <h1 className="sr-only">Blog</h1>
+      <div className="relative mb-8 sm:mb-10 overflow-hidden rounded-xl border border-[#1E2633] shadow-[0_22px_56px_rgba(0,0,0,0.52)]">
+        <img
+          src={blogVisual}
+          alt="Open charcoal hardcover notebook and pen on dark slate"
+          referrerPolicy="no-referrer"
+          className="w-full h-[160px] sm:h-[210px] object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#06080B]/88 via-[#06080B]/30 to-transparent"
+        />
+        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex items-end">
+          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#F2F4F7] tracking-[-0.028em]">
+            Blog
+          </h1>
+        </div>
+      </div>
 
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-[#222833] neon-rule-bottom pb-4 mb-2">
         <div
@@ -80,10 +97,6 @@ export function BlogPage({ content, onNavigate }: BlogPageProps) {
             );
           })}
         </div>
-
-        <span className="font-tabular text-[13px] font-medium text-[#8EB2DC] whitespace-nowrap">
-          {String(filtered.length).padStart(2, '0')} {filtered.length === 1 ? 'article' : 'articles'}
-        </span>
       </div>
 
       {filtered.length === 0 ? (
@@ -387,12 +400,11 @@ export function BlogDetailPage({ content, slug, onNavigate }: BlogDetailPageProp
 
       {/* Comments Section */}
       <section aria-labelledby="comments-heading" className="mt-16 pt-12 border-t border-[#222833]">
-        <div className="flex items-baseline justify-between gap-4 mb-7">
+        <div className="mb-7">
           <h2 id="comments-heading" className="font-editorial text-2xl font-semibold text-[#F2F4F7] inline-flex items-center gap-2.5">
             <MessageSquare className="w-5 h-5 text-[#8EB2DC]" />
             Comments
           </h2>
-          <span className="font-tabular text-[13px] font-medium text-[#8EB2DC]">{comments.length}</span>
         </div>
 
         <form onSubmit={handleCommentSubmit} className="luxury-surface rounded-xl space-y-5 p-5 sm:p-6 md:p-8 mb-10" noValidate>
