@@ -200,6 +200,7 @@ export function WorksPage({ content, onNavigate }: WorksPageProps) {
                         alt={project.imageAlt}
                         fallbackTitle={project.title}
                         className="aspect-[16/10]"
+                        themedShade
                       />
                     </div>
                   </div>
@@ -218,6 +219,7 @@ export function WorksPage({ content, onNavigate }: WorksPageProps) {
                   alt={previewProject.imageAlt}
                   fallbackTitle={previewProject.title}
                   className="aspect-[16/10] rounded-xl border-[#262E3C] shadow-[0_20px_50px_rgba(4,6,12,0.48)]"
+                  themedShade
                 />
                 <div className="mt-4 flex items-baseline justify-between gap-4">
                   <p className="text-sm font-semibold text-[#F2F4F7]">{previewProject.title}</p>

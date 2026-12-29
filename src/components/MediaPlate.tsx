@@ -9,6 +9,7 @@ interface MediaPlateProps {
   className?: string;
   imgClassName?: string;
   priority?: boolean;
+  themedShade?: boolean;
 }
 
 export function MediaPlate({
@@ -18,6 +19,7 @@ export function MediaPlate({
   className = '',
   imgClassName = '',
   priority = false,
+  themedShade = false,
 }: MediaPlateProps) {
   const [failed, setFailed] = useState(false);
   const validSrc = src && isSafeHref(src);
@@ -38,8 +40,24 @@ export function MediaPlate({
             referrerPolicy="no-referrer"
             loading={priority ? 'eager' : 'lazy'}
             onError={() => setFailed(true)}
-            className={`w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${imgClassName}`}
+            className={`w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              themedShade
+                ? 'brightness-[0.82] contrast-[1.06] saturate-[0.62] group-hover:brightness-[0.94] group-hover:saturate-[0.85] group-hover/plate:brightness-[0.94] group-hover/plate:saturate-[0.85]'
+                : ''
+            } ${imgClassName}`}
           />
+          {themedShade && (
+            <>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[#0B1424]/42 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-65 group-hover/plate:opacity-65"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(142,178,220,0.28)_0%,rgba(6,8,11,0.18)_58%,rgba(6,8,11,0.55)_100%)] transition-opacity duration-500 group-hover:opacity-70 group-hover/plate:opacity-70"
+              />
+            </>
+          )}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[linear-gradient(155deg,rgba(255,255,255,0.08)_0%,transparent_28%,transparent_100%)] opacity-55 group-hover/plate:opacity-85 transition-opacity duration-500"

@@ -119,6 +119,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
                       fallbackTitle={project.title}
                       className="aspect-[16/10] rounded-lg"
                       imgClassName="group-hover:scale-[1.04]"
+                      themedShade
                     />
                   </div>
                   <div className="min-w-0">
