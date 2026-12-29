@@ -61,6 +61,7 @@ export function BackgroundPage({ content, onNavigate }: BackgroundPageProps) {
               className="aspect-[3/4] rounded-lg border-0"
               imgClassName="object-top hover:scale-[1.02]"
               priority
+              themedShade
             />
           </div>
           <div className="mt-5 pt-4 border-t border-[#222833]">

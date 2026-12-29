@@ -35,6 +35,7 @@ export function HomePage({ content, onNavigate }: HomePageProps) {
                     className="w-full aspect-[3/4] rounded-[11px] border-0 shadow-none"
                     imgClassName="object-top group-hover:scale-[1.03]"
                     priority
+                    themedShade
                   />
                   {profile.heroCaption && (
                     <figcaption className="pointer-events-none absolute inset-0 overflow-hidden flex items-end bg-gradient-to-t from-[#06090E]/90 via-[#06090E]/32 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
