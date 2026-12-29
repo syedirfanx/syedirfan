@@ -42,7 +42,7 @@ export function MediaPlate({
             onError={() => setFailed(true)}
             className={`w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               themedShade
-                ? 'brightness-[0.82] contrast-[1.06] saturate-[0.62] group-hover:brightness-[0.94] group-hover:saturate-[0.85] group-hover/plate:brightness-[0.94] group-hover/plate:saturate-[0.85]'
+                ? 'brightness-[0.98] contrast-[1.12] saturate-[0.88] group-hover:brightness-[1.04] group-hover:contrast-[1.14] group-hover:saturate-[1.02] group-hover/plate:brightness-[1.04] group-hover/plate:contrast-[1.14] group-hover/plate:saturate-[1.02]'
                 : ''
             } ${imgClassName}`}
           />
@@ -50,11 +50,11 @@ export function MediaPlate({
             <>
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[#0B1424]/42 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-65 group-hover/plate:opacity-65"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(145deg,rgba(142,178,220,0.28)_0%,rgba(60,96,148,0.14)_45%,rgba(6,8,11,0.34)_100%)] mix-blend-soft-light transition-opacity duration-500 group-hover:opacity-65 group-hover/plate:opacity-65"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(142,178,220,0.28)_0%,rgba(6,8,11,0.18)_58%,rgba(6,8,11,0.55)_100%)] transition-opacity duration-500 group-hover:opacity-70 group-hover/plate:opacity-70"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_52%,rgba(6,8,11,0.46)_100%)] transition-opacity duration-500 group-hover:opacity-75 group-hover/plate:opacity-75"
               />
             </>
           )}
